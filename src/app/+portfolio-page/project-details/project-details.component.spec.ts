@@ -137,6 +137,18 @@ describe('ProjectDetailsComponent', () => {
     expect(previous).not.toHaveBeenCalled();
   });
 
+  it('handleKeyboard does nothing before any gallery has loaded', () => {
+    component.galleryList = undefined;
+    const next = jest.spyOn(component, 'next').mockImplementation(() => {});
+    const previous = jest.spyOn(component, 'previous').mockImplementation(() => {});
+    const event = { key: 'ArrowRight', preventDefault: jest.fn() } as any;
+
+    component.handleKeyboard(event);
+    expect(next).not.toHaveBeenCalled();
+    expect(previous).not.toHaveBeenCalled();
+    expect(event.preventDefault).not.toHaveBeenCalled();
+  });
+
   it('explodeSkillsList splits font-awesome from custom icons', () => {
     component.skillsList = details[0].skills;
     component.explodeSkillsList();

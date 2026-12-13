@@ -1,13 +1,7 @@
 module.exports = {
   preset: 'jest-preset-angular',
-  setupTestFrameworkScriptFile: '<rootDir>/src/setup-jest.ts',
+  setupFilesAfterEnv: ['<rootDir>/src/setup-jest.ts'],
   roots: ['<rootDir>/src'],
-  globals: {
-    'ts-jest': {
-      tsConfigFile: 'src/tsconfig.spec.json'
-    },
-    __TRANSFORM_HTML__: true
-  },
   collectCoverage: true,
   coverageDirectory: '<rootDir>/coverage',
   coverageReporters: ['html', 'lcovonly', 'text-summary'],
