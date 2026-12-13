@@ -6,6 +6,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 For a dense map of this repo (directory ToC, convention/gotcha registry, file/test/fixture matrix) and 4 domain pages on routing/animation, the feature-page pattern (and its real deviations), shared infrastructure, and testing, start at **[docs/wiki/index.md](./docs/wiki/index.md)**. It is anchored to git SHAs and checked for staleness by `node docs/wiki/lint/lint.js` (see [docs/wiki/lint/README.md](./docs/wiki/lint/README.md)) — if that command reports `STALE` pages, treat their claims as unverified until re-checked against current code.
 
+## Business logic
+
+Plain-English business rules (what each page does and why, edge cases, legacy workarounds, open questions) are in **[docs/BUSINESS_LOGIC/README.md](./docs/BUSINESS_LOGIC/README.md)**, one file per domain. Rule IDs are permanent. Every rule is traced to code lines in the index's traceability appendix; check for drift with the CLARO `staleness_check.py` script before trusting it.
+
 ## Toolchain
 
 Node 10 required (see `.nvmrc`) — node-sass 4.x in the lockfile does not build on newer Node versions. Run `nvm use` before installing.
