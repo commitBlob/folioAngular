@@ -10,7 +10,7 @@ anchors:
   - src/setup-jest.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/setup-jest-global-mocks.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/testing/meta-stubs.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/+about-page/about-page.service.spec.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/+about-page/about-page.service.spec.ts@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
   - src/app/app.component.spec.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
 ---
 
@@ -59,7 +59,7 @@ TestBed.configureTestingModule({
 });
 service = TestBed.get(AboutPageService);
 httpMock = TestBed.get(HttpTestingController);
-jest.spyOn(console, 'error').mockImplementation(() => {}); // silence handleError's console.error
+jest.spyOn(console, 'error').mockImplementation(() => {}); // silence handleHttpError's console.error
 ```
 `afterEach(() => httpMock.verify())` (line 19) ensures no unexpected outstanding requests. Assertions use `httpMock.expectOne('<exact relative URL>')`, check `req.request.method === 'GET'`, then `req.flush(data)` for the happy path or `req.error(new ErrorEvent(...))` to exercise the `catch`/`handleError` branch (`about-page.service.spec.ts:41-58` also unit-tests `handleError` directly by casting the service `as any` to reach the private method).
 

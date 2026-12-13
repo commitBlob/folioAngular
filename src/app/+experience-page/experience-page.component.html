@@ -15,7 +15,7 @@
         </div>
         <div class="position-details">
           <div class="position">
-            <p><b>{{position.position}}</b> <span class="company-name">@{{position.companyName}}</span></p>
+            <p ngPreserveWhitespaces><b>{{position.position}}</b> <span class="company-name">@{{position.companyName}}</span></p>
           </div>
           <div class="position-period" [innerHTML]="generatePeriod(position.active, position.period)">
           </div>
@@ -54,7 +54,7 @@
         </div>
         <div class="education-details">
           <div class="education">
-            <p><b>{{edu.education}}</b> <span class="company-name">@{{edu.name}}</span></p>
+            <p ngPreserveWhitespaces><b>{{edu.education}}</b> <span class="company-name">@{{edu.name}}</span></p>
           </div>
           <div class="education-period">
             <p>{{edu.date}}</p>

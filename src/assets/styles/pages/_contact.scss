@@ -20,7 +20,7 @@ $main-wrapper-min: 300px;
       display: flex;
       width: 100%;
 
-      mat-form-field, mat-input-container {
+      mat-form-field {
         width: inherit;
         margin: 1em;
       }
@@ -49,14 +49,10 @@ $main-wrapper-min: 300px;
   }
 }
 
-mat-input-container label, mat-form-field label, .mat-hint {
+mat-form-field label, .mat-hint {
   color: $neon-green !important;
 }
 
-mat-input-container.mat-input-focused label {
-  color: $neon-green !important;
-}
-
-.mat-input-underline, .mat-form-field-underline {
+.mat-form-field-underline {
   background-color: $neon-green !important;
 }

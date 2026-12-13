@@ -2,8 +2,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
+import { of } from 'rxjs';
 
 import { PortfolioPageComponent } from './portfolio-page.component';
 import { PortfolioPageService } from './portfolio-page.service';
@@ -21,7 +20,7 @@ describe('PortfolioPageComponent', () => {
     meta = metaSpy();
     title = titleSpy();
 
-    const portfolioService = { getProjects: () => Observable.of([{ id: 'p1' }, { id: 'p2' }]) };
+    const portfolioService = { getProjects: () => of([{ id: 'p1' }, { id: 'p2' }]) };
 
     TestBed.configureTestingModule({
       declarations: [PortfolioPageComponent],
@@ -91,7 +90,7 @@ describe('PortfolioPageComponent (rendered template)', () => {
 
   beforeEach(() => {
     const router = { navigate: jest.fn() };
-    const portfolioService = { getProjects: () => Observable.of(projectsFixture) };
+    const portfolioService = { getProjects: () => of(projectsFixture) };
 
     TestBed.configureTestingModule({
       declarations: [PortfolioPageComponent],

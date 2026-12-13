@@ -1,8 +1,7 @@
 // Core
 import { Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/forkJoin';
+import { forkJoin } from 'rxjs';
 
 // App specific
 import { ExperiencePageService } from './experience-page.service';
@@ -53,12 +52,12 @@ export class ExperiencePageComponent implements OnInit {
 
   ngOnInit(): void {
     this.setMetaData();
-    Observable.forkJoin(
+    forkJoin([
       this.experienceService.getProjectsList(),
       this.experienceService.getPositions(),
       this.experienceService.getEducation(),
       this.experienceService.getCareerProgression()
-    ).subscribe( (res) => {
+    ]).subscribe( (res) => {
       this.projectsList = res[0].payload;
       this.positions = res[1];
       this.education = res[2];

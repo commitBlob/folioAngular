@@ -1,8 +1,7 @@
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Meta, Title } from '@angular/platform-browser';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
+import { of } from 'rxjs';
 
 import { ExperiencePageComponent } from './experience-page.component';
 import { ExperiencePageService } from './experience-page.service';
@@ -23,10 +22,10 @@ describe('ExperiencePageComponent', () => {
 
   beforeEach(() => {
     const experienceService = {
-      getProjectsList: () => Observable.of({ payload: ['p1'] }),
-      getPositions: () => Observable.of(['pos1']),
-      getEducation: () => Observable.of(['edu1']),
-      getCareerProgression: () => Observable.of(progressionFixture)
+      getProjectsList: () => of({ payload: ['p1'] }),
+      getPositions: () => of(['pos1']),
+      getEducation: () => of(['edu1']),
+      getCareerProgression: () => of(progressionFixture)
     };
     meta = metaSpy();
     title = titleSpy();

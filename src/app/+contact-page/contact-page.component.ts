@@ -1,9 +1,10 @@
 // Core
-import { Component, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
-import 'rxjs/add/operator/debounceTime';
+import { Subscription } from 'rxjs';
+import { debounceTime } from 'rxjs/operators';
 
 // App specific
 import { ContactPageService } from './contact-page.service';
@@ -13,7 +14,7 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
   selector: 'folio-contact',
   templateUrl: 'contact-page.component.html',
 })
-export class ContactPageComponent implements OnInit {
+export class ContactPageComponent implements OnInit, OnDestroy {
 
   contactForm: FormGroup;
   pageName = 'Contact Me';
@@ -24,6 +25,8 @@ export class ContactPageComponent implements OnInit {
   contactDisabled = true;
 
   emailError = '';
+
+  private emailChangesSubscription: Subscription;
 
   constructor(private formBuilder: FormBuilder,
               private contactService: ContactPageService,
@@ -96,10 +99,16 @@ export class ContactPageComponent implements OnInit {
       message: ['', [Validators.required]]
     });
 
-    const nameControl = this.contactForm.get('email');
-    nameControl.valueChanges.debounceTime(800).subscribe(val => {
+    const emailControl = this.contactForm.get('email');
+    this.emailChangesSubscription = emailControl.valueChanges.pipe(debounceTime(800)).subscribe(() => {
       this.doCheckEmail();
     });
+  }
+
+  ngOnDestroy(): void {
+    if (this.emailChangesSubscription) {
+      this.emailChangesSubscription.unsubscribe();
+    }
   }
 
   setMetaData(): void {

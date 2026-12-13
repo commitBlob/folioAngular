@@ -1,14 +1,14 @@
 // Core
 import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
+import { forkJoin } from 'rxjs';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
-import 'rxjs/add/observable/forkJoin';
 
 // App specific
 import { AboutPageService } from './about-page.service';
 import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 import { profile } from '../shared/profile/profile';
+import { SOCIAL_ICON_TYPES, SocialIcon } from './social-icon';
 
 // Moment
 import * as moment from 'moment/moment';
@@ -24,7 +24,7 @@ export class AboutPageComponent implements OnInit {
   profile = profile;
 
   profilePictures = [];
-  socialIcons = [];
+  socialIcons: SocialIcon[] = [];
 
   bouncer = '';
 
@@ -50,14 +50,23 @@ export class AboutPageComponent implements OnInit {
   ngOnInit(): void {
     this.setMetaData();
     this.calculateAge();
-    Observable.forkJoin(
+    forkJoin([
       this.aboutMeService.getImages(),
       this.aboutMeService.getSocialIcons()
-    ).subscribe( (res) => {
+    ]).subscribe( (res) => {
       this.profilePictures = res[0];
       this.socialIcons = res[1];
+      this.reportUnknownSocialTypes(this.socialIcons);
       this.isLoading = false;
     });
+  }
+
+  /** Unknown types render no link; say so loudly instead of guessing a behaviour. */
+  reportUnknownSocialTypes(icons: SocialIcon[]): void {
+    icons
+      .filter((icon) => SOCIAL_ICON_TYPES.indexOf(icon.type) === -1)
+      .forEach((icon) => console.error(
+        `Unknown social icon type "${icon.type}" for "${icon.name}"; expected one of ${SOCIAL_ICON_TYPES.join(', ')}`));
   }
 
   setMetaData(): void {

@@ -30,15 +30,17 @@
   <div class="about-page-socials-wrapper" *ngIf="!isLoading">
     <span class="tag__socials-start"></span>
     <div class="icons-wrapper">
-      <ul *ngFor="let social of socialIcons">
-        <li class="social-icon">
-          <a [href]="social.url" target="_blank" [title]="social.name" download><i [class]="social.icon"></i></a>
+      <ul>
+        <li class="social-icon" *ngFor="let social of socialIcons" [ngSwitch]="social.type">
+          <a *ngSwitchCase="'in'" [routerLink]="social.url" [title]="social.name" [attr.aria-label]="social.name"><i aria-hidden="true" [class]="social.icon"></i></a>
+          <a *ngSwitchCase="'ex'" [href]="social.url" target="_blank" rel="noopener noreferrer" [title]="social.name" [attr.aria-label]="social.name"><i aria-hidden="true" [class]="social.icon"></i></a>
+          <a *ngSwitchCase="'dl'" [href]="social.url" [title]="social.name" [attr.aria-label]="social.name" download><i aria-hidden="true" [class]="social.icon"></i></a>
         </li>
       </ul>
     </div>
     <span class="tag__socials-end"></span>
   </div>
-  <div class="about-page-content">
+  <div class="about-page-content" ngPreserveWhitespaces>
     <p>Interested in more? Check these out...</p>
     <button type="button" class="button__more" mat-button (click)="doNavigate('faqs')">FAQs <i class="fas fa-question"></i></button>
     <button type="button" class="button__more" mat-button (click)="doNavigate('experience')">Experience <i class="fas fa-road"></i></button>

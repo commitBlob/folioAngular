@@ -9,5 +9,8 @@
   "exclude": [
     "**/*.spec.ts",
     "testing/**"
-  ]
+  ],
+  "angularCompilerOptions": {
+    "preserveWhitespaces": false
+  }
 }

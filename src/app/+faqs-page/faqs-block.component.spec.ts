@@ -2,8 +2,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { Location } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
+import { of } from 'rxjs';
 
 import { FaqsBlockComponent } from './faqs-block.component';
 import { FaqsPageService } from './faqs-page.service';
@@ -21,7 +20,7 @@ describe('FaqsBlockComponent', () => {
     meta = metaSpy();
     title = titleSpy();
 
-    const faqsService = { getFaqs: () => Observable.of([{ q: 'why', a: 'because' }]) };
+    const faqsService = { getFaqs: () => of([{ q: 'why', a: 'because' }]) };
 
     TestBed.configureTestingModule({
       declarations: [FaqsBlockComponent],

@@ -2,8 +2,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { ActivatedRoute } from '@angular/router';
 import { Location } from '@angular/common';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
+import { of } from 'rxjs';
 
 import { ProjectDetailsComponent } from './project-details.component';
 import { ProjectDetailsService } from './project-details.service';
@@ -32,7 +31,7 @@ describe('ProjectDetailsComponent', () => {
       providers: [
         { provide: ProjectDetailsService, useValue: projectsService },
         { provide: Location, useValue: location },
-        { provide: ActivatedRoute, useValue: { params: Observable.of({ project: 'abc' }) } }
+        { provide: ActivatedRoute, useValue: { params: of({ project: 'abc' }) } }
       ],
       schemas: [NO_ERRORS_SCHEMA]
     }).overrideTemplate(ProjectDetailsComponent, '');
@@ -151,7 +150,7 @@ describe('ProjectDetailsComponent', () => {
   });
 
   it('ngOnInit populates the project details when data is returned', () => {
-    projectsService.getProjectDetails.mockReturnValue(Observable.of(details));
+    projectsService.getProjectDetails.mockReturnValue(of(details));
     component.ngOnInit();
     expect(component.projectDetails).toBe(details[0]);
     expect(component.skillsList).toBe(details[0].skills);
@@ -162,13 +161,13 @@ describe('ProjectDetailsComponent', () => {
   });
 
   it('ngOnInit does nothing when no data is returned', () => {
-    projectsService.getProjectDetails.mockReturnValue(Observable.of(null));
+    projectsService.getProjectDetails.mockReturnValue(of(null));
     component.ngOnInit();
     expect(component.projectDetails).toBeUndefined();
   });
 
   it('ngOnInit does nothing when an empty array is returned', () => {
-    projectsService.getProjectDetails.mockReturnValue(Observable.of([]));
+    projectsService.getProjectDetails.mockReturnValue(of([]));
     component.ngOnInit();
     expect(component.projectDetails).toBeUndefined();
     expect(component.skillsList).toEqual([]);

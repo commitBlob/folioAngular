@@ -3,9 +3,7 @@ import { TestBed, fakeAsync, tick } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
-import 'rxjs/add/observable/throw';
+import { of, throwError } from 'rxjs';
 
 import { ContactPageComponent } from './contact-page.component';
 import { ContactPageService } from './contact-page.service';
@@ -80,7 +78,7 @@ describe('ContactPageComponent', () => {
   });
 
   it('submitForm posts the form and records a successful response', () => {
-    contactService.submitForm.mockReturnValue(Observable.of({ status: 'ok' }));
+    contactService.submitForm.mockReturnValue(of({ status: 'ok' }));
     component.contactForm.setValue({ name: 'Ada', email: 'ada@example.com', message: 'hello' });
 
     component.submitForm();
@@ -92,7 +90,7 @@ describe('ContactPageComponent', () => {
   });
 
   it('submitForm records an error response', () => {
-    contactService.submitForm.mockReturnValue(Observable.throw('boom'));
+    contactService.submitForm.mockReturnValue(throwError('boom'));
     component.contactForm.setValue({ name: 'Ada', email: 'ada@example.com', message: 'hello' });
 
     component.submitForm();
@@ -117,4 +115,17 @@ describe('ContactPageComponent', () => {
     tick(800);
     expect(spy).toHaveBeenCalled();
   }));
+
+  it('stops validating email changes once the component is destroyed', fakeAsync(() => {
+    const spy = jest.spyOn(component, 'doCheckEmail');
+    component.ngOnDestroy();
+    component.contactForm.controls['email'].setValue('bad');
+    tick(800);
+    expect(spy).not.toHaveBeenCalled();
+  }));
+
+  it('ngOnDestroy is safe to call before ngOnInit', () => {
+    const fresh = TestBed.createComponent(ContactPageComponent).componentInstance;
+    expect(() => fresh.ngOnDestroy()).not.toThrow();
+  });
 });

@@ -25,13 +25,13 @@ npm run lint           # TSLint
 
 ## Architecture
 
-Angular 5 portfolio SPA (Angular CLI 1.7.3). All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 6.1 portfolio SPA (Angular CLI 6.2, RxJS 6 without `rxjs-compat`, TypeScript 2.9, Angular Material 6). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 
 Each page is a lazy-loaded feature module using the `+` prefix convention. Most page folders follow a four-file shape — `*.component.ts`, `*.module.ts`, `*.routes.ts`, `*.service.ts` — but several deviate (e.g. `+faqs-page` has no `faqs-page.component.ts`; `+portfolio-page/project-details` has no `.routes.ts` and is routed eagerly). See [feature-page-pattern.md](./docs/wiki/feature-page-pattern.md) for the full pattern and every deviation before assuming uniformity. Services fetch static JSON from `src/assets/data/`; components are presentational.
 
-Routes are registered in `app.routes.ts` via string-based `loadChildren` (Angular 5 pre-Ivy syntax). Each route carries a `data: { animation: '...' }` key consumed by the router animation in `app.component.ts`.
+Routes are registered in `app.routes.ts` via string-based `loadChildren` (pre-Ivy syntax; dynamic `import()` only arrives in Angular 8). Each route carries a `data: { animation: '...' }` key consumed by the router animation in `app.component.ts`.
 
 ### Shared infrastructure
 
@@ -44,11 +44,15 @@ Routes are registered in `app.routes.ts` via string-based `loadChildren` (Angula
 
 ### Styling
 
-No component-level styles. All SCSS lives in `src/assets/styles/` and is imported through `src/assets/styles/main.scss` (the single entry point configured in `.angular-cli.json`). Structure: `base/`, `components/`, `layout/`, `pages/`, `themes/`, `utils/`, `vendors/`. FontAwesome is self-hosted in `src/assets/fonts/`.
+No component-level styles. All SCSS lives in `src/assets/styles/` and is imported through `src/assets/styles/main.scss` (the single entry point configured in `angular.json`). Structure: `base/`, `components/`, `layout/`, `pages/`, `themes/`, `utils/`, `vendors/`. FontAwesome is self-hosted in `src/assets/fonts/`.
 
 ### Testing
 
 Unit tests use Jest (`jest.config.js`, `jest-preset-angular`), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
+
+### Visual regression
+
+`tools/visual-regression/` captures full-page screenshots of every route at desktop and mobile widths, and pixel-diffs two runs (Playwright for Python driving the installed Edge). Take a baseline before any layout-affecting change, especially each Angular upgrade step, and diff both `ng serve` and a served `build:prod` against it. See its README.
 
 ### CI / Deployment / Releases
 
@@ -57,7 +61,7 @@ Single pipeline in `.github/workflows/ci.yml` (push + PR to `master`):
 - **lint** and **test** run in parallel on Node 10.
 - **build** (Node 10) runs `build:gh-pages`, adds `404.html` (copy of `index.html`, the GitHub Pages SPA fallback) and `.nojekyll`, and uploads the Pages artifact.
 - **deploy** (master pushes only) publishes to GitHub Pages: <https://commitblob.github.io/folioAngular/>.
-- **release** (master pushes only, Node 22 — semantic-release needs ≥ 20) runs semantic-release via npx (deliberately *not* in devDependencies, to keep the Node 10 lockfile clean). Config in `.releaserc.json`: analyses Conventional Commits, then creates a git tag `vX.Y.Z` and publishes a GitHub Release with auto-generated notes via `@semantic-release/github`. It does **not** commit anything back to the repo (no `@semantic-release/git`/`changelog`/`npm` plugins) — `master` is a protected branch, so the source of truth for versions is the git tags + GitHub Releases page, not `package.json`. Nothing in the app reads the version.
+- **release** (master pushes only, Node 22 — semantic-release needs ≥ 20) runs semantic-release via npx (deliberately *not* in devDependencies, to keep the Node 10 lockfile clean). Config in `.releaserc.json`: analyses Conventional Commits, then creates a git tag `vX.Y.Z` and publishes a GitHub Release with auto-generated notes via `@semantic-release/github`. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` to stamp the new version into `package.json` and `package-lock.json` (text replace, so the v1 lockfile format is untouched), and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected (PR + code-owner review), so the job checks out and pushes with the `RELEASE_PAT` secret (an admin token; `enforce_admins` is off) instead of `GITHUB_TOKEN`. Never edit the `version` fields by hand — the release job owns them. Nothing in the app reads the version.
 
 Use Conventional Commit messages (`fix:` → patch, `feat:` → minor, `feat!:`/`BREAKING CHANGE` → major); other types don't trigger releases.
 
