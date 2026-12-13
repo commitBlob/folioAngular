@@ -1,0 +1,287 @@
+<title>Folio Angular 8.2 Stack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. Toolchain figure (7.2 above, 8.2 below), a JavaScript-size figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.bars svg { min-width: 680px; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  /* svg parts */
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .bar-old { fill: var(--muted); }
+  .bar-unused { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 3; }
+  .bar-ship { fill: var(--accent); }
+  .barlabel { font: 600 13px var(--font-body); fill: var(--fg); }
+  .barvalue { font: 500 12px var(--font-mono); fill: var(--fg); }
+  .barnote { font: 400 11.5px var(--font-body); fill: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 7.2 to 8.2</p>
+    <h1>Same app, new build: one smaller bundle for the two browsers it allows.</h1>
+    <p class="lede">Angular 8 changes how the app is built more than how it runs. Lazy pages load through a dynamic <code>import()</code>, TypeScript now targets ES2015, Sass is compiled by dart-sass, and the CLI can build a second, older-format bundle set. Pages, data flow and deployment are unchanged.</p>
+    <ul class="verdict">
+      <li><b>0.000%</b> screen change, 22 screens, dev and production</li>
+      <li><b>150/150</b> unit tests</li>
+      <li><b>1127 KB</b> JavaScript, was 1295 KB</li>
+      <li><b>Node 10.24.1</b> unchanged</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Build chain, before and after</h2>
+    <figure>
+      <div class="diagram wide">
+        <svg viewBox="0 0 880 400" role="img" aria-label="Build chain on Angular 7.2 above and 8.2 below. TypeScript, the AOT compiler and the bundler moved to new versions, and the Sass compiler changed from node-sass to dart-sass. The output changed from a single ES5-format bundle set to a single ES2015 bundle set.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <text class="rowlabel" x="10" y="72">Angular 7.2</text>
+          <text class="rowsub" x="10" y="92">CLI 7.3.10</text>
+
+          <rect class="box old" x="110" y="45" width="150" height="62" rx="4"/>
+          <text class="t" x="185" y="71" text-anchor="middle">TypeScript</text>
+          <text class="v" x="185" y="91" text-anchor="middle">3.2.4</text>
+          <line x1="260" y1="76" x2="288" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="290" y="45" width="150" height="62" rx="4"/>
+          <text class="t" x="365" y="71" text-anchor="middle">AOT compiler</text>
+          <text class="v" x="365" y="91" text-anchor="middle">compiler-cli 7.2.16</text>
+          <line x1="440" y1="76" x2="468" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="470" y="45" width="150" height="62" rx="4"/>
+          <text class="t" x="545" y="71" text-anchor="middle">Bundler</text>
+          <text class="v" x="545" y="91" text-anchor="middle">build-angular 0.13.10</text>
+          <line x1="620" y1="76" x2="648" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="650" y="45" width="150" height="62" rx="4"/>
+          <text class="t" x="725" y="71" text-anchor="middle">Output</text>
+          <text class="v" x="725" y="91" text-anchor="middle">1 set · ES5 format</text>
+
+          <line x1="545" y1="140" x2="545" y2="111" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text class="lbl" x="555" y="130">SCSS → CSS</text>
+          <rect class="box old" x="470" y="140" width="150" height="36" rx="4"/>
+          <text class="v" x="545" y="162" text-anchor="middle">node-sass 4.14.1</text>
+
+          <line class="rule" x1="10" y1="200" x2="870" y2="200"/>
+
+          <text class="rowlabel" x="10" y="272">Angular 8.2</text>
+          <text class="rowsub" x="10" y="292">CLI 8.3.29</text>
+
+          <rect class="box chg" x="110" y="245" width="150" height="62" rx="4"/>
+          <text class="t" x="185" y="271" text-anchor="middle">TypeScript</text>
+          <text class="v chg" x="185" y="291" text-anchor="middle">3.5.3</text>
+          <line x1="260" y1="276" x2="288" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="290" y="245" width="150" height="62" rx="4"/>
+          <text class="t" x="365" y="271" text-anchor="middle">AOT compiler</text>
+          <text class="v chg" x="365" y="291" text-anchor="middle">compiler-cli 8.2.14</text>
+          <line x1="440" y1="276" x2="468" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="470" y="245" width="150" height="62" rx="4"/>
+          <text class="t" x="545" y="271" text-anchor="middle">Bundler</text>
+          <text class="v chg" x="545" y="291" text-anchor="middle">build-angular 0.803.29</text>
+          <line x1="620" y1="276" x2="648" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="650" y="245" width="150" height="62" rx="4"/>
+          <text class="t" x="725" y="271" text-anchor="middle">Output</text>
+          <text class="v chg" x="725" y="291" text-anchor="middle">1 set · ES2015 format</text>
+
+          <line x1="545" y1="340" x2="545" y2="311" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text class="lbl" x="555" y="330">SCSS → CSS</text>
+          <rect class="box chg" x="470" y="340" width="150" height="36" rx="4"/>
+          <text class="v chg" x="545" y="362" text-anchor="middle">dart-sass 1.22.9</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="swatch old"></i>7.2</span>
+        <span><i class="swatch"></i>changed in 8.2</span>
+      </div>
+      <figcaption>Every stage moved. TypeScript is pinned to 3.5.3 because the Angular 8.2 compiler accepts only <code>&gt;=3.4 &lt;3.6</code>. The CLI now compiles SCSS with dart-sass instead of node-sass; the visual check shows identical pixels. The output stays a single bundle set only because of the browser list described below.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Why the browser list matters</h2>
+    <figure>
+      <div class="diagram bars">
+        <svg viewBox="0 0 760 230" role="img" aria-label="JavaScript shipped: Angular 7.2 one set of 1295 kilobytes; Angular 8.2 with the default browser list two sets totalling 2640 kilobytes, of which the 1426 kilobyte ES5 set is never served to a supported browser; Angular 8.2 as shipped one ES2015 set of 1127 kilobytes.">
+          <text class="barlabel" x="10" y="22">Angular 7.2</text>
+          <rect class="bar-old" x="10" y="30" width="259" height="26" rx="2"/>
+          <text class="barvalue" x="279" y="48">1295 KB</text>
+          <text class="barnote" x="350" y="48">one set, ES5 format</text>
+
+          <text class="barlabel" x="10" y="96">Angular 8.2, default browser list</text>
+          <rect class="bar-ship" x="10" y="104" width="243" height="26" rx="2"/>
+          <rect class="bar-unused" x="253" y="104" width="285" height="26" rx="2"/>
+          <text class="barvalue" x="548" y="122">2640 KB</text>
+          <text class="barnote" x="10" y="148">solid: ES2015 set, 1214 KB, served · dashed: ES5 set, 1426 KB, never served to Chrome or Firefox</text>
+
+          <text class="barlabel" x="10" y="184">Angular 8.2, as shipped</text>
+          <rect class="bar-ship" x="10" y="192" width="225" height="26" rx="2"/>
+          <text class="barvalue" x="245" y="210">1127 KB</text>
+          <text class="barnote" x="320" y="210">one set, ES2015 format</text>
+        </svg>
+      </div>
+      <figcaption>The CLI 8 default builds a modern set and an older-format set. This app admits only Chrome and Firefox, and both load module scripts, so the older set is never fetched. The browser list was narrowed to the last two Chrome and Firefox versions plus Firefox ESR, which removes the older set: 2640 KB deployed becomes 1127 KB, and the production build takes about 16 seconds instead of about 38. If the browser allowlist ever widens, revisit this list.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>What changed in the app's shape</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Area</th><th>7.2</th><th>8.2</th></tr></thead>
+        <tbody>
+          <tr><td>Lazy page routes</td><td>String <code>'app/+about-page/about-page.module#AboutPageModule'</code></td><td>Function returning <code>import('./+about-page/about-page.module')</code>, each page its own chunk. The string form is removed in Angular 9.</td></tr>
+          <tr><td>TypeScript target</td><td><code>es5</code>, module <code>es2015</code></td><td><code>es2015</code>, module <code>esnext</code>; tests still compile to <code>es5</code> / <code>commonjs</code></td></tr>
+          <tr><td>Browser targets</td><td>none (one ES5-format set)</td><td><code>browserslist</code>: last 2 Chrome, last 2 Firefox, Firefox ESR</td></tr>
+          <tr><td>Material imports</td><td>one <code>@angular/material</code> barrel</td><td>per component (<code>@angular/material/button</code>, …); the barrel is removed in 9</td></tr>
+          <tr><td>Sass compiler</td><td>node-sass (native, tied to the Node version)</td><td>dart-sass (pure JavaScript)</td></tr>
+          <tr class="same"><td>Routes, pages, data files, deployment, test runner</td><td colspan="2">Unchanged: six lazy pages, static JSON, GitHub Pages, Jest 24</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Package</th><th class="num">7.2</th><th class="num">8.2</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>@angular/* (core, common, router, forms, …)</td><td class="num">7.2.16</td><td class="num up">8.2.14</td><td>Target</td></tr>
+          <tr><td>@angular/cli</td><td class="num">7.3.10</td><td class="num up">8.3.29</td><td>Target</td></tr>
+          <tr><td>@angular-devkit/build-angular</td><td class="num">0.13.10</td><td class="num up">0.803.29</td><td>Pulled by the CLI update; brings dart-sass</td></tr>
+          <tr><td>TypeScript</td><td class="num">3.2.4</td><td class="num up">3.5.3</td><td>compiler-cli 8.2 needs &gt;=3.4 &lt;3.6</td></tr>
+          <tr><td>Material, CDK, moment adapter</td><td class="num">7.3.7</td><td class="num up">8.2.3</td><td>Target; migration split the barrel import</td></tr>
+          <tr><td>zone.js</td><td class="num">0.8.29</td><td class="num up">0.9.1</td><td>Set by the core migration</td></tr>
+          <tr><td>codelyzer</td><td class="num">4.5.0</td><td class="num up">5.0.1</td><td>Angular 8 lint rules (some renamed in <code>tslint.json</code>)</td></tr>
+          <tr class="same"><td>RxJS, tslib, Jest, ts-jest, jest-preset-angular, Node</td><td class="num">6.6.7 · 1.14 · 24.9 · 24.3 · 7.1.1 · 10.24.1</td><td class="num">unchanged</td><td></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the 7.2 baseline, desktop and mobile, 22 screens: 0.000% on every screen, for both the dev server and the served production bundle. The baseline itself was captured twice and matched exactly. Threshold was 0.5% per screen.</li>
+      <li>Lint clean, 150 of 150 unit tests on a cold cache, branch coverage 62 of 62 and statements 97.03% (gate 90%; the dip is 11 new per-component Material import lines in a file no test loads).</li>
+      <li>Smoke checks 6 of 6 at both widths: only the CV downloads, the CV is served as a PDF, Contact navigates inside the app. The production bundle logs no console errors; both production builds (<code>build:prod</code>, <code>build:gh-pages</code>) pass.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 8 is end of life.</b> <code>npm audit --production</code> reports 24 advisories (15 high) on <code>@angular/*</code>, none with a patched 8.x release. Exposure is low: static same-origin JSON, no server rendering, no user-supplied HTML. They clear only by continuing up the version chain.</p>
+    <ul class="plain">
+      <li><b>No older-format bundle exists.</b> Chrome or Firefox versions too old for module scripts get nothing. That fits the "last two versions" promise, but the path is untested: the visual tool drives a current browser.</li>
+      <li><b>CLI 8 <code>ng update</code> cannot run as shipped.</b> It re-launches the registry's latest CLI, which needs Node 16 or later. The update was run from a scratch copy of CLI 8 with that one check disabled; the migrations themselves ran normally. The migration also rewrote files in two other git worktrees under the project folder; those were restored.</li>
+    </ul>
+  </section>
+
+  <footer>Verified at commit b670ffd on Node 10.24.1 / npm 6.14.12. Source of truth is the repository; this page is a snapshot for the 7.2 to 8.2 step.</footer>
+</main>

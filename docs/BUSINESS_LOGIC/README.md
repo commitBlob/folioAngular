@@ -39,9 +39,9 @@ A personal portfolio website for Maro Radovic, a senior AI engineer. Visitors re
 | `PORT` | Portfolio and Project Details (project grid, gallery) | 9 files, ~340 lines | 13 |
 | `SKIL` | Skills (icon tiles and experience labels) | 6 files, ~170 lines | 7 |
 | `SITE` | Site-wide Behaviour (browser check, menu, page transitions, 404, page titles, error handling) | ~20 files, ~410 lines | 14 |
-| `REL` | Delivery Rules (quality gates, publishing, version numbers) | 3 files plus pipeline, ~130 lines | 12 |
+| `REL` | Delivery Rules (quality gates, publishing, version numbers) | 4 files plus pipeline, ~130 lines | 13 |
 
-Total: 92 rules (92 Active, 0 Retired). Because there are eight domains, this document uses the split layout and will stay split on future runs.
+Total: 93 rules (93 Active, 0 Retired). Because there are eight domains, this document uses the split layout and will stay split on future runs.
 
 The ten content files that feed the pages (about 11 MB, mostly pictures and long text) are data, not logic. Their structure and flags were checked; where a rule depends on a flag in that data it is stated in the relevant domain.
 
@@ -198,6 +198,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-009 | `.github/workflows/ci.yml:9-11` | concurrency |
 | REL-BR-010 | `scripts/set-version.js:10-14`, `scripts/set-version.js:20-23` | version format check |
 | REL-BR-011 | `.github/workflows/ci.yml:18-21`, `.github/workflows/ci.yml:80-82`, `.nvmrc` | Node versions |
+| REL-BR-012 | `browserslist:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13` | build targets match the browser allowlist |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 1acd382 -->
+<!-- baseline: b670ffd -->

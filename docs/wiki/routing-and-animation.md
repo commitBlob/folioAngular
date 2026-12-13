@@ -6,7 +6,7 @@ resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f559
 tags: [control-flow, routing, animation, footgun]
 timestamp: 2026-07-08T00:00:00Z
 anchors:
-  - src/app/app.routes.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/app.routes.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
   - src/app/animations.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
@@ -21,12 +21,12 @@ The slide transition between pages is wired across 4 files with no single file s
 
 ## The flow
 
-1. **`src/app/app.routes.ts`** — each top-level `Route` carries `data: { animation: '<name>' }` (verbatim values below). Lazy pages use pre-Ivy string `loadChildren`, e.g. `loadChildren: 'app/+about-page/about-page.module#AboutPageModule'` (`app.routes.ts:17`) — app-root-relative path, `#` before the exported module class name. This string form is why the app cannot move to Ivy/dynamic-import `loadChildren` without a framework upgrade.
+1. **`src/app/app.routes.ts`** — each top-level `Route` carries `data: { animation: '<name>' }` (verbatim values below). Lazy pages use dynamic-`import()` `loadChildren`, e.g. `loadChildren: () => import('./+about-page/about-page.module').then(m => m.AboutPageModule)` (`app.routes.ts:17`) — a path relative to `app.routes.ts`, resolved to its own chunk by webpack. (Until Angular 8 this was a string, `'app/+about-page/about-page.module#AboutPageModule'`; that form is removed in Angular 9.)
 
    | Route | `data.animation` | Notes |
    |---|---|---|
    | `''` (redirect → `about`) | `'home'` | `app.routes.ts:9-14` |
-   | `about` | `'about'` | lazy, `about-page.module#AboutPageModule` |
+   | `about` | `'about'` | lazy, `import('./+about-page/about-page.module')` |
    | `contact` | `'contact'` | lazy |
    | `portfolio` | `'portfolio'` | lazy |
    | `skills` | `'skills'` | lazy |
