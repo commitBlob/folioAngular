@@ -46,3 +46,9 @@ Both verified via `npm run lint`, `npm run test:ci` (133/133 passing, coverage a
 Anchors re-verified and bumped to `ef91dbc`. `.angular-cli.json` is gone, so the index now anchors `angular.json`. Changes reflected in the wiki: RxJS 6 pipeable style without `rxjs-compat`; `preserveWhitespaces: false` with `ngPreserveWhitespaces` on five containers; `handleHttpError` replaces six copied `handleError` methods (`src/app/shared/http/handle-http-error.ts`, rethrows an `Error`); the social icon `type` contract (`in`/`ex`/`dl`, base-relative CV URL); and the release job now stamps `package.json`/`package-lock.json` and pushes with `RELEASE_PAT` from the `release` environment.
 
 Verified with `npm run lint`, `npm run test:ci` (149/149), `npm run build:gh-pages`, and `tools/visual-regression` (0.000% against the 5.2 baseline).
+
+## [2026-12-13] update | Angular 6.1 → 7.2 upgrade (core/CLI 7.3, TypeScript 3.2, Material 7.3)
+
+`package.json` anchor bumped to `5fd3075`; version claims in `index.md`, `shared-infrastructure.md`, `CLAUDE.md` and `README.md` now say Angular 7.2. New `index.md` row "Angular 7 toolchain pins" (TypeScript `>=3.1.1 <3.3`, `importHelpers` + `tslib`, codelyzer 4.5, matching Material/CDK versions, and why `ng update` on CLI 7 must not be used with `--force`). Local Node was found to be 9.11.2 while `.nvmrc`/CI use Node 10; the upgrade was verified on Node 10.24.1.
+
+Verified with `npm run lint` (0 warnings), `npm run test:ci` (149/149, branches 81.97%), `npm run build:gh-pages` and `build:prod`, and `tools/visual-regression` against the 6.1 baseline: worst screen 0.101% for both `ng serve` and the prod bundle, smoke 6/6. Known gap: 25 production advisories on `@angular/*` 7.x have no patched 7.x release; they clear only by moving up.

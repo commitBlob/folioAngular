@@ -25,7 +25,7 @@ npm run lint           # TSLint
 
 ## Architecture
 
-Angular 6.1 portfolio SPA (Angular CLI 6.2, RxJS 6 without `rxjs-compat`, TypeScript 2.9, Angular Material 6). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 7.2 portfolio SPA (Angular CLI 7.3, RxJS 6 without `rxjs-compat`, TypeScript 3.2, Angular Material 7). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 

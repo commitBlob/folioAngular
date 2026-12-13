@@ -1,12 +1,12 @@
 ---
 type: Index
 title: folioAngular Wiki — Dense Map
-description: One-pass map of the folioAngular Angular 6.1 portfolio SPA — directories, commands, conventions, and the file/test/fixture matrix.
+description: One-pass map of the folioAngular Angular 7.2 portfolio SPA — directories, commands, conventions, and the file/test/fixture matrix.
 resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f5591808f3588a37f9ea7c
 tags: [index, map, angular, portfolio-spa]
 timestamp: 2026-07-08T00:00:00Z
 anchors:
-  - package.json@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
+  - package.json@5fd30754e4c09d7030c5b9342dfc646ad68e4817
   - .github/workflows/ci.yml@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
   - angular.json@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
   - .releaserc.json@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
@@ -26,7 +26,7 @@ anchors:
 
 # folioAngular — Dense Map
 
-Angular 6.1 (CLI 6.2, RxJS 6, TypeScript 2.9, Material 6) portfolio single-page app. No backend — every "API" call is `HttpClient.get()` against a static JSON file under `src/assets/data/projectdissimilar/`. 189 tracked files total; ~90 TypeScript sources under `src/app/`.
+Angular 7.2 (CLI 7.3, RxJS 6, TypeScript 3.2, Material 7) portfolio single-page app. No backend — every "API" call is `HttpClient.get()` against a static JSON file under `src/assets/data/projectdissimilar/`. 189 tracked files total; ~90 TypeScript sources under `src/app/`.
 
 **Repo verdict:** small and highly greppable — one concept ≈ one small file for most of the tree. This map plus 4 domain pages is the whole wiki; do not expect (or add) a page per file.
 
@@ -72,7 +72,7 @@ Facts an agent cannot get from a single grep — read this before editing.
 
 | Rule | Detail | Citation |
 |---|---|---|
-| Lazy route module syntax | Pre-Ivy **string** `loadChildren`, form `'app/+X-page/x-page.module#XPageModule'` (app-root-relative path, `#` before class name). Still the only supported form on Angular 6; dynamic `import()` syntax arrives in Angular 8. | `src/app/app.routes.ts:17,22,27,32,37,42` |
+| Lazy route module syntax | Pre-Ivy **string** `loadChildren`, form `'app/+X-page/x-page.module#XPageModule'` (app-root-relative path, `#` before class name). Still the only supported form on Angular 7; dynamic `import()` syntax arrives in Angular 8. | `src/app/app.routes.ts:17,22,27,32,37,42` |
 | `.routes.ts` export shape | Every feature `*.routes.ts` exports `const XRoutes: ModuleWithProviders = RouterModule.forChild(routes)` — not a raw `Routes` array — and is imported straight into the module's `imports`. | `src/app/+about-page/about-page.routes.ts:6-12` |
 | Services live in module `providers` | Never provided in a component; every feature module's `@NgModule({ providers: [XService] })`. | `src/app/+about-page/about-page.module.ts:18-20` |
 | JSON fetch URLs | Always the literal relative string `'./assets/data/projectdissimilar/<name>.json'` passed to `HttpClient.get()` — not an environment-driven base URL. | `src/app/+about-page/about-page.service.ts:16,20` |
@@ -80,6 +80,7 @@ Facts an agent cannot get from a single grep — read this before editing.
 | RxJS 6 pipeable style, no `rxjs-compat` | Creation functions from `'rxjs'` (`of`, `throwError`, `forkJoin` (array form), `Subscription`), operators from `'rxjs/operators'` inside `.pipe(...)`. `rxjs-compat` is **not** installed, so RxJS 5 forms (`import 'rxjs/add/...'`, `Observable.of/throw/forkJoin`, `rxjs/Observable` deep imports, chained `.map()`/`.catch()`) will fail to compile. | `src/app/+about-page/about-page.service.ts:4-5` |
 | Whitespace is stripped from templates | `preserveWhitespaces: false` (the Angular 6 default, also set explicitly) removes whitespace-only text between elements. Where a space or inline gap is visual, the container carries `ngPreserveWhitespaces`: about-page `.about-page-content` buttons, experience `@company` / `@school` lines, project-details `.dot_list` and `.gallery-hint`. Dropping the attribute reintroduces a pixel regression. | `src/tsconfig.app.json`, `src/app/+about-page/about-page.component.html:41`, `src/app/+experience-page/experience-page.component.html:18,57` |
 | Social icon `type` drives link behaviour | `social_icons.json` entries are `in` (in-app `routerLink`, same tab), `ex` (external, `target=_blank` + `rel=noopener noreferrer`) or `dl` (CV download, the only link with `download`). Unknown types render no link and log a console error. The `dl` URL is relative to `<base href>` (`assets/…`, never `../assets/…`, which escapes `/folioAngular/` on GitHub Pages). Icon-only links need `aria-label`. | `src/app/+about-page/social-icon.ts`, `src/app/+about-page/about-page.component.html:33-39`, `src/assets/data/projectdissimilar/social_icons.json` |
+| Angular 7 toolchain pins | `typescript` is pinned to `3.2.4` because `@angular/compiler-cli@7.2` only accepts `>=3.1.1 <3.3`. `tsconfig.json` sets `importHelpers: true`, so `tslib` must stay in `dependencies`. `codelyzer` is `~4.5.0` (4.2 caps Angular at <7) and the removed `invoke-injectable` rule is not configured. `@angular/cdk` and `@angular/material-moment-adapter` must match the `@angular/material` version (7.3.x). **Upgrade caveat:** `ng update` from CLI 7 resolves peers against today's registry (Angular 22) and fails or, with `--force`, rewrites core/RxJS/TypeScript to latest; install the target packages with `npm` instead and check each schematic's migration data against `src/`. | `package.json`, `tsconfig.json:4`, `tslint.json` |
 | No component styles | All SCSS routes through the single entry `src/assets/styles/main.scss` (`angular.json:23-25`); no `@Component` in the repo declares `styleUrls`. | `angular.json:23-25` |
 | `faqs` and `**` routes have no `data.animation` | `getRouteAnimation()` returns `undefined` for these paths; the `'* <=> *'` transition still fires but with an undefined trigger value. Don't assume every route animates identically. | `src/app/app.routes.ts:40-43,49-52` |
 | Route animation reads `activatedRouteData`, not `route.data` | `getRouteAnimation(outlet) { return outlet.activatedRouteData.animation; }`, called with the `#route="outlet"` template ref on `<router-outlet>`. | `src/app/app.component.ts:29-31`, `src/app/app.component.html:10-11` |
