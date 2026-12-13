@@ -39,7 +39,7 @@ CLAUDE.md (repo root) claims: "Every page folder contains the same four files: `
 2. **`*.module.ts`** imports `CommonModule` + the page's own `XRoutes`, declares `XComponent`, and provides `XService` — never provides the service on the component itself. `src/app/+about-page/about-page.module.ts:10-21`.
 3. **`*.service.ts`** is `@Injectable()` (module-provided, see above), injects `HttpClient`, does `this.http.get('./assets/data/projectdissimilar/<name>.json').pipe(catchError(this.handleError))` per method (RxJS 6 pipeable operators), and aliases the shared `handleHttpError` (`src/app/shared/http/handle-http-error.ts`) as a private `handleError` (log `'Whoops, something went wrong'`, rethrow an `Error`). `src/app/+about-page/about-page.service.ts:11-21`.
 4. **`*.component.ts`** is presentational, injects the service (and often `Meta`/`Title`/`MetaTagsService`), calls the service in `ngOnInit`.
-5. Registered lazily in root `app.routes.ts` via string `loadChildren: 'app/+x-page/x-page.module#XPageModule'` — see [routing-and-animation.md](./routing-and-animation.md).
+5. Registered lazily in root `app.routes.ts` via dynamic-import `loadChildren: () => import('./+x-page/x-page.module').then(m => m.XPageModule)` — see [routing-and-animation.md](./routing-and-animation.md).
 
 ## Deviations (real, current, code-confirmed)
 

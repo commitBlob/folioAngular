@@ -3,7 +3,7 @@
 [![CI](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml/badge.svg)](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/commitBlob/folioAngular)](https://github.com/commitBlob/folioAngular/releases)
 
-Personal portfolio SPA of Maro Radovic, built with Angular 7.2 (Angular CLI 7.3). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
+Personal portfolio SPA of Maro Radovic, built with Angular 8.2 (Angular CLI 8.3). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
 
 ## Development
 

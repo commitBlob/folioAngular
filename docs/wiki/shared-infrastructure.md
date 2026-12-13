@@ -7,7 +7,7 @@ tags: [subsystem, di, navigation, browser-detection, meta-tags, footgun]
 timestamp: 2026-07-08T00:00:00Z
 anchors:
   - src/app/shared/shared.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/shared/materialModule.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/shared/materialModule.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
   - src/app/shared/navigation/navigation-items.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/navigation/navigation.inteface.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/navigation/navigation.service.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
@@ -35,7 +35,7 @@ Five small files under `src/app/shared/` each look trivial in isolation, but tog
 
 ## `MaterialModule` (`src/app/shared/materialModule.ts`)
 
-Single-barrel import from `@angular/material` (still supported on Material 7; deprecated in Material 8 and removed in 9, so this file must move to per-module entry points such as `@angular/material/tabs` before that upgrade). Modules re-exported (lines 18-29): `MatTabsModule, MatCardModule, MatCheckboxModule, MatInputModule, MatSelectModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatDatepickerModule, MatExpansionModule`. Providers (38-42) wire the Moment date adapter for `MatDatepickerModule`: `DateAdapter → MomentDateAdapter`, `MAT_DATE_FORMATS → MAT_MOMENT_DATE_FORMATS`, `MAT_DATE_LOCALE → 'en-GB'`. Imported both by `AppModule` directly (`app.module.ts:13,32`) and via `SharedModule`/individual feature modules (e.g. `faqs-page.module.ts:7,14`, `contact-page.module.ts:11,17`) — i.e. some feature modules import it directly rather than relying on `SharedModule`'s re-export.
+Per-component imports (`@angular/material/button`, `…/tabs`, `…/core` for the date tokens, and `@angular/material-moment-adapter`), as required from Material 8 (the single `@angular/material` barrel is removed in 9; the Material 8 migration split it, `materialModule.ts:3-14`). Modules re-exported (lines 16-27): `MatTabsModule, MatCardModule, MatCheckboxModule, MatInputModule, MatSelectModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatDatepickerModule, MatExpansionModule`. Providers (38-42) wire the Moment date adapter for `MatDatepickerModule`: `DateAdapter → MomentDateAdapter`, `MAT_DATE_FORMATS → MAT_MOMENT_DATE_FORMATS`, `MAT_DATE_LOCALE → 'en-GB'`. Imported both by `AppModule` directly (`app.module.ts:13,32`) and via `SharedModule`/individual feature modules (e.g. `faqs-page.module.ts:7,14`, `contact-page.module.ts:11,17`) — i.e. some feature modules import it directly rather than relying on `SharedModule`'s re-export.
 
 ## Navigation (`src/app/shared/navigation/`)
 

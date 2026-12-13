@@ -29,13 +29,13 @@ npm run lint           # TSLint
 
 ## Architecture
 
-Angular 7.2 portfolio SPA (Angular CLI 7.3, RxJS 6 without `rxjs-compat`, TypeScript 3.2, Angular Material 7). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 8.2 portfolio SPA (Angular CLI 8.3, RxJS 6 without `rxjs-compat`, TypeScript 3.5, Angular Material 8). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 
 Each page is a lazy-loaded feature module using the `+` prefix convention. Most page folders follow a four-file shape — `*.component.ts`, `*.module.ts`, `*.routes.ts`, `*.service.ts` — but several deviate (e.g. `+faqs-page` has no `faqs-page.component.ts`; `+portfolio-page/project-details` has no `.routes.ts` and is routed eagerly). See [feature-page-pattern.md](./docs/wiki/feature-page-pattern.md) for the full pattern and every deviation before assuming uniformity. Services fetch static JSON from `src/assets/data/`; components are presentational.
 
-Routes are registered in `app.routes.ts` via string-based `loadChildren` (pre-Ivy syntax; dynamic `import()` only arrives in Angular 8). Each route carries a `data: { animation: '...' }` key consumed by the router animation in `app.component.ts`.
+Routes are registered in `app.routes.ts` via dynamic-`import()` `loadChildren` with relative paths (the string form is removed in Angular 9). Each route carries a `data: { animation: '...' }` key consumed by the router animation in `app.component.ts`.
 
 ### Shared infrastructure
 
