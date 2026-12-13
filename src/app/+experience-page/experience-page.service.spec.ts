@@ -57,7 +57,7 @@ describe('ExperiencePageService', () => {
   it('handleError maps message, status and the server-error fallback', () => {
     const collect = (err: any): string => {
       let msg: string;
-      (service as any).handleError(err).subscribe(null, (e: string) => (msg = e));
+      (service as any).handleError(err).subscribe(null, (e: Error) => (msg = e.message));
       return msg;
     };
     expect(collect({ message: 'boom' })).toBe('boom');

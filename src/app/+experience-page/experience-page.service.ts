@@ -1,40 +1,32 @@
 // Core
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/operator/catch';
-import 'rxjs/add/operator/map';
-import 'rxjs/add/observable/throw';
+import { Observable } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+import { handleHttpError } from '../shared/http/handle-http-error';
 
 @Injectable()
 export class ExperiencePageService {
+  private readonly handleError = handleHttpError;
+
   constructor(private http: HttpClient) {}
 
   getProjectsList(): Observable<any> {
-    return this.http.get('./assets/data/projectdissimilar/projects.json')
-      .map((res: any[]) => ({ payload: res }))
-      .catch(this.handleError);
+    return this.http.get('./assets/data/projectdissimilar/projects.json').pipe(
+      map((res: any[]) => ({ payload: res })),
+      catchError(this.handleError)
+    );
   }
 
   getPositions(): Observable<any> {
-    return this.http.get('./assets/data/projectdissimilar/positions.json').catch(this.handleError);
+    return this.http.get('./assets/data/projectdissimilar/positions.json').pipe(catchError(this.handleError));
   }
 
   getEducation(): Observable<any> {
-    return this.http.get('./assets/data/projectdissimilar/education.json').catch(this.handleError);
+    return this.http.get('./assets/data/projectdissimilar/education.json').pipe(catchError(this.handleError));
   }
 
   getCareerProgression(): Observable<any> {
-    return this.http.get('./assets/data/projectdissimilar/career_progression.json').catch(this.handleError);
-  }
-
-  /**
-   * Handle HTTP error
-   */
-  private handleError(error: any) {
-    const errMsg = (error.message) ? error.message :
-      error.status ? `${error.status} - ${error.statusText}` : 'Server error';
-    console.error('Whoops, something went wrong', errMsg);
-    return Observable.throw(errMsg);
+    return this.http.get('./assets/data/projectdissimilar/career_progression.json').pipe(catchError(this.handleError));
   }
 }

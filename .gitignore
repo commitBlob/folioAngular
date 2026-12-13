@@ -42,3 +42,9 @@ testem.log
 .DS_Store
 Thumbs.db
 
+
+# git worktrees created by Claude Code / create-worktree
+/.trees
+
+# visual-regression screenshots (see tools/visual-regression/README.md)
+/screenshots

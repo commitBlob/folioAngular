@@ -1,9 +1,8 @@
 // Core
 import { Component, OnInit } from '@angular/core';
-import { Observable } from 'rxjs/Observable';
+import { forkJoin } from 'rxjs';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
-import 'rxjs/add/observable/forkJoin';
 
 // App specific
 import { AboutPageService } from './about-page.service';
@@ -50,10 +49,10 @@ export class AboutPageComponent implements OnInit {
   ngOnInit(): void {
     this.setMetaData();
     this.calculateAge();
-    Observable.forkJoin(
+    forkJoin([
       this.aboutMeService.getImages(),
       this.aboutMeService.getSocialIcons()
-    ).subscribe( (res) => {
+    ]).subscribe( (res) => {
       this.profilePictures = res[0];
       this.socialIcons = res[1];
       this.isLoading = false;

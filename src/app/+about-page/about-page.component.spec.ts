@@ -2,8 +2,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
+import { of } from 'rxjs';
 
 import { AboutPageComponent } from './about-page.component';
 import { AboutPageService } from './about-page.service';
@@ -19,8 +18,8 @@ describe('AboutPageComponent', () => {
 
   beforeEach(() => {
     aboutService = {
-      getImages: () => Observable.of(['pic1', 'pic2']),
-      getSocialIcons: () => Observable.of(['twitter'])
+      getImages: () => of(['pic1', 'pic2']),
+      getSocialIcons: () => of(['twitter'])
     };
     router = { navigate: jest.fn() };
     meta = metaSpy();

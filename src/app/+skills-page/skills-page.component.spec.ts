@@ -1,8 +1,7 @@
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Meta, Title } from '@angular/platform-browser';
-import { Observable } from 'rxjs/Observable';
-import 'rxjs/add/observable/of';
+import { of } from 'rxjs';
 import * as moment from 'moment/moment';
 
 import { SkillsPageComponent } from './skills-page.component';
@@ -20,11 +19,11 @@ describe('SkillsPageComponent', () => {
     title = titleSpy();
 
     const skillsService = {
-      getSkillsList: () => Observable.of([
+      getSkillsList: () => of([
         { name: 'a', 'font-awesome': true },
         { name: 'b' }
       ]),
-      getSkillsContent: () => Observable.of([{ blurb: 'hi' }])
+      getSkillsContent: () => of([{ blurb: 'hi' }])
     };
 
     TestBed.configureTestingModule({

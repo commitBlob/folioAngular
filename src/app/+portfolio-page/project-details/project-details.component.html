@@ -12,12 +12,12 @@
       <span class="gallery_chevron_right fas fa-caret-right" (click)="next()"></span>
     </div>
     <div class="project-details-images-list">
-      <ul class="dot_list">
+      <ul class="dot_list" ngPreserveWhitespaces>
         <ng-template ngFor let-image [ngForOf]="galleryList" let-i="index">
           <li class="dot" (click)="imageSelected(i)" [ngClass]="{'active': activeImageIndex === i}"></li>
         </ng-template>
       </ul>
-      <div class="gallery-hint" *ngIf="galleryList.length > 1">
+      <div class="gallery-hint" *ngIf="galleryList.length > 1" ngPreserveWhitespaces>
         <span class="fas fa-caret-left"></span>
         <span class="gallery-hint__text">swipe or use arrow keys</span>
         <span class="fas fa-caret-right"></span>
