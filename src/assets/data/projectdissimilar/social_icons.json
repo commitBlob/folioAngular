@@ -2,8 +2,8 @@
   {
     "icon": "fas fa-at",
     "url": "/contact",
-    "name": "email",
-    "type": "ex"
+    "name": "Contact",
+    "type": "in"
   },
   {
     "icon": "fab fa-linkedin-in",
@@ -19,7 +19,7 @@
   },
   {
     "icon": "fas fa-cloud-download-alt",
-    "url": "../assets/CV_MaroRadovic.pdf",
+    "url": "assets/CV_MaroRadovic.pdf",
     "name": "Download CV",
     "type": "dl"
   }

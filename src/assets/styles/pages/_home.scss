@@ -124,8 +124,14 @@
 
       li {
         list-style: none;
+
         font-size: calc(35px * 0.8);
         position: relative;
+
+        // 2 x the ul's .7em side padding at 16px (the gap the old one-ul-per-icon markup gave), expressed in li em
+        & + li {
+          margin-left: .8em;
+        }
 
         &:hover {
           animation-name:pulse-big;
