@@ -1,0 +1,313 @@
+<title>Folio Angular 7.2 Stack</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. One toolchain figure (before above, after below), one runtime figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.tall svg { min-width: 600px; max-width: 760px; margin: 0 auto; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  /* svg parts */
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .chip { fill: none; stroke: var(--muted); stroke-width: 1; }
+  .chip.chg { fill: var(--accent); stroke: var(--accent); }
+  .chiptext { font: 500 11px var(--font-mono); fill: var(--muted); }
+  .chiptext.chg { fill: var(--bg); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 6.1 to 7.2</p>
+    <h1>The stack moved up one major. The app's shape did not.</h1>
+    <p class="lede">Angular, the CLI, TypeScript and Material each moved to their 7.x line. Modules, routing, data flow and deployment are the same as on 6.1. What changed is the toolchain underneath and three small runtime details.</p>
+    <ul class="verdict">
+      <li><b>0.101%</b> worst screen change, 22 screens</li>
+      <li><b>149/149</b> unit tests</li>
+      <li><b>0</b> new console errors</li>
+      <li><b>Node 10.24.1</b> locally, same as CI</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Build chain, before and after</h2>
+    <figure>
+      <div class="diagram wide">
+        <svg viewBox="0 0 880 400" role="img" aria-label="Build chain on Angular 6.1 above and 7.2 below. TypeScript, the AOT compiler and the bundler each moved to a new version; node-sass and the dist output to GitHub Pages are unchanged.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <text class="rowlabel" x="10" y="72">Angular 6.1</text>
+          <text class="rowsub" x="10" y="92">CLI 6.2.9</text>
+
+          <rect class="box old" x="110" y="45" width="150" height="62" rx="4"/>
+          <text class="t" x="185" y="71" text-anchor="middle">TypeScript</text>
+          <text class="v" x="185" y="91" text-anchor="middle">2.9.2</text>
+          <line x1="260" y1="76" x2="288" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="290" y="45" width="150" height="62" rx="4"/>
+          <text class="t" x="365" y="71" text-anchor="middle">AOT compiler</text>
+          <text class="v" x="365" y="91" text-anchor="middle">compiler-cli 6.1.10</text>
+          <line x1="440" y1="76" x2="468" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="470" y="45" width="150" height="62" rx="4"/>
+          <text class="t" x="545" y="71" text-anchor="middle">Bundler</text>
+          <text class="v" x="545" y="91" text-anchor="middle">build-angular 0.8</text>
+          <line x1="620" y1="76" x2="648" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box same" x="650" y="45" width="150" height="62" rx="4"/>
+          <text class="t" x="725" y="71" text-anchor="middle">Output</text>
+          <text class="v" x="725" y="91" text-anchor="middle">dist/ → GitHub Pages</text>
+
+          <line x1="545" y1="140" x2="545" y2="111" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text class="lbl" x="555" y="130">SCSS → CSS</text>
+          <rect class="box same" x="470" y="140" width="150" height="36" rx="4"/>
+          <text class="v" x="545" y="162" text-anchor="middle">node-sass 4.14.1</text>
+
+          <line class="rule" x1="10" y1="200" x2="870" y2="200"/>
+
+          <text class="rowlabel" x="10" y="272">Angular 7.2</text>
+          <text class="rowsub" x="10" y="292">CLI 7.3.10</text>
+
+          <rect class="box chg" x="110" y="245" width="150" height="62" rx="4"/>
+          <text class="t" x="185" y="271" text-anchor="middle">TypeScript</text>
+          <text class="v chg" x="185" y="291" text-anchor="middle">3.2.4</text>
+          <line x1="260" y1="276" x2="288" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="290" y="245" width="150" height="62" rx="4"/>
+          <text class="t" x="365" y="271" text-anchor="middle">AOT compiler</text>
+          <text class="v chg" x="365" y="291" text-anchor="middle">compiler-cli 7.2.16</text>
+          <line x1="440" y1="276" x2="468" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="470" y="245" width="150" height="62" rx="4"/>
+          <text class="t" x="545" y="271" text-anchor="middle">Bundler</text>
+          <text class="v chg" x="545" y="291" text-anchor="middle">build-angular 0.13.10</text>
+          <line x1="620" y1="276" x2="648" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box same" x="650" y="245" width="150" height="62" rx="4"/>
+          <text class="t" x="725" y="271" text-anchor="middle">Output</text>
+          <text class="v" x="725" y="291" text-anchor="middle">dist/ → GitHub Pages</text>
+
+          <line x1="545" y1="340" x2="545" y2="311" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text class="lbl" x="555" y="330">SCSS → CSS</text>
+          <rect class="box same" x="470" y="340" width="150" height="36" rx="4"/>
+          <text class="v" x="545" y="362" text-anchor="middle">node-sass 4.14.1</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="swatch old"></i>6.1 version</span>
+        <span><i class="swatch"></i>version moved in 7.2</span>
+        <span><i class="swatch same"></i>unchanged</span>
+      </div>
+      <figcaption>TypeScript, the AOT compiler and the bundler moved together. The Angular compiler only accepts TypeScript from 3.1.1 up to (not including) 3.3, which is why TypeScript is pinned to 3.2.4. node-sass and the GitHub Pages output are untouched.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>What a visitor's browser runs</h2>
+    <figure>
+      <div class="diagram tall">
+        <svg viewBox="0 0 700 510" role="img" aria-label="Runtime layers from browser down to static JSON. Only the polyfills layer and the main bundle layer changed in 7.2; lazy feature modules, services and static JSON are unchanged.">
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <rect class="box same" x="20" y="10" width="520" height="52" rx="4"/>
+          <text class="t" x="36" y="32">Browser</text>
+          <text class="v" x="36" y="50">Chrome / Firefox allowlist (BrowserDetectService)</text>
+          <rect class="chip" x="556" y="26" width="124" height="22" rx="11"/>
+          <text class="chiptext" x="618" y="41" text-anchor="middle">unchanged</text>
+
+          <line x1="280" y1="62" x2="280" y2="94" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <text class="lbl" x="292" y="83">GET index.html</text>
+
+          <rect class="box chg" x="20" y="96" width="520" height="52" rx="4"/>
+          <text class="t" x="36" y="118">index.html + polyfills</text>
+          <text class="v" x="36" y="136">core-js es6, zone.js 0.8.29; es7/reflect import removed</text>
+          <rect class="chip chg" x="556" y="112" width="124" height="22" rx="11"/>
+          <text class="chiptext chg" x="618" y="127" text-anchor="middle">changed in 7.2</text>
+
+          <line x1="280" y1="148" x2="280" y2="180" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <text class="lbl" x="292" y="169">loads bundles, boots Angular</text>
+
+          <rect class="box chg" x="20" y="182" width="520" height="52" rx="4"/>
+          <text class="t" x="36" y="204">main bundle: AppModule + router</text>
+          <text class="v" x="36" y="222">Material + CDK 7.3.7, RxJS 6.6.7, tslib 1.14.1 (new)</text>
+          <rect class="chip chg" x="556" y="198" width="124" height="22" rx="11"/>
+          <text class="chiptext chg" x="618" y="213" text-anchor="middle">changed in 7.2</text>
+
+          <line x1="280" y1="234" x2="280" y2="266" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <text class="lbl" x="292" y="255">route match, load chunk</text>
+
+          <rect class="box same" x="20" y="268" width="520" height="52" rx="4"/>
+          <text class="t" x="36" y="290">6 lazy feature modules</text>
+          <text class="v" x="36" y="308">about, contact, experience, faqs, portfolio, skills (string loadChildren)</text>
+          <rect class="chip" x="556" y="284" width="124" height="22" rx="11"/>
+          <text class="chiptext" x="618" y="299" text-anchor="middle">unchanged</text>
+
+          <line x1="280" y1="320" x2="280" y2="352" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <text class="lbl" x="292" y="341">component asks its service</text>
+
+          <rect class="box same" x="20" y="354" width="520" height="52" rx="4"/>
+          <text class="t" x="36" y="376">Feature services + HttpClient</text>
+          <text class="v" x="36" y="394">catchError(handleHttpError), RxJS 6 pipeable operators</text>
+          <rect class="chip" x="556" y="370" width="124" height="22" rx="11"/>
+          <text class="chiptext" x="618" y="385" text-anchor="middle">unchanged</text>
+
+          <line x1="280" y1="406" x2="280" y2="438" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+          <text class="lbl" x="292" y="427">GET ./assets/data/…json</text>
+
+          <rect class="box same" x="20" y="440" width="520" height="52" rx="4"/>
+          <text class="t" x="36" y="462">Static JSON in src/assets/data/</text>
+          <text class="v" x="36" y="480">10 files, about 11 MB, no backend</text>
+          <rect class="chip" x="556" y="456" width="124" height="22" rx="11"/>
+          <text class="chiptext" x="618" y="471" text-anchor="middle">unchanged</text>
+        </svg>
+      </div>
+      <figcaption>The request path is identical to 6.1. Two layers changed: the polyfills lose one import (the CLI now injects the reflect polyfill for JIT builds itself), and the main bundle carries Material 7.3.7 plus <code>tslib</code>, because the schematic switched on <code>importHelpers</code>.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Package</th><th class="num">6.1</th><th class="num">7.2</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>@angular/* (core, common, router, forms, …)</td><td class="num">6.1.10</td><td class="num up">7.2.16</td><td>Target</td></tr>
+          <tr><td>@angular/cli</td><td class="num">6.2.9</td><td class="num up">7.3.10</td><td>Target</td></tr>
+          <tr><td>@angular-devkit/build-angular</td><td class="num">0.8.x</td><td class="num up">0.13.10</td><td>Pulled by the CLI update</td></tr>
+          <tr><td>TypeScript</td><td class="num">2.9.2</td><td class="num up">3.2.4</td><td>compiler-cli 7.2 needs &gt;=3.1.1 &lt;3.3</td></tr>
+          <tr><td>Material, CDK, moment adapter</td><td class="num">6.4.7</td><td class="num up">7.3.7</td><td>Installed with npm (see risks)</td></tr>
+          <tr><td>codelyzer</td><td class="num">4.2.1</td><td class="num up">4.5.0</td><td>4.2 caps Angular below 7; removed rule dropped from tslint</td></tr>
+          <tr><td>tslib</td><td class="num">not direct</td><td class="num up">^1.9.0 (1.14.1)</td><td>Needed by <code>importHelpers</code></td></tr>
+          <tr><td>moment</td><td class="num">2.30.1</td><td class="num up">2.31.0</td><td>Clears an advisory (review fix)</td></tr>
+          <tr><td>Local Node</td><td class="num">9.11.2</td><td class="num up">10.24.1</td><td>Now matches <code>.nvmrc</code> and CI</td></tr>
+          <tr class="same"><td>RxJS, zone.js, Jest, jest-preset-angular, node-sass</td><td class="num">6.6.7 · 0.8.29 · 23.6 · 6.0.1 · 4.14.1</td><td class="num">unchanged</td><td>Jest 23 accepts TypeScript 3.x, so the test stack stayed</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the 6.1 baseline, desktop and mobile, 22 screens: worst is 0.101% (mobile, FAQ panel expanded). The dev server and the production bundle gave identical numbers, so the differences come from Material 7, not from how the app is compiled. Threshold was 0.5% per screen.</li>
+      <li>Node alone, 6.1 code on Node 10 against Node 9: 0.000% on all screens.</li>
+      <li>Lint clean, 149 of 149 unit tests, branch coverage 81.97% against an 80% gate, production build passes.</li>
+      <li>Smoke checks 6 of 6 at both widths: only the CV downloads, the CV is served as a PDF, Contact navigates inside the app. The production bundle logs no console errors on any route.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 7.2 is end of life.</b> <code>npm audit --production</code> reports 25 advisories (15 high) on <code>@angular/core</code>, <code>common</code>, <code>compiler</code> and <code>router</code>, and none has a patched 7.x release. Exposure here is low: static same-origin JSON, no server rendering, no user-supplied HTML. They clear only by continuing up the version chain.</p>
+    <ul class="plain">
+      <li><b>CLI 7 <code>ng update</code> cannot be trusted today.</b> It resolves peers against the registry's current latest tags (Angular 22), so <code>ng update @angular/material@7</code> stops, and <code>--force</code> rewrites core, RxJS and TypeScript to latest. Material was installed directly with npm, and its v7 migration data was checked against <code>src/</code>: nothing applied.</li>
+      <li>Coverage headroom is 1.97 points over the branch gate, so a new untested branch can fail CI.</li>
+    </ul>
+  </section>
+
+  <footer>Verified at commit 12414f1 on Node 10.24.1 / npm 6.14.12. Source of truth is the repository; this page is a snapshot for the 6.1 to 7.2 step.</footer>
+</main>
