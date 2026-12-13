@@ -4,7 +4,7 @@
 |-------|-------|
 | Generated | 2026-12-13 |
 | Model | Claude Sonnet 5.5 |
-| Test suite | Jest unit tests: 24 test files, 149 tests, all passing at the time of extraction |
+| Test suite | Jest unit tests: 24 test files, 150 tests, all passing at the time of extraction |
 | Confidence ceiling | **High** (most behaviour is evidenced by tests; visual-only behaviour such as hover effects is evidenced by code and styles only) |
 
 ## Table of Contents
@@ -188,8 +188,8 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | SITE-EC-003 | `src/app/shared/http/handle-http-error.ts:8-13` | logged only |
 | SITE-LH-001 | `src/index.html:5-5`, `src/app/shared/profile/profile.ts:3-3` | static title copy |
 | REL-BR-001 | `.github/workflows/ci.yml:14-23`, `.github/workflows/ci.yml:41-44`, `.github/workflows/ci.yml:62-65` | lint required |
-| REL-BR-002 | `.github/workflows/ci.yml:25-34`, `jest.config.js:21-28` | tests and coverage floors |
-| REL-BR-003 | `jest.config.js:14-20` | coverage exclusions |
+| REL-BR-002 | `.github/workflows/ci.yml:25-34`, `jest.config.js:15-22` | tests and coverage floors |
+| REL-BR-003 | `jest.config.js:8-14` | coverage exclusions |
 | REL-BR-004 | `.github/workflows/ci.yml:3-7`, `.github/workflows/ci.yml:92-95` | publish from main only |
 | REL-BR-005 | `.github/workflows/ci.yml:51-51`, `package.json:11-11` | base path |
 | REL-BR-006 | `.releaserc.json:1-13`, `CLAUDE.md` | versions from commit messages (CI / Releases section) |
@@ -200,4 +200,4 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-011 | `.github/workflows/ci.yml:18-21`, `.github/workflows/ci.yml:80-82`, `.nvmrc` | Node versions |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 12414f1 -->
+<!-- baseline: 1acd382 -->

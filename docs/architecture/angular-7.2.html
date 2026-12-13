@@ -119,7 +119,7 @@
     <p class="lede">Angular, the CLI, TypeScript and Material each moved to their 7.x line. Modules, routing, data flow and deployment are the same as on 6.1. What changed is the toolchain underneath and three small runtime details.</p>
     <ul class="verdict">
       <li><b>0.101%</b> worst screen change, 22 screens</li>
-      <li><b>149/149</b> unit tests</li>
+      <li><b>150/150</b> unit tests</li>
       <li><b>0</b> new console errors</li>
       <li><b>Node 10.24.1</b> locally, same as CI</li>
     </ul>
@@ -284,7 +284,8 @@
           <tr><td>tslib</td><td class="num">not direct</td><td class="num up">^1.9.0 (1.14.1)</td><td>Needed by <code>importHelpers</code></td></tr>
           <tr><td>moment</td><td class="num">2.30.1</td><td class="num up">2.31.0</td><td>Clears an advisory (review fix)</td></tr>
           <tr><td>Local Node</td><td class="num">9.11.2</td><td class="num up">10.24.1</td><td>Now matches <code>.nvmrc</code> and CI</td></tr>
-          <tr class="same"><td>RxJS, zone.js, Jest, jest-preset-angular, node-sass</td><td class="num">6.6.7 · 0.8.29 · 23.6 · 6.0.1 · 4.14.1</td><td class="num">unchanged</td><td>Jest 23 accepts TypeScript 3.x, so the test stack stayed</td></tr>
+          <tr><td>Jest, ts-jest, jest-preset-angular</td><td class="num">23.6 · 23.1 · 6.0.1</td><td class="num up">24.9 · 24.3 · 7.1.1</td><td>ts-jest 23.1 compiled without types; the CI branch-coverage gate failed (see risks)</td></tr>
+          <tr class="same"><td>RxJS, zone.js, node-sass</td><td class="num">6.6.7 · 0.8.29 · 4.14.1</td><td class="num">unchanged</td><td></td></tr>
         </tbody>
       </table>
     </div>
@@ -295,7 +296,7 @@
     <ul class="plain">
       <li>Visual diff against the 6.1 baseline, desktop and mobile, 22 screens: worst is 0.101% (mobile, FAQ panel expanded). The dev server and the production bundle gave identical numbers, so the differences come from Material 7, not from how the app is compiled. Threshold was 0.5% per screen.</li>
       <li>Node alone, 6.1 code on Node 10 against Node 9: 0.000% on all screens.</li>
-      <li>Lint clean, 149 of 149 unit tests, branch coverage 81.97% against an 80% gate, production build passes.</li>
+      <li>Lint clean, 150 of 150 unit tests, branch coverage 62 of 62 against an 80% gate (thresholds unchanged), production build passes.</li>
       <li>Smoke checks 6 of 6 at both widths: only the CV downloads, the CV is served as a PDF, Contact navigates inside the app. The production bundle logs no console errors on any route.</li>
     </ul>
   </section>
@@ -305,9 +306,9 @@
     <p class="note"><b>Angular 7.2 is end of life.</b> <code>npm audit --production</code> reports 25 advisories (15 high) on <code>@angular/core</code>, <code>common</code>, <code>compiler</code> and <code>router</code>, and none has a patched 7.x release. Exposure here is low: static same-origin JSON, no server rendering, no user-supplied HTML. They clear only by continuing up the version chain.</p>
     <ul class="plain">
       <li><b>CLI 7 <code>ng update</code> cannot be trusted today.</b> It resolves peers against the registry's current latest tags (Angular 22), so <code>ng update @angular/material@7</code> stops, and <code>--force</code> rewrites core, RxJS and TypeScript to latest. Material was installed directly with npm, and its v7 migration data was checked against <code>src/</code>: nothing applied.</li>
-      <li>Coverage headroom is 1.97 points over the branch gate, so a new untested branch can fail CI.</li>
+      <li><b>A warm Jest cache can lie.</b> Locally it reported 81.97% branch coverage while CI, starting cold, measured 79.91% and failed. ts-jest 23.1 emitted an unreachable fallback for every constructor parameter. Moving to Jest 24 and ts-jest 24 fixed the measurement; run <code>npx jest --clearCache</code> after any TypeScript or Jest change.</li>
     </ul>
   </section>
 
-  <footer>Verified at commit 12414f1 on Node 10.24.1 / npm 6.14.12. Source of truth is the repository; this page is a snapshot for the 6.1 to 7.2 step.</footer>
+  <footer>Verified at commit 1acd382 on Node 10.24.1 / npm 6.14.12. Source of truth is the repository; this page is a snapshot for the 6.1 to 7.2 step.</footer>
 </main>
