@@ -40,3 +40,9 @@ Two unrelated fixes from the same bug-hunt session.
 2. `src/app/+portfolio-page/project-details/project-details.component.ts:24` declared `activeImageTitle: '';` — a type annotation (frozen `""` string-literal type), not the initialiser (`= ''`) every sibling field around it uses. Field was actually `undefined` at runtime despite the type claiming only `''` was valid; only compiled because `galleryList = []` is untyped `any[]`, so assignments to it were always `any`. Fixed to `activeImageTitle = '';`, which also let two pre-existing `as any` casts in `project-details.component.spec.ts` be removed as no longer necessary. Not referenced anywhere in `docs/wiki/`; `project-details.component.ts` is not anchor-pinned in any wiki page's frontmatter, so no re-anchoring needed.
 
 Both verified via `npm run lint`, `npm run test:ci` (133/133 passing, coverage above `jest.config.js` gate), and `npm run build`.
+
+## [2026-12-13] update | Angular 5.2 → 6.1 upgrade; social-icon fix; shared HTTP error handler; release version sync
+
+Anchors re-verified and bumped to `ef91dbc`. `.angular-cli.json` is gone, so the index now anchors `angular.json`. Changes reflected in the wiki: RxJS 6 pipeable style without `rxjs-compat`; `preserveWhitespaces: false` with `ngPreserveWhitespaces` on five containers; `handleHttpError` replaces six copied `handleError` methods (`src/app/shared/http/handle-http-error.ts`, rethrows an `Error`); the social icon `type` contract (`in`/`ex`/`dl`, base-relative CV URL); and the release job now stamps `package.json`/`package-lock.json` and pushes with `RELEASE_PAT` from the `release` environment.
+
+Verified with `npm run lint`, `npm run test:ci` (149/149), `npm run build:gh-pages`, and `tools/visual-regression` (0.000% against the 5.2 baseline).

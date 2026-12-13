@@ -35,7 +35,7 @@ Five small files under `src/app/shared/` each look trivial in isolation, but tog
 
 ## `MaterialModule` (`src/app/shared/materialModule.ts`)
 
-Single-barrel import from `@angular/material` (Angular 5 style — this pattern is removed in later Angular Material versions, so this file cannot survive an Angular Material upgrade unchanged). Modules re-exported (lines 18-29): `MatTabsModule, MatCardModule, MatCheckboxModule, MatInputModule, MatSelectModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatDatepickerModule, MatExpansionModule`. Providers (38-42) wire the Moment date adapter for `MatDatepickerModule`: `DateAdapter → MomentDateAdapter`, `MAT_DATE_FORMATS → MAT_MOMENT_DATE_FORMATS`, `MAT_DATE_LOCALE → 'en-GB'`. Imported both by `AppModule` directly (`app.module.ts:13,32`) and via `SharedModule`/individual feature modules (e.g. `faqs-page.module.ts:7,14`, `contact-page.module.ts:11,17`) — i.e. some feature modules import it directly rather than relying on `SharedModule`'s re-export.
+Single-barrel import from `@angular/material` (still supported on Material 6; deprecated in Material 8 and removed in 9, so this file must move to per-module entry points such as `@angular/material/tabs` before that upgrade). Modules re-exported (lines 18-29): `MatTabsModule, MatCardModule, MatCheckboxModule, MatInputModule, MatSelectModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatDatepickerModule, MatExpansionModule`. Providers (38-42) wire the Moment date adapter for `MatDatepickerModule`: `DateAdapter → MomentDateAdapter`, `MAT_DATE_FORMATS → MAT_MOMENT_DATE_FORMATS`, `MAT_DATE_LOCALE → 'en-GB'`. Imported both by `AppModule` directly (`app.module.ts:13,32`) and via `SharedModule`/individual feature modules (e.g. `faqs-page.module.ts:7,14`, `contact-page.module.ts:11,17`) — i.e. some feature modules import it directly rather than relying on `SharedModule`'s re-export.
 
 ## Navigation (`src/app/shared/navigation/`)
 
@@ -63,3 +63,7 @@ Stateless helper (no HTTP), fields sourced from `profile` (above): `roleTitle = 
 - `setTwitterCard()` → `{name: 'twitter:card', value: 'summary'}` — **uses `value`, not `content`**, inconsistent with every other method here and with the real `content` key Angular's `Meta.addTag` expects for a `<meta>` tag; verify before relying on this for actual Twitter Card rendering. (21-27)
 - `setContentType()` → `{httpEquiv: 'Content-Type', content: 'text/html', charset: 'utf-8'}` (29-31).
 - **Resolved cross-file mismatch:** `roleTitle` previously disagreed with the static `<title>` in `src/index.html:5`. Both now trace to the same `profile.roleTitle` value — `MetaTagsService` by import, `index.html` by manual sync (it's outside Angular's DI, can't import the constant; currently in sync, verify by eye if either changes).
+
+## `handleHttpError` (`src/app/shared/http/handle-http-error.ts`)
+
+Shared `catchError` handler used by every HTTP-backed feature service (each aliases it as `private readonly handleError`). It builds a message from `error.message`, else `status - statusText`, else `'Server error'`, logs it with `console.error('Whoops, something went wrong', ...)`, and rethrows `new Error(message)`. It is a plain function, not an Angular provider, so it needs no module wiring. Its spec: `handle-http-error.spec.ts`.

@@ -1,15 +1,15 @@
 ---
 type: Index
 title: folioAngular Wiki — Dense Map
-description: One-pass map of the folioAngular Angular 5 portfolio SPA — directories, commands, conventions, and the file/test/fixture matrix.
+description: One-pass map of the folioAngular Angular 6.1 portfolio SPA — directories, commands, conventions, and the file/test/fixture matrix.
 resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f5591808f3588a37f9ea7c
 tags: [index, map, angular, portfolio-spa]
 timestamp: 2026-07-08T00:00:00Z
 anchors:
-  - package.json@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - .github/workflows/ci.yml@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - .angular-cli.json@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - .releaserc.json@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - package.json@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
+  - .github/workflows/ci.yml@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
+  - angular.json@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
+  - .releaserc.json@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
   - src/index.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.routes.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
@@ -20,13 +20,13 @@ anchors:
   - src/app/shared/navigation/navigation.inteface.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/browser-detect/browser-detect.service.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/meta-tags/meta-tags.service.ts@73eaf99e33f220552a4eb003b02186ded2c33715
-  - src/app/+about-page/about-page.service.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/+about-page/about-page.service.ts@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
   - src/app/shared/profile/profile.ts@73eaf99e33f220552a4eb003b02186ded2c33715
 ---
 
 # folioAngular — Dense Map
 
-Angular 5 (CLI 1.7.3) portfolio single-page app. No backend — every "API" call is `HttpClient.get()` against a static JSON file under `src/assets/data/projectdissimilar/`. 189 tracked files total; ~90 TypeScript sources under `src/app/`.
+Angular 6.1 (CLI 6.2, RxJS 6, TypeScript 2.9, Material 6) portfolio single-page app. No backend — every "API" call is `HttpClient.get()` against a static JSON file under `src/assets/data/projectdissimilar/`. 189 tracked files total; ~90 TypeScript sources under `src/app/`.
 
 **Repo verdict:** small and highly greppable — one concept ≈ one small file for most of the tree. This map plus 4 domain pages is the whole wiki; do not expect (or add) a page per file.
 
@@ -41,7 +41,7 @@ Anchor SHA for this wiki build: `c4391ece5b07a47b84f5591808f3588a37f9ea7c` (bran
 | `src/app/shared/` | Cross-cutting infra: `SharedModule`, `MaterialModule`, navigation, browser detection, meta tags. See [shared-infrastructure.md](./shared-infrastructure.md). |
 | `src/app/app.routes.ts`, `animations.ts`, `app.component.*` | Root route table + router-transition animation wiring. See [routing-and-animation.md](./routing-and-animation.md). |
 | `src/assets/data/projectdissimilar/*.json` | The entire "backend" — 10 static JSON fixtures fetched by feature services. |
-| `src/assets/styles/` | All SCSS. Single entry point `src/assets/styles/main.scss` (wired via `.angular-cli.json:19-21`). **No component has `styleUrls`** — do not add one without checking this convention first. |
+| `src/assets/styles/` | All SCSS. Single entry point `src/assets/styles/main.scss` (wired via `angular.json:23-25`). **No component has `styleUrls`** — do not add one without checking this convention first. |
 | `src/assets/fonts/` | Self-hosted FontAwesome webfonts. |
 | `src/environments/` | `environment.ts` (`{production:false}`) / `environment.prod.ts` — only `production` flag, nothing else is read from it. |
 | `src/testing/meta-stubs.ts` | Shared Jest stubs for `Meta`/`Title`/`MetaTagsService`, excluded from coverage. See [testing.md](./testing.md). |
@@ -64,7 +64,7 @@ Requires **Node 10** (`.nvmrc:1` = `10`) — `node-sass@4.x` in the lockfile doe
 | Tests, CI mode + coverage | `npm run test:ci` → `jest --ci --coverage --runInBand` | `package.json:14` |
 | Lint | `npm run lint` → `ng lint` | `package.json:15` |
 
-CI job graph (`.github/workflows/ci.yml`): `lint` and `test` run in parallel on Node 10 (`node-version-file: .nvmrc`) → `build` (`needs: [lint, test]`, Node 10, runs `build:gh-pages`, then copies `dist/` to `site/`, adds `site/404.html` = copy of `index.html` and `site/.nojekyll`) → `deploy` (`needs: build`, push-to-master only, `actions/deploy-pages@v4`). `release` (`needs: [lint, test]`, push-to-master only) runs on **Node 22** (pinned, not `.nvmrc`) via `npx --yes -p semantic-release@24 semantic-release` — semantic-release is deliberately absent from `devDependencies` to keep the Node-10 lockfile clean (`.github/workflows/ci.yml:75-80`).
+CI job graph (`.github/workflows/ci.yml`): `lint` and `test` run in parallel on Node 10 (`node-version-file: .nvmrc`) → `build` (`needs: [lint, test]`, Node 10, runs `build:gh-pages`, then copies `dist/` to `site/`, adds `site/404.html` = copy of `index.html` and `site/.nojekyll`) → `deploy` (`needs: build`, push-to-master only, `actions/deploy-pages@v4`). `release` (`needs: [lint, test]`, push-to-master only) runs on **Node 22** (pinned, not `.nvmrc`) via `npx --yes -p semantic-release@24.2.9 -p @semantic-release/exec@6.0.3 -p @semantic-release/git@10.0.1 semantic-release` — semantic-release is deliberately absent from `devDependencies` to keep the Node-10 lockfile clean. The job runs in the `release` environment (branch-restricted to `master`) and checks out and pushes with the `RELEASE_PAT` secret because `master` is protected (`.github/workflows/ci.yml:63-87`).
 
 ## Convention / rule registry
 
@@ -72,19 +72,21 @@ Facts an agent cannot get from a single grep — read this before editing.
 
 | Rule | Detail | Citation |
 |---|---|---|
-| Lazy route module syntax | Pre-Ivy **string** `loadChildren`, form `'app/+X-page/x-page.module#XPageModule'` (app-root-relative path, `#` before class name). Cannot be changed to dynamic-import syntax without an Angular upgrade. | `src/app/app.routes.ts:17,22,27,32,37,42` |
+| Lazy route module syntax | Pre-Ivy **string** `loadChildren`, form `'app/+X-page/x-page.module#XPageModule'` (app-root-relative path, `#` before class name). Still the only supported form on Angular 6; dynamic `import()` syntax arrives in Angular 8. | `src/app/app.routes.ts:17,22,27,32,37,42` |
 | `.routes.ts` export shape | Every feature `*.routes.ts` exports `const XRoutes: ModuleWithProviders = RouterModule.forChild(routes)` — not a raw `Routes` array — and is imported straight into the module's `imports`. | `src/app/+about-page/about-page.routes.ts:6-12` |
 | Services live in module `providers` | Never provided in a component; every feature module's `@NgModule({ providers: [XService] })`. | `src/app/+about-page/about-page.module.ts:18-20` |
-| JSON fetch URLs | Always the literal relative string `'./assets/data/projectdissimilar/<name>.json'` passed to `HttpClient.get()` — not an environment-driven base URL. | `src/app/+about-page/about-page.service.ts:13,17` |
-| Duplicated error handler | Every HTTP-backed service repeats an identical private `handleError(error)` → logs `'Whoops, something went wrong'` to console and does `Observable.throw(errMsg)`. Not extracted to a shared util — if you add a service, copy this pattern rather than inventing a new one. | `src/app/+about-page/about-page.service.ts:23-28` (representative; same body in contact/experience/faqs/portfolio/project-details/skills services) |
-| RxJS 5 patch-operator style | `import 'rxjs/add/operator/catch'` / `.../map`, `Observable.throw`, `Observable.of`, `Observable.forkJoin` — **not** pipeable `pipe(catchError(...))` RxJS 6 style. Mixing styles will break the build. | `src/app/+about-page/about-page.service.ts:4-6` |
-| No component styles | All SCSS routes through the single entry `src/assets/styles/main.scss` (`.angular-cli.json:19-21`); no `@Component` in the repo declares `styleUrls`. | `.angular-cli.json:19-21` |
+| JSON fetch URLs | Always the literal relative string `'./assets/data/projectdissimilar/<name>.json'` passed to `HttpClient.get()` — not an environment-driven base URL. | `src/app/+about-page/about-page.service.ts:16,20` |
+| Shared HTTP error handler | Every HTTP-backed service sets `private readonly handleError = handleHttpError` and uses `catchError(this.handleError)`. The shared function logs `'Whoops, something went wrong'` and rethrows an `Error` (not a string), so subscribers read `err.message`. Keep the `handleError` member name: the service specs call it. | `src/app/shared/http/handle-http-error.ts`, `src/app/+about-page/about-page.service.ts:6,11` (same alias in experience/faqs/portfolio/project-details/skills services) |
+| RxJS 6 pipeable style, no `rxjs-compat` | Creation functions from `'rxjs'` (`of`, `throwError`, `forkJoin` (array form), `Subscription`), operators from `'rxjs/operators'` inside `.pipe(...)`. `rxjs-compat` is **not** installed, so RxJS 5 forms (`import 'rxjs/add/...'`, `Observable.of/throw/forkJoin`, `rxjs/Observable` deep imports, chained `.map()`/`.catch()`) will fail to compile. | `src/app/+about-page/about-page.service.ts:4-5` |
+| Whitespace is stripped from templates | `preserveWhitespaces: false` (the Angular 6 default, also set explicitly) removes whitespace-only text between elements. Where a space or inline gap is visual, the container carries `ngPreserveWhitespaces`: about-page `.about-page-content` buttons, experience `@company` / `@school` lines, project-details `.dot_list` and `.gallery-hint`. Dropping the attribute reintroduces a pixel regression. | `src/tsconfig.app.json`, `src/app/+about-page/about-page.component.html:41`, `src/app/+experience-page/experience-page.component.html:18,57` |
+| Social icon `type` drives link behaviour | `social_icons.json` entries are `in` (in-app `routerLink`, same tab), `ex` (external, `target=_blank` + `rel=noopener noreferrer`) or `dl` (CV download, the only link with `download`). Unknown types render no link and log a console error. The `dl` URL is relative to `<base href>` (`assets/…`, never `../assets/…`, which escapes `/folioAngular/` on GitHub Pages). Icon-only links need `aria-label`. | `src/app/+about-page/social-icon.ts`, `src/app/+about-page/about-page.component.html:33-39`, `src/assets/data/projectdissimilar/social_icons.json` |
+| No component styles | All SCSS routes through the single entry `src/assets/styles/main.scss` (`angular.json:23-25`); no `@Component` in the repo declares `styleUrls`. | `angular.json:23-25` |
 | `faqs` and `**` routes have no `data.animation` | `getRouteAnimation()` returns `undefined` for these paths; the `'* <=> *'` transition still fires but with an undefined trigger value. Don't assume every route animates identically. | `src/app/app.routes.ts:40-43,49-52` |
 | Route animation reads `activatedRouteData`, not `route.data` | `getRouteAnimation(outlet) { return outlet.activatedRouteData.animation; }`, called with the `#route="outlet"` template ref on `<router-outlet>`. | `src/app/app.component.ts:29-31`, `src/app/app.component.html:10-11` |
 | Base href differs by build target | Dev/local: `<base href="/">` in `src/index.html:6`. GH Pages CI build overrides via `--base-href /folioAngular/` (`package.json:11`). Serving a `build:gh-pages` output at root (or vice versa) breaks all asset paths. | `src/index.html:6`, `package.json:11` |
 | Coverage thresholds (global, hard gate) | `statements: 90, branches: 80, functions: 90, lines: 90`. `test:ci` (`jest --ci --coverage --runInBand`) fails the run if unmet. | `jest.config.js:21-28` |
 | Coverage excludes | `*.module.ts`, `*.routes.ts`, `*.spec.ts`, `src/testing/**` are excluded from `collectCoverageFrom` — don't expect coverage numbers to include DI wiring. | `jest.config.js:14-20` |
-| Conventional Commits drive releases | `fix:`→patch, `feat:`→minor, `feat!:`/`BREAKING CHANGE`→major; other prefixes (`docs:`, `chore:`, …) do not trigger a release. `.releaserc.json` has no git/changelog/npm plugin — `master` is protected, versions live only in git tags + GitHub Releases, nothing in `package.json` is bumped. | `.releaserc.json:1-8` |
+| Conventional Commits drive releases | `fix:`→patch, `feat:`→minor, `feat!:`/`BREAKING CHANGE`→major; other prefixes (`docs:`, `chore:`, …) do not trigger a release. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` (text replace in `package.json` and `package-lock.json`, so the v1 lockfile is untouched) and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected, so the push uses the admin `RELEASE_PAT`. Do not edit the version fields by hand. | `.releaserc.json:1-13`, `scripts/set-version.js` |
 | `NavigationInteface` filename/identifier typo | File is `navigation.inteface.ts` (missing "r"), interface is `NavigationInteface`. Grepping for "interface" will miss it; new code must import the misspelled name to match. | `src/app/shared/navigation/navigation.inteface.ts:1` |
 | Nav items ≠ full route set | `GlobalNavigation` (5 items: about/skills/experience/portfolio/contact) omits `faqs` entirely — `/faqs` is only reachable by direct URL. | `src/app/shared/navigation/navigation-items.ts:3-30` |
 | `SharedModule` re-exports `FormsModule` without importing it | `exports: [..., FormsModule, ...]` while only `ReactiveFormsModule` is in `imports` — legal Angular (re-export doesn't require import) but easy to misread as a bug. `forRoot()` returns `{ ngModule: SharedModule, providers: [] }` — a no-op used only by `AppModule`; feature modules import plain `SharedModule`. | `src/app/shared/shared.module.ts:19-27,32-37` |
@@ -121,7 +123,7 @@ Full JSON fixture inventory (`src/assets/data/projectdissimilar/`): `career_prog
 | [shared-infrastructure.md](./shared-infrastructure.md) | Subsystem | `SharedModule`/`MaterialModule` composition, navigation-vs-routes mismatch, browser gate, meta-tags quirks. |
 | [testing.md](./testing.md) | Playbook | Jest config, coverage thresholds, jsdom mock rationale, canonical service-spec and component-spec patterns to copy for new tests. |
 
-Not documented as separate pages (greppable in one file, or a single CI/config file already fully described above): individual feature components/templates, the SCSS tree, `.angular-cli.json`/`.releaserc.json`/`tsconfig*.json` contents beyond what's in this map, `environments/*.ts`.
+Not documented as separate pages (greppable in one file, or a single CI/config file already fully described above): individual feature components/templates, the SCSS tree, `angular.json`/`.releaserc.json`/`tsconfig*.json` contents beyond what's in this map, `environments/*.ts`.
 
 ## Provenance
 
