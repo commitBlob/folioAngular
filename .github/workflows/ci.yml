@@ -63,6 +63,8 @@ jobs:
     runs-on: ubuntu-latest
     needs: [lint, test]
     if: github.event_name == 'push'
+    # RELEASE_PAT lives in this environment, which is restricted to the master branch (repo settings > Environments).
+    environment: release
     permissions:
       contents: write
       issues: write
@@ -72,12 +74,20 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: true
+          # master is protected (PR + code-owner review), so the default GITHUB_TOKEN cannot push the version bump.
+          # RELEASE_PAT must be an admin's token that may bypass branch protection (enforce_admins is off).
+          token: ${{ secrets.RELEASE_PAT }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npx --yes -p semantic-release@24 semantic-release
+      - run: >-
+          npx --yes
+          -p semantic-release@24.2.9
+          -p @semantic-release/exec@6.0.3
+          -p @semantic-release/git@10.0.1
+          semantic-release
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PAT }}
 
   deploy:
     runs-on: ubuntu-latest
