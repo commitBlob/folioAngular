@@ -8,9 +8,9 @@ timestamp: 2026-07-08T00:00:00Z
 anchors:
   - package.json@4c781856104a1fcf733fa98c884bf22b02111640
   - browserslist@b670ffd4cf1c46af1f319910c6ae57d6b0384402
-  - .github/workflows/ci.yml@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
+  - .github/workflows/ci.yml@7ca86122bba7768d02af4eded82f38dd4cd65c14
   - angular.json@4c781856104a1fcf733fa98c884bf22b02111640
-  - .releaserc.json@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
+  - .releaserc.json@7ca86122bba7768d02af4eded82f38dd4cd65c14
   - src/index.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.routes.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
   - src/app/app.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
