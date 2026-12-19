@@ -4,7 +4,7 @@
 |-------|-------|
 | Generated | 2026-12-13 |
 | Model | Claude Sonnet 5.5 |
-| Test suite | Jest unit tests: 24 test files, 150 tests, all passing at the time of extraction |
+| Test suite | Jest unit tests: 25 test files, 167 tests, all passing at the time of the latest update (2026-12-19) |
 | Confidence ceiling | **High** (most behaviour is evidenced by tests; visual-only behaviour such as hover effects is evidenced by code and styles only) |
 
 ## Table of Contents
@@ -111,18 +111,18 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | PROF-BR-002 | `src/app/+about-page/about-page.component.html:13-13`, `src/app/+about-page/about-page.component.html:17-28`, `src/app/+about-page/about-page.component.ts:38-44` | two pictures; hover on name toggles the back picture; test bounceImage toggles… |
 | PROF-BR-003 | `src/app/+about-page/about-page.component.ts:50-62`, `src/app/+about-page/about-page.component.html:17-17`, `src/app/+about-page/about-page.component.html:30-30` | pictures and icons wait for both loads |
 | PROF-BR-004 | `src/app/+about-page/about-page.component.html:30-42`, `src/assets/data/projectdissimilar/social_icons.json:1-26` | one list of four icons |
-| PROF-BR-005 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:142-144` | only the CV has download |
-| PROF-BR-006 | `src/app/+about-page/about-page.component.html:36-36`, `src/app/+about-page/about-page.component.spec.ts:161-168` | new tab, no opener |
-| PROF-BR-007 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:170-175` | accessible names |
+| PROF-BR-005 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:185-188` | only the CV has download |
+| PROF-BR-006 | `src/app/+about-page/about-page.component.html:36-36`, `src/app/+about-page/about-page.component.spec.ts:204-211` | new tab, no opener |
+| PROF-BR-007 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:213-219` | accessible names |
 | PROF-BR-008 | `src/app/+about-page/about-page.component.html:43-49` | four shortcut buttons |
 | PROF-BR-009 | `src/app/+about-page/about-page.component.ts:72-97` | sharing tags set on this page only |
-| PROF-EC-001 | `src/app/+about-page/about-page.component.ts:64-70`, `src/app/+about-page/about-page.component.html:34-38`, `src/app/+about-page/about-page.component.spec.ts:80-90`, `src/app/+about-page/about-page.component.spec.ts:178-184` | unknown type: no link, console error |
-| PROF-EC-002 | `src/app/+about-page/social-icon.ts:1-6`, `src/assets/data/projectdissimilar/social_icons.json:20-25`, `src/app/+about-page/about-page.component.spec.ts:200-205` | CV path relative to site base |
+| PROF-EC-001 | `src/app/+about-page/about-page.component.ts:64-70`, `src/app/+about-page/about-page.component.html:34-38`, `src/app/+about-page/about-page.component.spec.ts:81-92`, `src/app/+about-page/about-page.component.spec.ts:221-227` | unknown type: no link, console error |
+| PROF-EC-002 | `src/app/+about-page/social-icon.ts:1-6`, `src/assets/data/projectdissimilar/social_icons.json:20-25`, `src/app/+about-page/about-page.component.spec.ts:196-202` | CV path relative to site base |
 | PROF-EC-003 | `src/app/+about-page/about-page.component.ts:53-61`, `src/app/shared/http/handle-http-error.ts:8-13` | no error handler on the load |
 | CONT-BR-001 | `src/app/+contact-page/contact-page.component.html:5-18` | unavailable message with LinkedIn and email |
-| CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:96-100`, `src/app/+contact-page/contact-page.component.spec.ts:39-44` | three required fields |
-| CONT-BR-003 | `src/app/+contact-page/contact-page.component.ts:43-61`, `src/app/+contact-page/contact-page.component.spec.ts:56-76` | email messages |
-| CONT-BR-004 | `src/app/+contact-page/contact-page.component.ts:102-105`, `src/app/+contact-page/contact-page.component.spec.ts` | 800 ms wait (debounce test) |
+| CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:96-100`, `src/app/+contact-page/contact-page.component.spec.ts:50-54` | three required fields |
+| CONT-BR-003 | `src/app/+contact-page/contact-page.component.ts:43-61`, `src/app/+contact-page/contact-page.component.spec.ts:89-109` | email messages |
+| CONT-BR-004 | `src/app/+contact-page/contact-page.component.ts:102-105`, `src/app/+contact-page/contact-page.component.spec.ts:151-164` | 800 ms wait (debounce test) |
 | CONT-BR-005 | `src/app/+contact-page/contact-page.component.ts:39-41`, `src/app/+contact-page/contact-page.component.ts:63-65`, `src/app/+contact-page/contact-page.component.html:34-36`, `src/app/+contact-page/contact-page.component.html:51-53` | errors after touch |
 | CONT-BR-006 | `src/app/+contact-page/contact-page.component.html:49-54` | 500 character limit and counter |
 | CONT-BR-007 | `src/app/+contact-page/contact-page.component.ts:67-88`, `src/app/+contact-page/contact-page.component.html:58-60` | send disabled until valid |
@@ -155,7 +155,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | FAQS-LH-002 | `src/app/+faqs-page/faqs-block.component.ts:26-30` | list cleared before leaving |
 | PORT-BR-001 | `src/app/+portfolio-page/portfolio-page.component.ts:19-21`, `src/app/+portfolio-page/portfolio-page.component.spec.ts` | active only (activeProjects, "does not render inactive") |
 | PORT-BR-002 | `src/app/+portfolio-page/portfolio-page.component.html:11-25`, `src/app/+portfolio-page/portfolio-page.component.ts:34-36` | tile behaviour |
-| PORT-BR-003 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/+portfolio-page/project-details/project-details.service.spec.ts` | matched by id |
+| PORT-BR-003 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/+portfolio-page/project-details/project-details.service.spec.ts:41-52` | matched by id |
 | PORT-BR-004 | `src/app/+portfolio-page/project-details/project-details.component.ts:33-72`, `src/app/+portfolio-page/project-details/project-details.component.ts:110-121`, `src/app/+portfolio-page/project-details/project-details.component.html:15-19` | gallery with wrap-around |
 | PORT-BR-005 | `src/app/+portfolio-page/project-details/project-details.component.ts:74-83` | swipe direction |
 | PORT-BR-006 | `src/app/+portfolio-page/project-details/project-details.component.ts:85-98` | arrow keys |
@@ -190,15 +190,15 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-001 | `.github/workflows/ci.yml:14-23`, `.github/workflows/ci.yml:41-44`, `.github/workflows/ci.yml:62-65` | lint required |
 | REL-BR-002 | `.github/workflows/ci.yml:25-34`, `jest.config.js:15-22` | tests and coverage floors |
 | REL-BR-003 | `jest.config.js:8-14` | coverage exclusions |
-| REL-BR-004 | `.github/workflows/ci.yml:3-7`, `.github/workflows/ci.yml:92-95` | publish from main only |
+| REL-BR-004 | `.github/workflows/ci.yml:3-7`, `.github/workflows/ci.yml:93-96` | publish from main only |
 | REL-BR-005 | `.github/workflows/ci.yml:51-51`, `package.json:11-11` | base path |
 | REL-BR-006 | `.releaserc.json:1-31`, `CLAUDE.md` | versions from commit messages (CI / Releases section) |
 | REL-BR-007 | `.releaserc.json:24-28`, `scripts/set-version.js:16-26` | version stamp and bot commit |
-| REL-BR-008 | `.github/workflows/ci.yml:66-90` | admin token, restricted environment |
+| REL-BR-008 | `.github/workflows/ci.yml:66-91` | admin token, restricted environment |
 | REL-BR-009 | `.github/workflows/ci.yml:9-11` | concurrency |
 | REL-BR-010 | `scripts/set-version.js:10-14`, `scripts/set-version.js:20-23` | version format check |
 | REL-BR-011 | `.github/workflows/ci.yml:18-21`, `.github/workflows/ci.yml:80-82`, `.nvmrc` | Node versions |
-| REL-BR-012 | `browserslist:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/polyfills.ts:21-30` | build targets match the browser allowlist; no compatibility shims |
+| REL-BR-012 | `.browserslistrc:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/polyfills.ts:21-30` | build targets match the browser allowlist; no compatibility shims |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 52b155d -->
+<!-- baseline: b5e23d5 -->

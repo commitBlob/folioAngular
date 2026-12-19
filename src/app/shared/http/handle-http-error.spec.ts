@@ -11,7 +11,7 @@ describe('handleHttpError', () => {
 
   const collect = (err: any): Error => {
     let caught: Error;
-    handleHttpError(err).subscribe(null, (e: Error) => (caught = e));
+    handleHttpError(err).subscribe({ error: (e: Error) => (caught = e) });
     return caught;
   };
 

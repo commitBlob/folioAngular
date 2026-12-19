@@ -3,7 +3,7 @@
 [![CI](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml/badge.svg)](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/commitBlob/folioAngular)](https://github.com/commitBlob/folioAngular/releases)
 
-Personal portfolio SPA of Maro Radovic, built with Angular 9.1 (Angular CLI 9.1). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
+Personal portfolio SPA of Maro Radovic, built with Angular 10.2 (Angular CLI 10.2). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
 
 ## Development
 
@@ -17,7 +17,7 @@ npm run test:watch     # Jest in watch mode
 npm run lint           # TSLint
 ```
 
-Node 10 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 9.1 needs ≥ 10.13). Run `nvm use` before `npm ci`.
+Node 12 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 10.2 needs ≥ 10.13, with 12 or later advised by the upgrade guide). Run `nvm use` before `npm ci`.
 
 ## Releases
 
