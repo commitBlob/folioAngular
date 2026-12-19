@@ -14,10 +14,14 @@ describe('ContactPageComponent', () => {
   let component: ContactPageComponent;
   let contactService: { submitForm: jest.Mock };
   let router: { navigate: jest.Mock };
+  let meta: any;
+  let title: any;
 
   beforeEach(() => {
     contactService = { submitForm: jest.fn() };
     router = { navigate: jest.fn() };
+    meta = metaSpy();
+    title = titleSpy();
 
     TestBed.configureTestingModule({
       imports: [ReactiveFormsModule],
@@ -25,8 +29,8 @@ describe('ContactPageComponent', () => {
       providers: [
         { provide: ContactPageService, useValue: contactService },
         { provide: Router, useValue: router },
-        { provide: Meta, useValue: metaSpy() },
-        { provide: Title, useValue: titleSpy() },
+        { provide: Meta, useValue: meta },
+        { provide: Title, useValue: title },
         { provide: MetaTagsService, useValue: metaTagsServiceStub() }
       ],
       schemas: [NO_ERRORS_SCHEMA]
@@ -41,6 +45,35 @@ describe('ContactPageComponent', () => {
     expect(component.contactForm.contains('name')).toBe(true);
     expect(component.contactForm.contains('email')).toBe(true);
     expect(component.contactForm.contains('message')).toBe(true);
+  });
+
+  it('starts with a blank, invalid form and no email error', () => {
+    expect(component.contactForm.value).toEqual({ name: '', email: '', message: '' });
+    expect(component.contactForm.valid).toBe(false);
+    expect(component.emailError).toBe('');
+  });
+
+  it('sets the page title and description', () => {
+    expect(title.setTitle).toHaveBeenCalledWith('TITLE | Contact Me');
+    expect(meta.addTag).toHaveBeenCalledWith({ name: 'description', content: 'Contact Me Page' });
+  });
+
+  describe.each([
+    ['checkName', 'name', 'Ada'],
+    ['doCheckEmail', 'email', 'ada@example.com'],
+    ['checkMessage', 'message', 'hello']
+  ])('%s', (check: string, field: string, validValue: string) => {
+    const flagged = () => (component as any)[check]();
+
+    it(`does not flag an empty ${field} before the user touches it`, () => {
+      expect(flagged()).toBeFalsy();
+    });
+
+    it(`does not flag a touched, valid ${field}`, () => {
+      component.contactForm.controls[field].setValue(validValue);
+      component.contactForm.controls[field].markAsTouched();
+      expect(flagged()).toBeFalsy();
+    });
   });
 
   it('checkName flags a touched, empty name', () => {
@@ -65,7 +98,11 @@ describe('ContactPageComponent', () => {
     expect(component.emailError).toBe('Please insert your email address');
   });
 
-  it('checkEmail clears the error for a valid email', () => {
+  it('checkEmail clears the error once the email is corrected', () => {
+    component.contactForm.controls['email'].setValue('not-an-email');
+    component.checkEmail();
+    expect(component.emailError).toBe('Email format seems to be invalid');
+
     component.contactForm.controls['email'].setValue('ada@example.com');
     component.checkEmail();
     expect(component.emailError).toBe('');
@@ -80,11 +117,13 @@ describe('ContactPageComponent', () => {
   it('submitForm posts the form and records a successful response', () => {
     contactService.submitForm.mockReturnValue(of({ status: 'ok' }));
     component.contactForm.setValue({ name: 'Ada', email: 'ada@example.com', message: 'hello' });
+    expect(component.animateMe).toBe(false);
+    expect(component.formSent).toBe(false);
 
     component.submitForm();
 
     expect(component.animateMe).toBe(true);
-    expect(contactService.submitForm).toHaveBeenCalled();
+    expect(contactService.submitForm).toHaveBeenCalledWith({ name: 'Ada', email: 'ada@example.com', message: 'hello' });
     expect(component.responsePayload).toEqual({ status: 'ok' });
     expect(component.formSent).toBe(true);
   });
@@ -127,5 +166,35 @@ describe('ContactPageComponent', () => {
   it('ngOnDestroy is safe to call before ngOnInit', () => {
     const fresh = TestBed.createComponent(ContactPageComponent).componentInstance;
     expect(() => fresh.ngOnDestroy()).not.toThrow();
+  });
+});
+
+describe('ContactPageComponent template', () => {
+  let element: HTMLElement;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [ReactiveFormsModule],
+      declarations: [ContactPageComponent],
+      providers: [
+        { provide: ContactPageService, useValue: { submitForm: jest.fn() } },
+        { provide: Router, useValue: { navigate: jest.fn() } },
+        { provide: Meta, useValue: metaSpy() },
+        { provide: Title, useValue: titleSpy() },
+        { provide: MetaTagsService, useValue: metaTagsServiceStub() }
+      ],
+      schemas: [NO_ERRORS_SCHEMA]
+    });
+    const fixture = TestBed.createComponent(ContactPageComponent);
+    fixture.detectChanges();
+    element = fixture.nativeElement;
+  });
+
+  it('shows the direct-contact fallback while the form is disabled', () => {
+    expect(Array.from(element.querySelectorAll('h2')).map((h) => h.textContent.trim())).toEqual(['Get In Touch']);
+    expect(element.querySelectorAll('.response-wrapper').length).toBe(1);
+    expect(element.querySelector('.response-wrapper a[href^="https://www.linkedin.com/"]')).not.toBeNull();
+    expect(element.querySelector('.response-wrapper a[href^="mailto:"]')).not.toBeNull();
+    expect(element.querySelector('form')).toBeNull();
   });
 });
