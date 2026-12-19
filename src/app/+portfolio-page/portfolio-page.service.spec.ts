@@ -11,8 +11,8 @@ describe('PortfolioPageService', () => {
       imports: [HttpClientTestingModule],
       providers: [PortfolioPageService]
     });
-    service = TestBed.get(PortfolioPageService);
-    httpMock = TestBed.get(HttpTestingController);
+    service = TestBed.inject(PortfolioPageService);
+    httpMock = TestBed.inject(HttpTestingController);
     jest.spyOn(console, 'error').mockImplementation(() => {});
   });
 

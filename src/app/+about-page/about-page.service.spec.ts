@@ -11,8 +11,8 @@ describe('AboutPageService', () => {
       imports: [HttpClientTestingModule],
       providers: [AboutPageService]
     });
-    service = TestBed.get(AboutPageService);
-    httpMock = TestBed.get(HttpTestingController);
+    service = TestBed.inject(AboutPageService);
+    httpMock = TestBed.inject(HttpTestingController);
     jest.spyOn(console, 'error').mockImplementation(() => {});
   });
 

@@ -5,11 +5,14 @@
     "baseUrl": "./",
     "types": []
   },
-  "exclude": [
-    "**/*.spec.ts",
-    "testing/**"
-  ],
   "angularCompilerOptions": {
     "preserveWhitespaces": false
-  }
+  },
+  "files": [
+    "main.ts",
+    "polyfills.ts"
+  ],
+  "include": [
+    "**/*.d.ts"
+  ]
 }
