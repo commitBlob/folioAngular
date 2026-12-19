@@ -1,6 +1,8 @@
 // Variables
 // --------------------------
 
+// Relative to THIS partial (styles/vendors/), not to main.scss. Angular 10's resolve-url-loader
+// rebases url() against the root stylesheet, so "../fonts" here becomes "./fonts" and fails.
 $fa-font-path:                "../../fonts" !default;
 $fa-font-size-base:           16px !default;
 $fa-css-prefix:               fa !default;
