@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio Angular 10.2 Stack</title>
+<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 9.1 to 10.2 upgrade. Shows the build toolchain before and after (Node 10 to 12, TypeScript 3.8 to 4.0, newer bundler), the one build break and its fix (Font Awesome paths), JavaScript size, the version table, the evidence that the site still behaves including a mutation score, and open risks. Reads like an engineering reference sheet with teal marking what changed; also called an upgrade architecture note.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. Toolchain figure (9.1 above, 10.2 below), a font-path figure, a JavaScript-size figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  html { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.bars svg { min-width: 640px; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .seg-main { fill: var(--muted); }
+  .seg-poly { fill: var(--accent); }
+  .seg-other { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+  .barlabel { font: 600 13px var(--font-body); fill: var(--fg); }
+  .barvalue { font: 500 12px var(--font-mono); fill: var(--fg); }
+  .barnote { font: 400 11.5px var(--font-body); fill: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+  .swatch.main { border: 0; background: var(--muted); }
+  .swatch.poly { border: 0; background: var(--accent); }
+  .swatch.other { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 9.1 to 10.2</p>
+    <h1>Same compiler, newer toolchain: Node 12 and TypeScript 4.0 underneath, one font path fixed.</h1>
+    <p class="lede">Angular 10 keeps Ivy and ahead-of-time compilation from 9.1, so the app's code barely moves. What changed is the machinery around it: the pinned Node version, TypeScript, the build-angular bundler, lint tooling, and how the CSS build finds the Font Awesome files. The pages, data flow and deployment are unchanged.</p>
+    <ul class="verdict">
+      <li><b>0.000%</b> screen change, 22 screens, dev and production</li>
+      <li><b>167/167</b> unit tests, cold cache</li>
+      <li><b>82.52%</b> mutation score, before and after</li>
+      <li><b>1082 KB</b> JavaScript, was 1093 KB</li>
+      <li><b>Node 12.22.12</b> was 10.24.1</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Toolchain chain, before and after</h2>
+    <figure>
+      <div class="diagram wide">
+        <svg viewBox="0 0 880 400" role="img" aria-label="Build chain on Angular 9.1 above and 10.2 below. Node moved from 10.24.1 to 12.22.12. TypeScript moved from 3.8.3 to 4.0.8. The compiler is still Ivy with ahead-of-time compilation in both. The bundler moved from build-angular 0.901 to 0.1002, with sass 1.26.10 and webpack 4.44. The output is still one ES2015 bundle set, now 1082 kilobytes of JavaScript. A new step resolves stylesheet url references from the file that contains them.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <text class="rowlabel" x="10" y="72">Angular 9.1</text>
+          <text class="rowsub" x="10" y="92">CLI 9.1.15</text>
+
+          <rect class="box old" x="110" y="40" width="130" height="72" rx="4"/>
+          <text class="t" x="175" y="64" text-anchor="middle">Node</text>
+          <text class="v" x="175" y="82" text-anchor="middle">10.24.1</text>
+          <text class="v" x="175" y="98" text-anchor="middle">npm 6.14.12</text>
+          <line x1="240" y1="76" x2="258" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="260" y="40" width="130" height="72" rx="4"/>
+          <text class="t" x="325" y="64" text-anchor="middle">TypeScript</text>
+          <text class="v" x="325" y="82" text-anchor="middle">3.8.3</text>
+          <line x1="390" y1="76" x2="408" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="410" y="40" width="130" height="72" rx="4"/>
+          <text class="t" x="475" y="64" text-anchor="middle">Compiler</text>
+          <text class="v" x="475" y="82" text-anchor="middle">Ivy (ngtsc)</text>
+          <text class="v" x="475" y="98" text-anchor="middle">AOT prod and dev</text>
+          <line x1="540" y1="76" x2="558" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="560" y="40" width="150" height="72" rx="4"/>
+          <text class="t" x="635" y="64" text-anchor="middle">Bundler</text>
+          <text class="v" x="635" y="82" text-anchor="middle">build-angular 0.901</text>
+          <text class="v" x="635" y="98" text-anchor="middle">sass 1.26.3</text>
+          <line x1="710" y1="76" x2="728" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="730" y="40" width="130" height="72" rx="4"/>
+          <text class="t" x="795" y="64" text-anchor="middle">Output</text>
+          <text class="v" x="795" y="82" text-anchor="middle">1 set · ES2015</text>
+          <text class="v" x="795" y="98" text-anchor="middle">JS 1093 KB</text>
+
+          <rect class="box same" x="560" y="140" width="150" height="36" rx="4"/>
+          <text class="v" x="635" y="162" text-anchor="middle">url() from entry file</text>
+
+          <line class="rule" x1="10" y1="200" x2="870" y2="200"/>
+
+          <text class="rowlabel" x="10" y="272">Angular 10.2</text>
+          <text class="rowsub" x="10" y="292">CLI 10.2.4</text>
+
+          <rect class="box chg" x="110" y="240" width="130" height="72" rx="4"/>
+          <text class="t" x="175" y="264" text-anchor="middle">Node</text>
+          <text class="v chg" x="175" y="282" text-anchor="middle">12.22.12</text>
+          <text class="v chg" x="175" y="298" text-anchor="middle">npm 6.14.16</text>
+          <line x1="240" y1="276" x2="258" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="260" y="240" width="130" height="72" rx="4"/>
+          <text class="t" x="325" y="264" text-anchor="middle">TypeScript</text>
+          <text class="v chg" x="325" y="282" text-anchor="middle">4.0.8</text>
+          <line x1="390" y1="276" x2="408" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box" x="410" y="240" width="130" height="72" rx="4"/>
+          <text class="t" x="475" y="264" text-anchor="middle">Compiler</text>
+          <text class="v" x="475" y="282" text-anchor="middle">Ivy (ngtsc)</text>
+          <text class="v" x="475" y="298" text-anchor="middle">AOT prod and dev</text>
+          <line x1="540" y1="276" x2="558" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="560" y="240" width="150" height="72" rx="4"/>
+          <text class="t" x="635" y="264" text-anchor="middle">Bundler</text>
+          <text class="v chg" x="635" y="282" text-anchor="middle">build-angular 0.1002</text>
+          <text class="v chg" x="635" y="298" text-anchor="middle">sass 1.26.10</text>
+          <line x1="710" y1="276" x2="728" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="730" y="240" width="130" height="72" rx="4"/>
+          <text class="t" x="795" y="264" text-anchor="middle">Output</text>
+          <text class="v" x="795" y="282" text-anchor="middle">1 set · ES2015</text>
+          <text class="v chg" x="795" y="298" text-anchor="middle">JS 1082 KB</text>
+
+          <line x1="635" y1="340" x2="635" y2="315" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text class="lbl" x="645" y="332">font URLs now from the partial</text>
+          <rect class="box chg" x="560" y="340" width="150" height="36" rx="4"/>
+          <text class="v chg" x="635" y="362" text-anchor="middle">url() from partial</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="swatch old"></i>9.1</span>
+        <span><i class="swatch"></i>changed in 10.2</span>
+        <span><i class="swatch same"></i>behaviour that went away</span>
+      </div>
+      <figcaption>The compiler box is the same as in 9.1; Ivy was the big change of the previous step. TypeScript is 4.0.8 because that is what <code>ng update</code> chose and the Angular 10.2 compiler accepts <code>&gt;=3.9 &lt;4.1</code>; the guide's 3.9 is the floor. Node 12 is the guide's minimum, although the CLI itself only needs 10.13.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>The one build break: Font Awesome paths</h2>
+    <figure>
+      <div class="diagram wide">
+        <svg viewBox="0 0 880 300" role="img" aria-label="The Font Awesome font files live in src/assets/fonts. The variable that points to them is set in src/assets/styles/vendors/_variables.scss. In CLI 9 a relative url was resolved from the entry file src/assets/styles/main.scss, so the value ../fonts reached src/assets/fonts. In CLI 10 it is resolved from the partial that contains it, so ../fonts would reach src/assets/styles/fonts, which does not exist, and the build failed. The value is now ../../fonts.">
+          <defs>
+            <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <text class="rowlabel" x="10" y="26">src/assets/</text>
+
+          <rect class="box" x="30" y="46" width="170" height="40" rx="4"/>
+          <text class="t" x="115" y="71" text-anchor="middle">styles/main.scss</text>
+          <text class="lbl" x="30" y="104">entry file of the build</text>
+
+          <rect class="box" x="30" y="124" width="250" height="40" rx="4"/>
+          <text class="t" x="155" y="149" text-anchor="middle">styles/vendors/_variables.scss</text>
+          <text class="lbl" x="30" y="182">$fa-font-path is set here</text>
+
+          <rect class="box chg" x="30" y="206" width="170" height="40" rx="4"/>
+          <text class="t" x="115" y="231" text-anchor="middle">fonts/ (15 files)</text>
+          <text class="lbl" x="30" y="264">where the fonts really are</text>
+
+          <rect class="box old" x="360" y="40" width="500" height="64" rx="4"/>
+          <text class="t" x="376" y="62">CLI 9: url("../fonts/…") counted from the entry file</text>
+          <text class="v" x="376" y="82">styles/ + ../fonts = assets/fonts ✓ (value "../fonts")</text>
+
+          <rect class="box old" x="360" y="116" width="500" height="64" rx="4"/>
+          <text class="t" x="376" y="138">CLI 10 with the old value: counted from the partial</text>
+          <text class="v" x="376" y="158">styles/vendors/ + ../fonts = assets/styles/fonts ✗ (build error)</text>
+
+          <rect class="box chg" x="360" y="192" width="500" height="64" rx="4"/>
+          <text class="t" x="376" y="214">CLI 10 with the new value "../../fonts"</text>
+          <text class="v chg" x="376" y="234">styles/vendors/ + ../../fonts = assets/fonts ✓</text>
+        </svg>
+      </div>
+      <figcaption>The error was <code>Can't resolve './fonts/fa-solid-900.eot'</code> during <code>build:prod</code>. The fix is one line in <code>_variables.scss</code>; the emitted CSS and the fifteen font files in <code>dist/</code> are the same as before, and the screenshots confirm the icons still render.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Where the JavaScript went</h2>
+    <figure>
+      <div class="diagram bars">
+        <svg viewBox="0 0 760 170" role="img" aria-label="Production JavaScript in two stacked bars. Angular 9.1: main 1021 kilobytes, polyfills 36, other chunks 36, total 1093. Angular 10.2: main 1010, polyfills 36, other chunks 36, total 1082.">
+          <text class="barlabel" x="10" y="22">Angular 9.1</text>
+          <rect class="seg-main" x="10" y="30" width="408.3" height="28" rx="2"/>
+          <rect class="seg-poly" x="418.3" y="30" width="14.4" height="28"/>
+          <rect class="seg-other" x="432.7" y="30" width="14.4" height="28" rx="2"/>
+          <text class="barvalue" x="457" y="49">1093 KB</text>
+
+          <text class="barlabel" x="10" y="96">Angular 10.2</text>
+          <rect class="seg-main" x="10" y="104" width="404" height="28" rx="2"/>
+          <rect class="seg-poly" x="414" y="104" width="14.4" height="28"/>
+          <rect class="seg-other" x="428.4" y="104" width="14.5" height="28" rx="2"/>
+          <text class="barvalue" x="453" y="123">1082 KB</text>
+
+          <text class="barnote" x="10" y="156">Scale: 1 KB = 0.4 px. Other chunks = the runtime plus the six lazy pages. CSS: 163 KB to 169 KB (Material 10 styles).</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="swatch main"></i>main bundle</span>
+        <span><i class="swatch poly"></i>polyfills</span>
+        <span><i class="swatch other"></i>runtime and lazy pages</span>
+      </div>
+      <figcaption>A modest 11 KB saving, all in the main bundle. The new CommonJS warning for <code>hammerjs</code> is silenced with <code>allowedCommonJsDependencies</code>; the import itself is still needed for the gallery swipe.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>What changed in the app's shape</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Area</th><th>9.1</th><th>10.2</th></tr></thead>
+        <tbody>
+          <tr><td>Pinned Node</td><td><code>.nvmrc</code> 10</td><td><code>.nvmrc</code> 12 (CI reads it); the release job still uses Node 22</td></tr>
+          <tr><td>Browser list</td><td><code>browserslist</code></td><td><code>.browserslistrc</code>, same three lines (migration rename)</td></tr>
+          <tr><td>tsconfig <code>module</code></td><td><code>esnext</code></td><td><code>es2020</code> (migration); the spec config still forces <code>commonjs</code> for Jest</td></tr>
+          <tr><td>Lint</td><td>tslint 5.9, codelyzer 5</td><td>tslint 6.1, codelyzer 6; new <code>deprecation</code> rule (warning); <code>no-use-before-declare</code> removed with tslint 6</td></tr>
+          <tr><td>Specs</td><td><code>subscribe(null, errorFn)</code></td><td><code>subscribe({ error: errorFn })</code> in 13 places, to clear the deprecation warnings</td></tr>
+          <tr><td>Font path</td><td><code>$fa-font-path: "../fonts"</code></td><td><code>"../../fonts"</code> (see above)</td></tr>
+          <tr><td>HammerJS</td><td>Dependency in <code>package.json</code></td><td>Material's migration deleted it; restored at 2.0.8, plus <code>allowedCommonJsDependencies</code></td></tr>
+          <tr class="same"><td>Pages, routes, <code>ModuleWithProviders&lt;…&gt;</code>, Injectable and decorator rules, data files, deployment, test runner</td><td colspan="2">Unchanged. The Angular 10 migrations for undecorated classes, Injectable and ModuleWithProviders ran and edited nothing</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Package</th><th class="num">9.1</th><th class="num">10.2</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>@angular/* (core, common, router, forms, …)</td><td class="num">9.1.13</td><td class="num up">10.2.5</td><td>Target</td></tr>
+          <tr><td>@angular/cli</td><td class="num">9.1.15</td><td class="num up">10.2.4</td><td>Target</td></tr>
+          <tr><td>@angular-devkit/build-angular</td><td class="num">0.901.15</td><td class="num up">0.1002.4</td><td>Pulled by the CLI update; sass 1.26.10, webpack 4.44</td></tr>
+          <tr><td>TypeScript</td><td class="num">3.8.3</td><td class="num up">4.0.8</td><td>compiler-cli 10.2 needs &gt;=3.9 &lt;4.1</td></tr>
+          <tr><td>Material, CDK, moment adapter</td><td class="num">9.2.4</td><td class="num up">10.2.7</td><td>Latest 10.x</td></tr>
+          <tr><td>tslint</td><td class="num">5.9.1</td><td class="num up">6.1.3</td><td>Guide: Angular 10 needs tslint 6</td></tr>
+          <tr><td>tslib</td><td class="num">1.14.1</td><td class="num up">2.9.1</td><td>Guide: Angular 10 needs tslib 2</td></tr>
+          <tr><td>codelyzer</td><td class="num">5.2.2</td><td class="num up">6.0.2</td><td>5.x peers stop below Angular 10</td></tr>
+          <tr><td>Node / npm</td><td class="num">10.24.1 / 6.14.12</td><td class="num up">12.22.12 / 6.14.16</td><td>Guide: Node 12 or later</td></tr>
+          <tr class="same"><td>RxJS, zone.js, Jest, ts-jest, jest-preset-angular, hammerjs, core-js, moment</td><td class="num">6.6.7 · 0.10.3 · 24.9 · 24.3 · 7.1.1 · 2.0.8 · 2.6.12 · 2.31</td><td class="num">unchanged</td><td>core-js stays: it is a peer of jest-preset-angular 7.1.1</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the 9.1 baseline, desktop and mobile, 22 screens: 0.000% on every screen, for the dev server, the served production bundle and the Node 12 step on its own. The baseline was captured twice and matched exactly; the threshold was 0.5% per screen.</li>
+      <li>Lint clean with no warnings; 167 of 167 unit tests on a cold Jest cache, branch coverage 62 of 62, statements 97.03% (gate 90%). The cold-cache run matters here: it ran on TypeScript 4.0.8 with ts-jest 24.</li>
+      <li>StrykerJS 4.6.0 mutation testing, 31 files and 469 mutants: 387 killed before and 387 after (82.52%), every mutant matched one for one, no timeouts. The assertions still catch changes after the toolchain swap.</li>
+      <li>The gallery swipe moves forward, back and wraps at both ends on the dev server and the production bundle. Smoke checks 6 of 6 at both widths. <code>build:prod</code> and <code>build:gh-pages</code> pass with no warnings.</li>
+      <li>The contact page currently shows its "form unavailable" fallback, so the guide's form-validator changes were checked by code search (no <code>type="number"</code> inputs, no <code>minLength</code> or <code>maxLength</code> validators) and by the form specs.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 10 and Node 12 are both end of life.</b> <code>npm audit --production</code> reports 23 advisories (15 high) on <code>@angular/*</code> and their dependencies, no worse than at 9.1. Exposure is low: static same-origin JSON, no server rendering, no user-supplied HTML. They clear only by continuing up the version chain.</p>
+    <ul class="plain">
+      <li><b>TypeScript 4.0 is outside what ts-jest 24 and jest-preset-angular 7 declare.</b> The suite and the cold-cache coverage run pass, but a Jest 25 or 26 upgrade is the proper follow-up and is a separate change.</li>
+      <li><b>A migration removed a dependency silently.</b> The Material HammerJS migration deleted <code>hammerjs</code> from <code>package.json</code> while the app still imports it. A fresh install would then have failed to build, and the swipe check that guards the behaviour is not in CI.</li>
+      <li><b>Another branch exists for the same upgrade.</b> A worktree on <code>feature/angular-10.2-upgrade</code> was found at the start of the run; this page describes <code>feature/angular-10-upgrade</code> only.</li>
+    </ul>
+  </section>
+
+  <footer>Verified at commit 28f782a on Node 12.22.12 / npm 6.14.16. Source of truth is the repository; this page is a snapshot for the 9.1 to 10.2 step.</footer>
+</main>
+</body>
+</html>
