@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 12 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 11.2 needs Node ≥ 10.13 and the Angular 10 upgrade guide asks for 12 or later. Run `nvm use` before installing.
+Node 12 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 12.2 needs Node ^12.14.1 or ≥ 14 (the Angular 12 guide drops Node 10), so 12 stays the floor. Run `nvm use` before installing.
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # TSLint
 
 ## Architecture
 
-Angular 11.2 portfolio SPA (Ivy renderer, Angular CLI 11.2, RxJS 6 without `rxjs-compat`, TypeScript 4.0, Angular Material 11). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 12.2 portfolio SPA (Ivy renderer, Angular CLI 12.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.3, Angular Material 12). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 

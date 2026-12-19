@@ -5,6 +5,10 @@
     "baseUrl": "./",
     "module": "commonjs",
     "target": "es5",
+    // Angular 12's migration removed this from tsconfig.json because the AOT compiler no longer needs it.
+    // Jest compiles specs with ts-jest (no Angular transformer) and TestBed resolves constructor
+    // injection from the emitted design:paramtypes metadata, so the specs still need it.
+    "emitDecoratorMetadata": true,
     "types": [
       "jest",
       "node"
