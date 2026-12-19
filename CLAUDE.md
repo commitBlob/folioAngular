@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 10 required (see `.nvmrc`) — node-sass 4.x in the lockfile does not build on newer Node versions. Run `nvm use` before installing.
+Node 10 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 9.1 needs Node ≥ 10.13. Run `nvm use` before installing.
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # TSLint
 
 ## Architecture
 
-Angular 8.2 portfolio SPA (Angular CLI 8.3, RxJS 6 without `rxjs-compat`, TypeScript 3.5, Angular Material 8). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 9.1 portfolio SPA (Ivy renderer, Angular CLI 9.1, RxJS 6 without `rxjs-compat`, TypeScript 3.8, Angular Material 9). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 

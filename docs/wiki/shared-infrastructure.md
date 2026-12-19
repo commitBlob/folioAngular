@@ -6,7 +6,7 @@ resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f559
 tags: [subsystem, di, navigation, browser-detection, meta-tags, footgun]
 timestamp: 2026-07-08T00:00:00Z
 anchors:
-  - src/app/shared/shared.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/shared/shared.module.ts@4c781856104a1fcf733fa98c884bf22b02111640
   - src/app/shared/materialModule.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
   - src/app/shared/navigation/navigation-items.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/navigation/navigation.inteface.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
@@ -31,11 +31,11 @@ Five small files under `src/app/shared/` each look trivial in isolation, but tog
 - `exports`: `CommonModule, FormsModule, MaterialModule, NavigationModule, ProjectDetailsModule, RouterModule, ReactiveFormsModule` (19-27).
 - **`FormsModule` is exported but never imported** in this module — legal Angular (re-exporting doesn't require importing), but easy to misdiagnose as a missing import if `FormsModule`-dependent directives fail to resolve elsewhere.
 - **Depends on a feature subfolder:** imports `ProjectDetailsModule` from `../+portfolio-page/project-details/project-details.module` (line 10) and re-exports it (line 24) — so `SharedModule` is not purely generic infrastructure; any module importing `SharedModule` transitively gets the portfolio project-details component. This is also how the eagerly-routed `ProjectDetailsComponent` (see [routing-and-animation.md](./routing-and-animation.md)) becomes available without the portfolio lazy chunk.
-- `forRoot()` (32-37) returns `{ ngModule: SharedModule, providers: [] }` — a no-op provider-wise. Only `AppModule` calls `SharedModule.forRoot()` (`app.module.ts:35`); every feature module imports plain `SharedModule`. There is currently no reason `forRoot()` needs to exist (empty `providers`), but changing/removing it changes `AppModule`'s import shape — leave it unless doing a deliberate cleanup.
+- `forRoot()` (32-37) returns `{ ngModule: SharedModule, providers: [] }` typed `ModuleWithProviders<SharedModule>` — a no-op provider-wise. Only `AppModule` calls `SharedModule.forRoot()` (`app.module.ts:35`); every feature module imports plain `SharedModule`. There is currently no reason `forRoot()` needs to exist (empty `providers`), but changing/removing it changes `AppModule`'s import shape — leave it unless doing a deliberate cleanup.
 
 ## `MaterialModule` (`src/app/shared/materialModule.ts`)
 
-Per-component imports (`@angular/material/button`, `…/tabs`, `…/core` for the date tokens, and `@angular/material-moment-adapter`), as required from Material 8 (the single `@angular/material` barrel is removed in 9; the Material 8 migration split it, `materialModule.ts:3-14`). Modules re-exported (lines 16-27): `MatTabsModule, MatCardModule, MatCheckboxModule, MatInputModule, MatSelectModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatDatepickerModule, MatExpansionModule`. Providers (38-42) wire the Moment date adapter for `MatDatepickerModule`: `DateAdapter → MomentDateAdapter`, `MAT_DATE_FORMATS → MAT_MOMENT_DATE_FORMATS`, `MAT_DATE_LOCALE → 'en-GB'`. Imported both by `AppModule` directly (`app.module.ts:13,32`) and via `SharedModule`/individual feature modules (e.g. `faqs-page.module.ts:7,14`, `contact-page.module.ts:11,17`) — i.e. some feature modules import it directly rather than relying on `SharedModule`'s re-export.
+Per-component imports (`@angular/material/button`, `…/tabs`, `…/core` for the date tokens, and `@angular/material-moment-adapter`), as required since Material 9 (the single `@angular/material` barrel is removed; the Material 8 migration split it, `materialModule.ts:3-14`). Modules re-exported (lines 16-27): `MatTabsModule, MatCardModule, MatCheckboxModule, MatInputModule, MatSelectModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatDatepickerModule, MatExpansionModule`. Providers (38-42) wire the Moment date adapter for `MatDatepickerModule`: `DateAdapter → MomentDateAdapter`, `MAT_DATE_FORMATS → MAT_MOMENT_DATE_FORMATS`, `MAT_DATE_LOCALE → 'en-GB'`. Imported both by `AppModule` directly (`app.module.ts:13,32`) and via `SharedModule`/individual feature modules (e.g. `faqs-page.module.ts:7,14`, `contact-page.module.ts:11,17`) — i.e. some feature modules import it directly rather than relying on `SharedModule`'s re-export.
 
 ## Navigation (`src/app/shared/navigation/`)
 

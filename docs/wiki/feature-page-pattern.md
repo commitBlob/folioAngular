@@ -8,11 +8,11 @@ timestamp: 2026-07-08T00:00:00Z
 anchors:
   - src/app/+about-page/about-page.component.ts@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
   - src/app/+about-page/about-page.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/+about-page/about-page.routes.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/+about-page/about-page.routes.ts@4c781856104a1fcf733fa98c884bf22b02111640
   - src/app/+about-page/about-page.service.ts@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
   - src/app/+faqs-page/faqs-block.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/+faqs-page/faqs-page.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/+faqs-page/faqs-page.routes.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/+faqs-page/faqs-page.routes.ts@4c781856104a1fcf733fa98c884bf22b02111640
   - src/app/+contact-page/contact-page.service.ts@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
   - src/app/+contact-page/contact-page.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/+portfolio-page/project-details/project-details.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
@@ -31,10 +31,10 @@ CLAUDE.md (repo root) claims: "Every page folder contains the same four files: `
 
 ## The canonical shape (about, portfolio, skills — the pages that actually match CLAUDE.md)
 
-1. **`*.routes.ts`** exports `const XRoutes: ModuleWithProviders = RouterModule.forChild(routes)`, where `routes: Routes` is a local const with one entry `{ path: '', component: XComponent }`. Example, `src/app/+about-page/about-page.routes.ts:6-12`:
+1. **`*.routes.ts`** exports `const XRoutes: ModuleWithProviders<RouterModule> = RouterModule.forChild(routes)`, where `routes: Routes` is a local const with one entry `{ path: '', component: XComponent }`. Example, `src/app/+about-page/about-page.routes.ts:6-12`:
    ```ts
    const routes: Routes = [{ path: '', component: AboutPageComponent }];
-   export const AboutPageRoutes: ModuleWithProviders = RouterModule.forChild(routes);
+   export const AboutPageRoutes: ModuleWithProviders<RouterModule> = RouterModule.forChild(routes);
    ```
 2. **`*.module.ts`** imports `CommonModule` + the page's own `XRoutes`, declares `XComponent`, and provides `XService` — never provides the service on the component itself. `src/app/+about-page/about-page.module.ts:10-21`.
 3. **`*.service.ts`** is `@Injectable()` (module-provided, see above), injects `HttpClient`, does `this.http.get('./assets/data/projectdissimilar/<name>.json').pipe(catchError(this.handleError))` per method (RxJS 6 pipeable operators), and aliases the shared `handleHttpError` (`src/app/shared/http/handle-http-error.ts`) as a private `handleError` (log `'Whoops, something went wrong'`, rethrow an `Error`). `src/app/+about-page/about-page.service.ts:11-21`.

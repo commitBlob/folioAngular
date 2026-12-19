@@ -35,7 +35,7 @@ How a change reaches the live site: the checks it must pass, when it is publishe
 > **Status:** Active
 
 > **REL-BR-012**
-> **Rule:** The published site is built for the two most recent versions of Chrome and of Firefox, plus Firefox's long-term-support release. Only one set of script files is produced, in the modern format. Older Chrome or Firefox versions that cannot run that format will not run the site.
+> **Rule:** The published site is built for the two most recent versions of Chrome and of Firefox, plus Firefox's long-term-support release. Only one set of script files is produced, in the modern format. Older Chrome or Firefox versions that cannot run that format will not run the site. No compatibility shims for older browsers are shipped either: the only script loaded ahead of the application is the framework's own change-tracking library.
 > **Why (inferred):** Inferred: it matches the site's own browser check, which lets in only Chrome and Firefox (SITE-BR-001), so no older-format copy is built for browsers the site would turn away anyway. Visitors on supported browsers already fetched only the modern copy; the change stops building and publishing an unused older-format copy (about 1.4 MB of script) and shortens the build.
 > **Confidence:** High (explicit in the build's browser list and the browser check)
 > **Status:** Active

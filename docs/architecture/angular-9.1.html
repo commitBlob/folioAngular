@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio Angular 9.1 Stack</title>
+<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 8.2 to 9.1 upgrade. Shows the build chain before and after (View Engine to Ivy, JIT in development to ahead-of-time everywhere), where the JavaScript went in three stacked bars, what changed in the app's code, the version table, the evidence that the site still behaves, and open risks. Reads like an engineering reference sheet with teal marking what changed; also called an upgrade architecture note.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. Compiler chain figure (8.2 above, 9.1 below), a JavaScript-size figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  html { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.bars svg { min-width: 640px; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .seg-main { fill: var(--muted); }
+  .seg-poly { fill: var(--accent); }
+  .seg-other { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+  .barlabel { font: 600 13px var(--font-body); fill: var(--fg); }
+  .barvalue { font: 500 12px var(--font-mono); fill: var(--fg); }
+  .barnote { font: 400 11.5px var(--font-body); fill: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+  .swatch.main { border: 0; background: var(--muted); }
+  .swatch.poly { border: 0; background: var(--accent); }
+  .swatch.other { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 8.2 to 9.1</p>
+    <h1>New renderer, same site: Ivy compiles every build ahead of time.</h1>
+    <p class="lede">Angular 9 replaces the View Engine renderer with Ivy and makes ahead-of-time compilation the default in development as well as production. The pages, data flow and deployment are unchanged. What changed is how the code is compiled, how the JavaScript is split between the main bundle and the lazy pages, and a few APIs the migration had to touch.</p>
+    <ul class="verdict">
+      <li><b>0.000%</b> screen change, 22 screens, dev and production</li>
+      <li><b>150/150</b> unit tests, from a fresh install</li>
+      <li><b>1093 KB</b> JavaScript, was 1127 KB</li>
+      <li><b>Node 10.24.1</b> unchanged</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Compiler chain, before and after</h2>
+    <figure>
+      <div class="diagram wide">
+        <svg viewBox="0 0 880 400" role="img" aria-label="Compile chain on Angular 8.2 above and 9.1 below. TypeScript moved from 3.5.3 to 3.8.3. The compiler changed from View Engine, which compiled ahead of time only for production and in the browser for development, to Ivy, which compiles ahead of time in both. A new ngcc step converts the Angular libraries to the Ivy form. The bundler moved to build-angular 0.901 and the output is still one ES2015 bundle set, now 1093 kilobytes of JavaScript.">
+          <defs>
+            <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+
+          <text class="rowlabel" x="10" y="72">Angular 8.2</text>
+          <text class="rowsub" x="10" y="92">CLI 8.3.29</text>
+
+          <rect class="box old" x="110" y="40" width="150" height="72" rx="4"/>
+          <text class="t" x="185" y="64" text-anchor="middle">TypeScript</text>
+          <text class="v" x="185" y="82" text-anchor="middle">3.5.3</text>
+          <line x1="260" y1="76" x2="288" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="290" y="40" width="150" height="72" rx="4"/>
+          <text class="t" x="365" y="64" text-anchor="middle">Compiler</text>
+          <text class="v" x="365" y="82" text-anchor="middle">View Engine (ngc)</text>
+          <text class="v" x="365" y="98" text-anchor="middle">AOT prod · JIT dev</text>
+          <line x1="440" y1="76" x2="468" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="470" y="40" width="150" height="72" rx="4"/>
+          <text class="t" x="545" y="64" text-anchor="middle">Bundler</text>
+          <text class="v" x="545" y="82" text-anchor="middle">build-angular 0.803</text>
+          <text class="v" x="545" y="98" text-anchor="middle">sass 1.22</text>
+          <line x1="620" y1="76" x2="648" y2="76" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box old" x="650" y="40" width="150" height="72" rx="4"/>
+          <text class="t" x="725" y="64" text-anchor="middle">Output</text>
+          <text class="v" x="725" y="82" text-anchor="middle">1 set · ES2015</text>
+          <text class="v" x="725" y="98" text-anchor="middle">JS 1127 KB</text>
+
+          <rect class="box same" x="290" y="140" width="150" height="36" rx="4"/>
+          <text class="v" x="365" y="162" text-anchor="middle">no library step</text>
+
+          <line class="rule" x1="10" y1="200" x2="870" y2="200"/>
+
+          <text class="rowlabel" x="10" y="272">Angular 9.1</text>
+          <text class="rowsub" x="10" y="292">CLI 9.1.15</text>
+
+          <rect class="box chg" x="110" y="240" width="150" height="72" rx="4"/>
+          <text class="t" x="185" y="264" text-anchor="middle">TypeScript</text>
+          <text class="v chg" x="185" y="282" text-anchor="middle">3.8.3</text>
+          <line x1="260" y1="276" x2="288" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="290" y="240" width="150" height="72" rx="4"/>
+          <text class="t" x="365" y="264" text-anchor="middle">Compiler</text>
+          <text class="v chg" x="365" y="282" text-anchor="middle">Ivy (ngtsc)</text>
+          <text class="v chg" x="365" y="298" text-anchor="middle">AOT prod and dev</text>
+          <line x1="440" y1="276" x2="468" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="470" y="240" width="150" height="72" rx="4"/>
+          <text class="t" x="545" y="264" text-anchor="middle">Bundler</text>
+          <text class="v chg" x="545" y="282" text-anchor="middle">build-angular 0.901</text>
+          <text class="v chg" x="545" y="298" text-anchor="middle">sass 1.26</text>
+          <line x1="620" y1="276" x2="648" y2="276" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+
+          <rect class="box chg" x="650" y="240" width="150" height="72" rx="4"/>
+          <text class="t" x="725" y="264" text-anchor="middle">Output</text>
+          <text class="v" x="725" y="282" text-anchor="middle">1 set · ES2015</text>
+          <text class="v chg" x="725" y="298" text-anchor="middle">JS 1093 KB</text>
+
+          <line x1="365" y1="340" x2="365" y2="315" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/>
+          <text class="lbl" x="375" y="332">libraries → Ivy form</text>
+          <rect class="box chg" x="290" y="340" width="150" height="36" rx="4"/>
+          <text class="v chg" x="365" y="362" text-anchor="middle">ngcc (new)</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="swatch old"></i>8.2</span>
+        <span><i class="swatch"></i>changed in 9.1</span>
+        <span><i class="swatch same"></i>nothing at that step</span>
+      </div>
+      <figcaption>Ivy needs the Angular libraries in its own form, so a new <code>ngcc</code> step rewrites them in <code>node_modules</code> on the first build. TypeScript is pinned to 3.8.3 because the Angular 9.1 compiler accepts only <code>&gt;=3.6 &lt;3.9</code>. The development server now compiles ahead of time too, so template errors show up while developing instead of only in a production build.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Where the JavaScript went</h2>
+    <figure>
+      <div class="diagram bars">
+        <svg viewBox="0 0 760 250" role="img" aria-label="Production JavaScript in three stacked bars. Angular 8.2: main 926 kilobytes, polyfills 96, other chunks 104, total 1127. Angular 9.1 with the polyfills kept: main 1021, polyfills 96, other chunks 36, total 1153. Angular 9.1 as shipped: main 1021, polyfills 36, other chunks 36, total 1093.">
+          <text class="barlabel" x="10" y="22">Angular 8.2</text>
+          <rect class="seg-main" x="10" y="30" width="370.4" height="28" rx="2"/>
+          <rect class="seg-poly" x="380.4" y="30" width="38.6" height="28"/>
+          <rect class="seg-other" x="419" y="30" width="41.8" height="28" rx="2"/>
+          <text class="barvalue" x="470" y="49">1127 KB</text>
+          <text class="barnote" x="540" y="49">View Engine</text>
+
+          <text class="barlabel" x="10" y="96">Angular 9.1, polyfills kept</text>
+          <rect class="seg-main" x="10" y="104" width="408.3" height="28" rx="2"/>
+          <rect class="seg-poly" x="418.3" y="104" width="38.6" height="28"/>
+          <rect class="seg-other" x="456.9" y="104" width="14.3" height="28" rx="2"/>
+          <text class="barvalue" x="481" y="123">1153 KB</text>
+          <text class="barnote" x="551" y="123">Ivy, before the cleanup</text>
+
+          <text class="barlabel" x="10" y="170">Angular 9.1, as shipped</text>
+          <rect class="seg-main" x="10" y="178" width="408.3" height="28" rx="2"/>
+          <rect class="seg-poly" x="418.3" y="178" width="14.4" height="28"/>
+          <rect class="seg-other" x="432.7" y="178" width="14.4" height="28" rx="2"/>
+          <text class="barvalue" x="457" y="197">1093 KB</text>
+          <text class="barnote" x="527" y="197">Ivy, zone.js is the only polyfill</text>
+
+          <text class="barnote" x="10" y="236">Scale: 1 KB = 0.4 px. Other chunks = the runtime plus the six lazy pages, taken as the total minus main and polyfills.</text>
+        </svg>
+      </div>
+      <div class="legend">
+        <span><i class="swatch main"></i>main bundle</span>
+        <span><i class="swatch poly"></i>polyfills</span>
+        <span><i class="swatch other"></i>runtime and lazy pages</span>
+      </div>
+      <figcaption>Ivy moves shared code into the main bundle (926 KB to 1021 KB) and makes each lazy page much smaller (about 104 KB of other chunks to about 36 KB), so the total barely moves. The visible saving is separate: removing the core-js ES6 shims cut polyfills from 96 KB to 36 KB, because the app already targets only the last two Chrome and Firefox versions.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>What changed in the app's shape</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Area</th><th>8.2</th><th>9.1</th></tr></thead>
+        <tbody>
+          <tr><td>Renderer and compiler</td><td>View Engine; JIT in the dev server, AOT for production</td><td>Ivy; AOT everywhere (<code>"aot": true</code> in <code>angular.json</code>)</td></tr>
+          <tr><td>Angular libraries</td><td>Used as published</td><td>Rewritten by <code>ngcc</code> on the first build</td></tr>
+          <tr><td>Route modules</td><td><code>ModuleWithProviders</code> (no type argument)</td><td><code>ModuleWithProviders&lt;RouterModule&gt;</code> in six route files and <code>SharedModule.forRoot()</code>; the migration could type only the last</td></tr>
+          <tr><td>Test API</td><td><code>TestBed.get(...)</code></td><td><code>TestBed.inject(...)</code> (12 calls in six service specs)</td></tr>
+          <tr><td>Touch gestures</td><td>HammerJS events work once <code>hammerjs</code> is imported</td><td>Also needs <code>HammerModule</code> in <code>AppModule</code>; the Material migration added it for the gallery swipe</td></tr>
+          <tr><td>Polyfills</td><td>15 core-js ES6 shims plus zone.js</td><td>zone.js only</td></tr>
+          <tr><td>App tsconfig</td><td>Includes every file under <code>src/</code></td><td><code>files</code>: <code>main.ts</code> and <code>polyfills.ts</code>; <code>include</code>: <code>**/*.d.ts</code> (the migration's path was wrong for a file inside <code>src/</code> and was corrected)</td></tr>
+          <tr class="same"><td>Pages, routes, data files, deployment, test runner, browser list</td><td colspan="2">Unchanged: six lazy pages with <code>import()</code>, static JSON, GitHub Pages, Jest 24, last 2 Chrome and Firefox</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Package</th><th class="num">8.2</th><th class="num">9.1</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>@angular/* (core, common, router, forms, …)</td><td class="num">8.2.14</td><td class="num up">9.1.13</td><td>Target</td></tr>
+          <tr><td>@angular/cli</td><td class="num">8.3.29</td><td class="num up">9.1.15</td><td>Target</td></tr>
+          <tr><td>@angular-devkit/build-angular</td><td class="num">0.803.29</td><td class="num up">0.901.15</td><td>Pulled by the CLI update; dart-sass 1.26</td></tr>
+          <tr><td>TypeScript</td><td class="num">3.5.3</td><td class="num up">3.8.3</td><td>compiler-cli 9.1 needs &gt;=3.6 &lt;3.9</td></tr>
+          <tr><td>Material, CDK, moment adapter</td><td class="num">8.2.3</td><td class="num up">9.2.4</td><td>Latest 9.x; peers allow Angular 9</td></tr>
+          <tr><td>zone.js</td><td class="num">0.9.1</td><td class="num up">0.10.3</td><td>Peer of Angular 9.1</td></tr>
+          <tr><td>codelyzer</td><td class="num">5.0.1</td><td class="num up">5.2.2</td><td>Set by the CLI migration</td></tr>
+          <tr><td>@types/node</td><td class="num">~9.4.7</td><td class="num up">^12.11.1</td><td>Set by the CLI migration (types only; runtime stays Node 10)</td></tr>
+          <tr class="same"><td>RxJS, tslib, Jest, ts-jest, jest-preset-angular, hammerjs, moment, Node</td><td class="num">6.6.7 · 1.14 · 24.9 · 24.3 · 7.1.1 · 2.0.8 · 2.31 · 10.24.1</td><td class="num">unchanged</td><td>Jest 24 runs the Ivy test setup without changes</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the 8.2 baseline, desktop and mobile, 22 screens: 0.000% on every screen, for both the dev server and the served production bundle, so Ivy's new style-binding precedence changed no pixels. The baseline was captured twice and matched exactly; the threshold was 0.5% per screen.</li>
+      <li>Lint clean and 150 of 150 unit tests, branch coverage 62 of 62 and statements 97.03% (gate 90%). The tests were also run from a fresh <code>npm ci</code> with no build first, which is how CI runs them, and passed.</li>
+      <li>The gallery swipe, which depends on HammerJS, moves forward, back and wraps at both ends on Angular 8.2 and on 9.1, in the dev server and the production bundle. An earlier attempt with simulated mouse and touch drags failed identically on 8.2, so the check was rebuilt to dispatch pointer events in the page; it now lives in the repo as <code>tools/visual-regression/gallery_swipe.py</code>.</li>
+      <li>Smoke checks 6 of 6 at both widths. Both production builds (<code>build:prod</code>, <code>build:gh-pages</code>) pass with no warnings.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 9 is end of life.</b> <code>npm audit --production</code> reports 24 advisories (15 high) on <code>@angular/*</code>, none with a patched 9.x release. Exposure is low: static same-origin JSON, no server rendering, no user-supplied HTML. They clear only by continuing up the version chain.</p>
+    <ul class="plain">
+      <li><b>No compatibility shims at all.</b> Browsers older than the last two Chrome or Firefox versions get a broken page. That matches the app's own browser check, but the path is untested: the checks drive a current browser.</li>
+      <li><b>The swipe check is not in CI.</b> It needs a real browser, so a future change could break the gallery without CI noticing.</li>
+      <li><b>Material 9.2.4 sits on Angular 9.1.13.</b> Its declared peers allow it, but it is a minor-version skew.</li>
+    </ul>
+  </section>
+
+  <footer>Verified at commit 4c78185 on Node 10.24.1 / npm 6.14.12. Source of truth is the repository; this page is a snapshot for the 8.2 to 9.1 step.</footer>
+</main>
+</body>
+</html>
