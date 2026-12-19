@@ -1,6 +1,7 @@
+@use "sass:math"; // Dart Sass deprecates "/" for division (removed in 2.0)
 // Fixed Width Icons
 // -------------------------
 .#{$fa-css-prefix}-fw {
   text-align: center;
-  width: (20em / 16);
+  width: math.div(20em, 16);
 }
