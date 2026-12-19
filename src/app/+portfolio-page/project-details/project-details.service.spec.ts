@@ -22,26 +22,33 @@ describe('ProjectDetailsService', () => {
     expect(service).toBeTruthy();
   });
 
-  it('getProjectDetails returns only the item matching the given id', () => {
-    const allItems = [{ id: 'abc' }, { id: 'xyz' }];
-    service.getProjectDetails('abc').subscribe(res => expect(res).toEqual([{ id: 'abc' }]));
+  // Assert after flush, never inside subscribe: RxJS 6 rethrows a failed expect from a next
+  // handler asynchronously, so an assertion there cannot fail the test.
+  const detailsFor = (projectId: string, allItems: any[]): any[] => {
+    let result: any[];
+    service.getProjectDetails(projectId).subscribe(res => (result = res));
+    httpMock.expectOne('./assets/data/projectdissimilar/project_details.json').flush(allItems);
+    return result;
+  };
+
+  it('getProjectDetails GETs project_details.json', () => {
+    service.getProjectDetails('abc').subscribe();
     const req = httpMock.expectOne('./assets/data/projectdissimilar/project_details.json');
     expect(req.request.method).toBe('GET');
-    req.flush(allItems);
+    req.flush([]);
+  });
+
+  it('getProjectDetails returns only the item matching the given id', () => {
+    expect(detailsFor('abc', [{ id: 'abc' }, { id: 'xyz' }])).toEqual([{ id: 'abc' }]);
+    expect(detailsFor('xyz', [{ id: 'abc' }, { id: 'xyz' }])).toEqual([{ id: 'xyz' }]);
   });
 
   it('getProjectDetails matches a numeric id against the string route param', () => {
-    const allItems = [{ id: 8 }, { id: 9 }];
-    service.getProjectDetails('8').subscribe(res => expect(res).toEqual([{ id: 8 }]));
-    const req = httpMock.expectOne('./assets/data/projectdissimilar/project_details.json');
-    req.flush(allItems);
+    expect(detailsFor('8', [{ id: 8 }, { id: 9 }])).toEqual([{ id: 8 }]);
   });
 
   it('getProjectDetails returns an empty array when no item matches', () => {
-    const allItems = [{ id: 8 }, { id: 9 }];
-    service.getProjectDetails('99').subscribe(res => expect(res).toEqual([]));
-    const req = httpMock.expectOne('./assets/data/projectdissimilar/project_details.json');
-    req.flush(allItems);
+    expect(detailsFor('99', [{ id: 8 }, { id: 9 }])).toEqual([]);
   });
 
   it('getProjectDetails surfaces errors through the catch handler', () => {
