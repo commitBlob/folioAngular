@@ -192,8 +192,8 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-003 | `jest.config.js:8-14` | coverage exclusions |
 | REL-BR-004 | `.github/workflows/ci.yml:3-7`, `.github/workflows/ci.yml:92-95` | publish from main only |
 | REL-BR-005 | `.github/workflows/ci.yml:51-51`, `package.json:11-11` | base path |
-| REL-BR-006 | `.releaserc.json:1-13`, `CLAUDE.md` | versions from commit messages (CI / Releases section) |
-| REL-BR-007 | `.releaserc.json:6-10`, `scripts/set-version.js:16-26` | version stamp and bot commit |
+| REL-BR-006 | `.releaserc.json:1-31`, `CLAUDE.md` | versions from commit messages (CI / Releases section) |
+| REL-BR-007 | `.releaserc.json:24-28`, `scripts/set-version.js:16-26` | version stamp and bot commit |
 | REL-BR-008 | `.github/workflows/ci.yml:66-90` | admin token, restricted environment |
 | REL-BR-009 | `.github/workflows/ci.yml:9-11` | concurrency |
 | REL-BR-010 | `scripts/set-version.js:10-14`, `scripts/set-version.js:20-23` | version format check |

@@ -1,8 +1,26 @@
 {
   "branches": ["master"],
   "plugins": [
-    "@semantic-release/commit-analyzer",
-    "@semantic-release/release-notes-generator",
+    ["@semantic-release/commit-analyzer", {
+      "preset": "conventionalcommits",
+      "releaseRules": [
+        { "type": "chore", "scope": "upgrade", "release": "patch" },
+        { "type": "chore", "scope": "deps", "release": "patch" }
+      ]
+    }],
+    ["@semantic-release/release-notes-generator", {
+      "preset": "conventionalcommits",
+      "presetConfig": {
+        "types": [
+          { "type": "feat", "section": "Features" },
+          { "type": "fix", "section": "Bug Fixes" },
+          { "type": "perf", "section": "Performance Improvements" },
+          { "type": "revert", "section": "Reverts" },
+          { "type": "chore", "scope": "upgrade", "section": "Dependency Upgrades" },
+          { "type": "chore", "scope": "deps", "section": "Dependency Upgrades" }
+        ]
+      }
+    }],
     ["@semantic-release/exec", { "prepareCmd": "node scripts/set-version.js ${nextRelease.version}" }],
     ["@semantic-release/git", {
       "assets": ["package.json", "package-lock.json"],
