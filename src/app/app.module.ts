@@ -31,7 +31,9 @@ import 'hammerjs';
     HttpClientModule,
     MaterialModule,
     PageNotFoundModule,
-    RouterModule.forRoot(routes),
+    // Written by the Angular 11 migration to keep the pre-v11 default. Every routerLink here is
+    // relative to the root route and no parent is componentless, so 'corrected' would resolve identically.
+    RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' }),
     SharedModule.forRoot(),
     HammerModule
   ],
