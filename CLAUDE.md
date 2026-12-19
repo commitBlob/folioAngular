@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 10 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 9.1 needs Node ≥ 10.13. Run `nvm use` before installing.
+Node 12 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 10.2 needs Node ≥ 10.13 and the Angular 10 upgrade guide asks for 12 or later. Run `nvm use` before installing.
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # TSLint
 
 ## Architecture
 
-Angular 9.1 portfolio SPA (Ivy renderer, Angular CLI 9.1, RxJS 6 without `rxjs-compat`, TypeScript 3.8, Angular Material 9). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 10.2 portfolio SPA (Ivy renderer, Angular CLI 10.2, RxJS 6 without `rxjs-compat`, TypeScript 4.0, Angular Material 10). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 
@@ -62,10 +62,10 @@ Unit tests use Jest (`jest.config.js`, `jest-preset-angular`), bootstrapped via 
 
 Single pipeline in `.github/workflows/ci.yml` (push + PR to `master`):
 
-- **lint** and **test** run in parallel on Node 10.
-- **build** (Node 10) runs `build:gh-pages`, adds `404.html` (copy of `index.html`, the GitHub Pages SPA fallback) and `.nojekyll`, and uploads the Pages artifact.
+- **lint** and **test** run in parallel on Node 12.
+- **build** (Node 12) runs `build:gh-pages`, adds `404.html` (copy of `index.html`, the GitHub Pages SPA fallback) and `.nojekyll`, and uploads the Pages artifact.
 - **deploy** (master pushes only) publishes to GitHub Pages: <https://commitblob.github.io/folioAngular/>.
-- **release** (master pushes only, Node 22 — semantic-release needs ≥ 20) runs semantic-release via npx (deliberately *not* in devDependencies, to keep the Node 10 lockfile clean). Config in `.releaserc.json`: analyses Conventional Commits, then creates a git tag `vX.Y.Z` and publishes a GitHub Release with auto-generated notes via `@semantic-release/github`. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` to stamp the new version into `package.json` and `package-lock.json` (text replace, so the v1 lockfile format is untouched), and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected (PR + code-owner review), so the job checks out and pushes with the `RELEASE_PAT` secret (an admin token; `enforce_admins` is off) instead of `GITHUB_TOKEN`. Never edit the `version` fields by hand — the release job owns them. Nothing in the app reads the version.
+- **release** (master pushes only, Node 22 — semantic-release needs ≥ 20) runs semantic-release via npx (deliberately *not* in devDependencies, to keep the Node 12 lockfile clean). Config in `.releaserc.json`: analyses Conventional Commits, then creates a git tag `vX.Y.Z` and publishes a GitHub Release with auto-generated notes via `@semantic-release/github`. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` to stamp the new version into `package.json` and `package-lock.json` (text replace, so the v1 lockfile format is untouched), and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected (PR + code-owner review), so the job checks out and pushes with the `RELEASE_PAT` secret (an admin token; `enforce_admins` is off) instead of `GITHUB_TOKEN`. Never edit the `version` fields by hand — the release job owns them. Nothing in the app reads the version.
 
 Use Conventional Commit messages (`fix:` and `perf:` → patch, `feat:` → minor, `feat!:`/`BREAKING CHANGE` → major); other types (`chore:`, `docs:`, `test:`, …) don't trigger releases.
 

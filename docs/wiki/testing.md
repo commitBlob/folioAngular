@@ -10,7 +10,7 @@ anchors:
   - src/setup-jest.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/setup-jest-global-mocks.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/testing/meta-stubs.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/+about-page/about-page.service.spec.ts@4c781856104a1fcf733fa98c884bf22b02111640
+  - src/app/+about-page/about-page.service.spec.ts@28f782a29ee217c480028c0964a1074247d83182
   - src/app/app.component.spec.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
 ---
 
