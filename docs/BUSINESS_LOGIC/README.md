@@ -198,7 +198,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-009 | `.github/workflows/ci.yml:9-11` | concurrency |
 | REL-BR-010 | `scripts/set-version.js:10-14`, `scripts/set-version.js:20-23` | version format check |
 | REL-BR-011 | `.github/workflows/ci.yml:18-21`, `.github/workflows/ci.yml:80-82`, `.nvmrc` | Node versions |
-| REL-BR-012 | `browserslist:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13` | build targets match the browser allowlist |
+| REL-BR-012 | `browserslist:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/polyfills.ts:21-30` | build targets match the browser allowlist; no compatibility shims |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: b670ffd -->
+<!-- baseline: 52b155d -->

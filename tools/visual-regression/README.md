@@ -40,3 +40,5 @@ python -m venv ~/.venvs/folio-vr
    ```
 
 Routes covered are listed in `ROUTES` in `capture.py`; add new pages there. Static screenshots don't exercise form typing, so check that by hand. `capture.py` clicks the nav menu and expansion panels (`STATES`), waits for the page size to settle before each screenshot, and runs a behaviour smoke at the end (only the CV link downloads, the CV is served as a PDF, the Contact icon navigates in-app). It exits non-zero if a smoke check fails, so it also works against a `build:gh-pages` bundle served under `/folioAngular/`.
+
+Touch behaviour that screenshots cannot show is checked by `gallery_swipe.py`: it swipes the project gallery (HammerJS `swipeleft`/`swiperight`) and reads which dot is active, against either the dev server or a root-served `build:prod` bundle (`python tools/visual-regression/gallery_swipe.py http://localhost:4300`). It dispatches pointer events inside the page because simulated mouse drags and CDP touch swipes do not trigger HammerJS reliably. Run it after any Angular or Material upgrade.

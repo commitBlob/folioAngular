@@ -10,7 +10,7 @@ anchors:
   - src/app/animations.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/app.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/app.module.ts@4c781856104a1fcf733fa98c884bf22b02111640
 ---
 
 # Routing and Router-Transition Animation

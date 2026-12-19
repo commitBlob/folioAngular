@@ -35,7 +35,7 @@ How a change reaches the live site: the checks it must pass, when it is publishe
 > **Status:** Active
 
 > **REL-BR-012**
-> **Rule:** The published site is built for the two most recent versions of Chrome and of Firefox, plus Firefox's long-term-support release. Only one set of script files is produced, in the modern format. Older Chrome or Firefox versions that cannot run that format will not run the site.
+> **Rule:** The published site is built for the two most recent versions of Chrome and of Firefox, plus Firefox's long-term-support release. Only one set of script files is produced, in the modern format. Older Chrome or Firefox versions that cannot run that format will not run the site. No compatibility shims for older browsers are shipped either: the only script loaded ahead of the application is the framework's own change-tracking library.
 > **Why (inferred):** Inferred: it matches the site's own browser check, which lets in only Chrome and Firefox (SITE-BR-001), so no older-format copy is built for browsers the site would turn away anyway. Visitors on supported browsers already fetched only the modern copy; the change stops building and publishing an unused older-format copy (about 1.4 MB of script) and shortens the build.
 > **Confidence:** High (explicit in the build's browser list and the browser check)
 > **Status:** Active
@@ -49,7 +49,7 @@ How a change reaches the live site: the checks it must pass, when it is publishe
 > **Workaround context:** Browsers still receive an official "404" code for those addresses, which may matter to search engines. Replacing this means moving to hosting that supports a "rewrite everything to the start page" rule.
 
 > **REL-BR-006**
-> **Rule:** After a change reaches the main branch, version numbers are chosen automatically from the wording of the change messages: a "fix" raises the last number (1.3.2 to 1.3.3), a "feat" raises the middle number, and a marked breaking change raises the first. Other kinds of change (documentation, chores, tidying) do not create a release. Each release gets a tag and published release notes.
+> **Rule:** After a change reaches the main branch, version numbers are chosen automatically from the wording of the change messages: a "fix" or a "perf" (performance) change raises the last number (1.3.2 to 1.3.3), a "feat" raises the middle number, and a marked breaking change raises the first. Other kinds of change (documentation, chores, tests, tidying) do not create a release. Each release gets a tag and published release notes.
 > **Why (inferred):** Inferred: removes manual version bookkeeping and tells readers what changed.
 > **Confidence:** High (stated in the project guide; the exact wording rules come from the standard "conventional commits" convention used by the release tool, not from a setting in this repository)
 > **Status:** Active

@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 10 required (see `.nvmrc`) — node-sass 4.x in the lockfile does not build on newer Node versions. Run `nvm use` before installing.
+Node 10 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 9.1 needs Node ≥ 10.13. Run `nvm use` before installing.
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # TSLint
 
 ## Architecture
 
-Angular 8.2 portfolio SPA (Angular CLI 8.3, RxJS 6 without `rxjs-compat`, TypeScript 3.5, Angular Material 8). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 9.1 portfolio SPA (Ivy renderer, Angular CLI 9.1, RxJS 6 without `rxjs-compat`, TypeScript 3.8, Angular Material 9). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 
@@ -67,7 +67,7 @@ Single pipeline in `.github/workflows/ci.yml` (push + PR to `master`):
 - **deploy** (master pushes only) publishes to GitHub Pages: <https://commitblob.github.io/folioAngular/>.
 - **release** (master pushes only, Node 22 — semantic-release needs ≥ 20) runs semantic-release via npx (deliberately *not* in devDependencies, to keep the Node 10 lockfile clean). Config in `.releaserc.json`: analyses Conventional Commits, then creates a git tag `vX.Y.Z` and publishes a GitHub Release with auto-generated notes via `@semantic-release/github`. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` to stamp the new version into `package.json` and `package-lock.json` (text replace, so the v1 lockfile format is untouched), and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected (PR + code-owner review), so the job checks out and pushes with the `RELEASE_PAT` secret (an admin token; `enforce_admins` is off) instead of `GITHUB_TOKEN`. Never edit the `version` fields by hand — the release job owns them. Nothing in the app reads the version.
 
-Use Conventional Commit messages (`fix:` → patch, `feat:` → minor, `feat!:`/`BREAKING CHANGE` → major); other types don't trigger releases.
+Use Conventional Commit messages (`fix:` and `perf:` → patch, `feat:` → minor, `feat!:`/`BREAKING CHANGE` → major); other types (`chore:`, `docs:`, `test:`, …) don't trigger releases.
 
 - **Docker**: no `Dockerfile` or nginx config exists in this repo as of the current wiki anchor SHA — a prior version of this file described an nginx-based deployment that is not present in the tracked tree. Verify before relying on it; GitHub Pages (above) is the only deployment path currently wired in CI.
 
