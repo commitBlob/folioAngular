@@ -53,7 +53,7 @@ describe('ProjectDetailsService', () => {
 
   it('getProjectDetails surfaces errors through the catch handler', () => {
     let didError = false;
-    service.getProjectDetails('abc').subscribe(null, () => didError = true);
+    service.getProjectDetails('abc').subscribe({ error: () => didError = true });
     const req = httpMock.expectOne('./assets/data/projectdissimilar/project_details.json');
     req.error(new ErrorEvent('network error', { message: 'down' }));
     expect(didError).toBe(true);
@@ -62,7 +62,7 @@ describe('ProjectDetailsService', () => {
   it('handleError maps message, status and the server-error fallback', () => {
     const collect = (err: any): string => {
       let msg: string;
-      (service as any).handleError(err).subscribe(null, (e: Error) => (msg = e.message));
+      (service as any).handleError(err).subscribe({ error: (e: Error) => (msg = e.message) });
       return msg;
     };
     expect(collect({ message: 'boom' })).toBe('boom');
