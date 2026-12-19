@@ -201,4 +201,4 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-012 | `.browserslistrc:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/polyfills.ts:21-30` | build targets match the browser allowlist; no compatibility shims |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 1864afb -->
+<!-- baseline: b5e23d5 -->
