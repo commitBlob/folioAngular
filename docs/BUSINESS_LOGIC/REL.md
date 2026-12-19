@@ -49,9 +49,9 @@ How a change reaches the live site: the checks it must pass, when it is publishe
 > **Workaround context:** Browsers still receive an official "404" code for those addresses, which may matter to search engines. Replacing this means moving to hosting that supports a "rewrite everything to the start page" rule.
 
 > **REL-BR-006**
-> **Rule:** After a change reaches the main branch, version numbers are chosen automatically from the wording of the change messages: a "fix" or a "perf" (performance) change raises the last number (1.3.2 to 1.3.3), a "feat" raises the middle number, and a marked breaking change raises the first. Other kinds of change (documentation, chores, tests, tidying) do not create a release. Each release gets a tag and published release notes.
+> **Rule:** After a change reaches the main branch, version numbers are chosen automatically from the wording of the change messages: a "fix" or a "perf" (performance) change raises the last number (1.3.2 to 1.3.3), a "feat" raises the middle number, and a marked breaking change raises the first. A chore labelled as an upgrade or a dependency change also raises the last number. Other kinds of change (documentation, plain chores, tests, tidying) do not create a release. Each release gets a tag and published release notes; the notes list features, fixes, performance changes, reverts and the labelled upgrades under "Dependency Upgrades", and leave the other kinds out.
 > **Why (inferred):** Inferred: removes manual version bookkeeping and tells readers what changed.
-> **Confidence:** High (stated in the project guide; the exact wording rules come from the standard "conventional commits" convention used by the release tool, not from a setting in this repository)
+> **Confidence:** High (stated in the project guide and in the release settings; the wording rules for fixes, features and breaking changes come from the standard "conventional commits" convention used by the release tool, the upgrade and dependency rule is a setting in this repository)
 > **Status:** Active
 
 > **REL-BR-007**

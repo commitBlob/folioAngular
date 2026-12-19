@@ -27,11 +27,12 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 
 | Commit message                           | Release |
 | ---------------------------------------- | ------- |
-| `fix: ...`                               | patch   |
+| `fix: ...` / `perf: ...`                 | patch   |
+| `chore(upgrade): ...` / `chore(deps): ...` | patch, listed under "Dependency Upgrades" in the notes |
 | `feat: ...`                              | minor   |
 | `feat!: ...` / `BREAKING CHANGE:` footer | major   |
 
-Other types (`chore:`, `docs:`, `refactor:`) don't trigger a release.
+Other types (plain `chore:`, `docs:`, `test:`, `refactor:`) don't trigger a release and don't appear in the release notes.
 
 ## Docker
 

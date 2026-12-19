@@ -8,9 +8,9 @@ timestamp: 2026-07-08T00:00:00Z
 anchors:
   - package.json@4c781856104a1fcf733fa98c884bf22b02111640
   - browserslist@b670ffd4cf1c46af1f319910c6ae57d6b0384402
-  - .github/workflows/ci.yml@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
+  - .github/workflows/ci.yml@7ca86122bba7768d02af4eded82f38dd4cd65c14
   - angular.json@4c781856104a1fcf733fa98c884bf22b02111640
-  - .releaserc.json@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
+  - .releaserc.json@7ca86122bba7768d02af4eded82f38dd4cd65c14
   - src/index.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.routes.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
   - src/app/app.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
@@ -88,7 +88,7 @@ Facts an agent cannot get from a single grep — read this before editing.
 | Base href differs by build target | Dev/local: `<base href="/">` in `src/index.html:6`. GH Pages CI build overrides via `--base-href /folioAngular/` (`package.json:11`). Serving a `build:gh-pages` output at root (or vice versa) breaks all asset paths. | `src/index.html:6`, `package.json:11` |
 | Coverage thresholds (global, hard gate) | `statements: 90, branches: 80, functions: 90, lines: 90`. `test:ci` (`jest --ci --coverage --runInBand`) fails the run if unmet. | `jest.config.js:15-22` |
 | Coverage excludes | `*.module.ts`, `*.routes.ts`, `*.spec.ts`, `src/testing/**` are excluded from `collectCoverageFrom` — don't expect coverage numbers to include DI wiring. | `jest.config.js:8-14` |
-| Conventional Commits drive releases | `fix:` and `perf:`→patch, `feat:`→minor, `feat!:`/`BREAKING CHANGE`→major (the semantic-release default rules); other prefixes (`docs:`, `chore:`, `test:`, …) do not trigger a release. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` (text replace in `package.json` and `package-lock.json`, so the v1 lockfile is untouched) and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected, so the push uses the admin `RELEASE_PAT`. Do not edit the version fields by hand. | `.releaserc.json:1-13`, `scripts/set-version.js` |
+| Conventional Commits drive releases | `fix:` and `perf:`→patch, `feat:`→minor, `feat!:`/`BREAKING CHANGE`→major (the semantic-release default rules, run with the `conventionalcommits` preset, whose package is added with an extra `-p` on the CI `npx` line); `chore(upgrade):` and `chore(deps):` are extra `releaseRules` that also give a patch and are listed under "Dependency Upgrades" in the notes (the notes generator's `types` list shows only feat, fix, perf, revert and those two scoped chores); every other prefix (`docs:`, `test:`, plain `chore:`, …) triggers no release and is left out of the notes. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` (text replace in `package.json` and `package-lock.json`, so the v1 lockfile is untouched) and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected, so the push uses the admin `RELEASE_PAT`. Do not edit the version fields by hand. | `.releaserc.json:1-31`, `scripts/set-version.js` |
 | `NavigationInteface` filename/identifier typo | File is `navigation.inteface.ts` (missing "r"), interface is `NavigationInteface`. Grepping for "interface" will miss it; new code must import the misspelled name to match. | `src/app/shared/navigation/navigation.inteface.ts:1` |
 | Nav items ≠ full route set | `GlobalNavigation` (5 items: about/skills/experience/portfolio/contact) omits `faqs` entirely — `/faqs` is only reachable by direct URL. | `src/app/shared/navigation/navigation-items.ts:3-30` |
 | `SharedModule` re-exports `FormsModule` without importing it | `exports: [..., FormsModule, ...]` while only `ReactiveFormsModule` is in `imports` — legal Angular (re-export doesn't require import) but easy to misread as a bug. `forRoot()` returns `{ ngModule: SharedModule, providers: [] }` — a no-op used only by `AppModule`; feature modules import plain `SharedModule`. | `src/app/shared/shared.module.ts:19-27,32-37` |
