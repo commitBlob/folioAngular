@@ -31,7 +31,7 @@ import 'hammerjs';
     HttpClientModule,
     MaterialModule,
     PageNotFoundModule,
-    RouterModule.forRoot(routes),
+    RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' }),
     SharedModule.forRoot(),
     HammerModule
   ],
