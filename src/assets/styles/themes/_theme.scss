@@ -1,9 +1,10 @@
+@use '~@angular/material' as mat;
 @import '~@angular/material/_theming';
 // Plus imports for other components in your app.
 
 // Include the base styles for Angular Material core. We include this here so that you only
 // have to load a single css file for Angular Material in your app.
-@include mat-core();
+@include mat.core();
 
 $folio-palette-primary: (
   50 : #ffffff,
@@ -74,16 +75,16 @@ $folio-palette-secondary: (
 // Define the palettes for your theme using the Material Design palettes available in palette.scss
 // (imported above). For each palette, you can optionally specify a default, lighter, and darker
 // hue.
-$folio-app-primary: mat-palette($folio-palette-primary);
-$folio-app-accent: mat-palette($folio-palette-secondary, A200, A100, A400);
+$folio-app-primary: mat.define-palette($folio-palette-primary);
+$folio-app-accent: mat.define-palette($folio-palette-secondary, A200, A100, A400);
 
 // The warn palette is optional (defaults to red).
-$folio-app-warn: mat-palette($mat-red);
+$folio-app-warn: mat.define-palette(mat.$red-palette);
 
 // Create the theme object (a Sass map containing all of the palettes).
-$folio-app-theme: mat-light-theme($folio-app-primary, $folio-app-accent, $folio-app-warn);
+$folio-app-theme: mat.define-light-theme($folio-app-primary, $folio-app-accent, $folio-app-warn);
 
 // Include theme styles for core and each component used in your app.
 // Alternatively, you can import and @include the theme mixins for each component
 // that you are using.
-@include angular-material-theme($folio-app-theme);
+@include mat.all-component-themes($folio-app-theme);
