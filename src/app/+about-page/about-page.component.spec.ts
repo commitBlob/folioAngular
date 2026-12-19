@@ -3,13 +3,14 @@ import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 import { RouterTestingModule } from '@angular/router/testing';
 import { Meta, Title } from '@angular/platform-browser';
-import { of } from 'rxjs';
+import { of, Subject } from 'rxjs';
 import { existsSync } from 'fs';
 import { join } from 'path';
 
 import { AboutPageComponent } from './about-page.component';
 import { AboutPageService } from './about-page.service';
 import { SOCIAL_ICON_TYPES } from './social-icon';
+import { profile } from '../shared/profile/profile';
 import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 import { metaSpy, titleSpy, metaTagsServiceStub } from '../../testing/meta-stubs';
 
@@ -86,14 +87,40 @@ describe('AboutPageComponent', () => {
     expect(error).toHaveBeenCalledTimes(1);
     expect(error.mock.calls[0][0]).toContain('"inn"');
     expect(error.mock.calls[0][0]).toContain('"typo"');
+    expect(error.mock.calls[0][0]).toContain('expected one of in, ex, dl');
     error.mockRestore();
   });
 
-  it('setMetaData wires up title, description, og and twitter tags', () => {
+  it('setMetaData wires up title and description', () => {
     component.setMetaData();
     expect(title.setTitle).toHaveBeenCalledWith('TITLE | About');
     expect(meta.addTag).toHaveBeenCalledWith({ name: 'description', content: 'desc' });
-    expect(meta.addTags).toHaveBeenCalled();
+  });
+
+  it('setMetaData adds the Open Graph tags link previews read', () => {
+    component.setMetaData();
+    const ogTags = meta.addTag.mock.calls
+      .map(([tag]: any[]) => tag)
+      .filter((tag: any) => /^og:/.test(tag.name));
+    expect(ogTags).toEqual([
+      { name: 'og:title', content: 'TITLE | About' },
+      { name: 'og:type', content: 'website' },
+      { name: 'og:url', content: profile.siteUrl },
+      { name: 'og:image', content: profile.ogImage },
+      { name: 'og:description', content: 'desc' }
+    ]);
+  });
+
+  it('setMetaData adds the Twitter card tags in one batch', () => {
+    component.setMetaData();
+    expect(meta.addTags).toHaveBeenCalledTimes(1);
+    expect(meta.addTags).toHaveBeenCalledWith([
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:url', content: profile.siteUrl },
+      { name: 'twitter:title', content: 'TITLE | About' },
+      { name: 'twitter:description', content: 'desc' },
+      { name: 'twitter:image', content: profile.ogImage }
+    ]);
   });
 });
 
@@ -107,13 +134,13 @@ describe('AboutPageComponent social icons', () => {
   let element: HTMLElement;
   let links: HTMLAnchorElement[];
 
-  const render = (icons: any[]) => {
+  const render = (icons: any[], images = of([{ image: 'A' }, { image: 'B' }])) => {
     TestBed.configureTestingModule({
       imports: [RouterTestingModule.withRoutes([])],
       declarations: [AboutPageComponent],
       providers: [
         { provide: AboutPageService, useValue: {
-          getImages: () => of([{ image: 'A' }, { image: 'B' }]),
+          getImages: () => images,
           getSocialIcons: () => of(icons)
         } },
         { provide: Meta, useValue: metaSpy() },
@@ -131,8 +158,24 @@ describe('AboutPageComponent social icons', () => {
 
   const linkNamed = (name: string) => links.find((a) => a.title === name);
 
+  it('shows no pictures or social links until both requests have answered', () => {
+    render(socialFixture, new Subject<any[]>());
+    expect(element.querySelector('.about-page-image-wrapper')).toBeNull();
+    expect(element.querySelector('.about-page-socials-wrapper')).toBeNull();
+    expect(links).toEqual([]);
+  });
+
   describe('with the known types', () => {
     beforeEach(() => render(socialFixture));
+
+    it('shows both profile pictures, the back one not bouncing until hovered', () => {
+      const images = Array.from(element.querySelectorAll('.images-container img'));
+      expect(images.map((img) => img.getAttribute('src'))).toEqual([
+        'data:image/jpeg;base64,A',
+        'data:image/jpeg;base64,B'
+      ]);
+      expect(Array.from(element.querySelector('.profile-back img').classList)).toEqual(['round-image']);
+    });
 
     it('renders one link per social icon in a single list', () => {
       expect(links.map((a) => a.title)).toEqual(['Contact', 'LinkedIn', 'GitHub', 'Download CV']);
