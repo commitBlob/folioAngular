@@ -79,7 +79,7 @@ How a change reaches the live site: the checks it must pass, when it is publishe
 > **Status:** Active
 
 > **REL-BR-011**
-> **Rule:** The code-style check, tests and site build run on the version of Node (the engine that runs the tools) named in the project's version file (currently Node 10). The release step runs on Node 22.
-> **Why (inferred):** Inferred: the site's old build tools do not run on newer Node, but the release tool needs a newer one.
+> **Rule:** The code-style check, tests and site build run on the version of Node (the engine that runs the tools) named in the project's version file (currently Node 12.22.12). The release step runs on Node 22.
+> **Why (inferred):** Inferred: the build tools are tied to the Node version the framework was verified on (Angular 10 on Node 12.22.12; Angular 9 was verified on Node 10), while the release tool needs a newer Node (Node 20 or later). The pin moved from Node 10 to Node 12.22.12 with the Angular 10.2 upgrade; CI reads the version from the one file.
 > **Confidence:** High (explicit in the pipeline)
 > **Status:** Active

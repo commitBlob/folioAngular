@@ -2,9 +2,9 @@
 
 | Field | Value |
 |-------|-------|
-| Generated | 2026-12-13 |
-| Model | Claude Sonnet 5.5 |
-| Test suite | Jest unit tests: 24 test files, 150 tests, all passing at the time of extraction |
+| Generated | 2026-12-19 (incremental update for Angular 10.2; first generated 2026-12-13) |
+| Model | Claude Haiku 5.5 (this update; the 2026-12-13 run used Claude Sonnet 5.5) |
+| Test suite | Jest unit tests: 25 test files, 167 tests, all passing at the time of the 10.2 update (150 at the 2026-12-13 extraction) |
 | Confidence ceiling | **High** (most behaviour is evidenced by tests; visual-only behaviour such as hover effects is evidenced by code and styles only) |
 
 ## Table of Contents
@@ -111,18 +111,18 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | PROF-BR-002 | `src/app/+about-page/about-page.component.html:13-13`, `src/app/+about-page/about-page.component.html:17-28`, `src/app/+about-page/about-page.component.ts:38-44` | two pictures; hover on name toggles the back picture; test bounceImage toggles… |
 | PROF-BR-003 | `src/app/+about-page/about-page.component.ts:50-62`, `src/app/+about-page/about-page.component.html:17-17`, `src/app/+about-page/about-page.component.html:30-30` | pictures and icons wait for both loads |
 | PROF-BR-004 | `src/app/+about-page/about-page.component.html:30-42`, `src/assets/data/projectdissimilar/social_icons.json:1-26` | one list of four icons |
-| PROF-BR-005 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:142-144` | only the CV has download |
-| PROF-BR-006 | `src/app/+about-page/about-page.component.html:36-36`, `src/app/+about-page/about-page.component.spec.ts:161-168` | new tab, no opener |
-| PROF-BR-007 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:170-175` | accessible names |
+| PROF-BR-005 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:185-188` | only the CV has download |
+| PROF-BR-006 | `src/app/+about-page/about-page.component.html:36-36`, `src/app/+about-page/about-page.component.spec.ts:204-212` | new tab, no opener |
+| PROF-BR-007 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:213-220` | accessible names |
 | PROF-BR-008 | `src/app/+about-page/about-page.component.html:43-49` | four shortcut buttons |
 | PROF-BR-009 | `src/app/+about-page/about-page.component.ts:72-97` | sharing tags set on this page only |
-| PROF-EC-001 | `src/app/+about-page/about-page.component.ts:64-70`, `src/app/+about-page/about-page.component.html:34-38`, `src/app/+about-page/about-page.component.spec.ts:80-90`, `src/app/+about-page/about-page.component.spec.ts:178-184` | unknown type: no link, console error |
-| PROF-EC-002 | `src/app/+about-page/social-icon.ts:1-6`, `src/assets/data/projectdissimilar/social_icons.json:20-25`, `src/app/+about-page/about-page.component.spec.ts:200-205` | CV path relative to site base |
+| PROF-EC-001 | `src/app/+about-page/about-page.component.ts:64-70`, `src/app/+about-page/about-page.component.html:34-38`, `src/app/+about-page/about-page.component.spec.ts:81-93`, `src/app/+about-page/about-page.component.spec.ts:221-228` | unknown type: no link, console error |
+| PROF-EC-002 | `src/app/+about-page/social-icon.ts:1-6`, `src/assets/data/projectdissimilar/social_icons.json:20-25`, `src/app/+about-page/about-page.component.spec.ts:196-203`, `src/app/+about-page/about-page.component.spec.ts:243-250` | CV path relative to site base |
 | PROF-EC-003 | `src/app/+about-page/about-page.component.ts:53-61`, `src/app/shared/http/handle-http-error.ts:8-13` | no error handler on the load |
 | CONT-BR-001 | `src/app/+contact-page/contact-page.component.html:5-18` | unavailable message with LinkedIn and email |
-| CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:96-100`, `src/app/+contact-page/contact-page.component.spec.ts:39-44` | three required fields |
-| CONT-BR-003 | `src/app/+contact-page/contact-page.component.ts:43-61`, `src/app/+contact-page/contact-page.component.spec.ts:56-76` | email messages |
-| CONT-BR-004 | `src/app/+contact-page/contact-page.component.ts:102-105`, `src/app/+contact-page/contact-page.component.spec.ts` | 800 ms wait (debounce test) |
+| CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:96-100`, `src/app/+contact-page/contact-page.component.spec.ts:43-54`, `src/app/+contact-page/contact-page.component.spec.ts:141-145` | three required fields |
+| CONT-BR-003 | `src/app/+contact-page/contact-page.component.ts:43-61`, `src/app/+contact-page/contact-page.component.spec.ts:89-116` | email messages |
+| CONT-BR-004 | `src/app/+contact-page/contact-page.component.ts:102-105`, `src/app/+contact-page/contact-page.component.spec.ts:151-164` | 800 ms wait (debounce test) |
 | CONT-BR-005 | `src/app/+contact-page/contact-page.component.ts:39-41`, `src/app/+contact-page/contact-page.component.ts:63-65`, `src/app/+contact-page/contact-page.component.html:34-36`, `src/app/+contact-page/contact-page.component.html:51-53` | errors after touch |
 | CONT-BR-006 | `src/app/+contact-page/contact-page.component.html:49-54` | 500 character limit and counter |
 | CONT-BR-007 | `src/app/+contact-page/contact-page.component.ts:67-88`, `src/app/+contact-page/contact-page.component.html:58-60` | send disabled until valid |
@@ -198,7 +198,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-009 | `.github/workflows/ci.yml:9-11` | concurrency |
 | REL-BR-010 | `scripts/set-version.js:10-14`, `scripts/set-version.js:20-23` | version format check |
 | REL-BR-011 | `.github/workflows/ci.yml:18-21`, `.github/workflows/ci.yml:80-82`, `.nvmrc` | Node versions |
-| REL-BR-012 | `browserslist:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/polyfills.ts:21-30` | build targets match the browser allowlist; no compatibility shims |
+| REL-BR-012 | `.browserslistrc:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/polyfills.ts:21-30` | build targets match the browser allowlist; no compatibility shims |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 52b155d -->
+<!-- baseline: b031e53 -->
