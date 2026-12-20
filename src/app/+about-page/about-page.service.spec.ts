@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
-import { HttpClientTestingModule, HttpTestingController } from '@angular/common/http/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { AboutPageService } from './about-page.service';
 
 describe('AboutPageService', () => {
@@ -8,8 +9,7 @@ describe('AboutPageService', () => {
 
   beforeEach(() => {
     TestBed.configureTestingModule({
-      imports: [HttpClientTestingModule],
-      providers: [AboutPageService]
+      providers: [provideHttpClient(), provideHttpClientTesting(), AboutPageService]
     });
     service = TestBed.inject(AboutPageService);
     httpMock = TestBed.inject(HttpTestingController);
