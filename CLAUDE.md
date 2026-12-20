@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 22.24.0 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 17.3 needs `^18.13.0 || >=20.9.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
+Node 22.24.0 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 18.2 needs `^18.19.1 || ^20.11.1 || >=22.0.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # ESLint (angular-eslint; .eslintrc.json, shared rules in
 
 ## Architecture
 
-Angular 17.3 portfolio SPA (Ivy renderer, Angular CLI 17.3 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 5.4, Angular Material 17 with MDC components). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 18.2 portfolio SPA (Ivy renderer, Angular CLI 18.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 5.4, Angular Material 18 with MDC components). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend. HTTP is wired with `provideHttpClient()` in `AppModule`: an interceptor must be registered with `withInterceptors(...)`, because a class registered under `HTTP_INTERCEPTORS` is silently ignored.
 
 ### Feature modules (`src/app/+*-page/`)
 
@@ -52,7 +52,7 @@ No component-level styles. All SCSS lives in `src/assets/styles/` and is importe
 
 ### Testing
 
-Unit tests use Jest (`jest.config.js`, Jest 29 with `jest-preset-angular` 13), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
+Unit tests use Jest (`jest.config.js`, Jest 29 with `jest-preset-angular` 14), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
 
 ### Visual regression
 

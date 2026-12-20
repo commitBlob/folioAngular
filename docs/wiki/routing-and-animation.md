@@ -10,7 +10,7 @@ anchors:
   - src/app/animations.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/app.module.ts@52afd52
+  - src/app/app.module.ts@2404cec
 ---
 
 # Routing and Router-Transition Animation
@@ -61,7 +61,7 @@ The slide transition between pages is wired across 4 files with no single file s
 
 5. **Gating before any of this runs:** `AppComponent` only renders the router-outlet branch if `browserSupported` is true (`app.component.html:1-2`, `*ngIf="!browserSupported else isChromeOrFF"`), set once in the constructor from `BrowserDetectService.chromeOrFirefoxCheck()` (`app.component.ts:17-18`). See [shared-infrastructure.md](./shared-infrastructure.md) for the browser gate itself.
 
-6. Root wiring: `RouterModule.forRoot(routes)` and `SharedModule.forRoot()` in `AppModule.imports` (`app.module.ts:34-35`); `PageNotFoundModule` (holding `PageNotFoundComponent`) is imported **eagerly**, unlike every lazy feature module (`app.module.ts:15,33`).
+6. Root wiring: `RouterModule.forRoot(routes)` and `SharedModule.forRoot()` in `AppModule.imports` (`app.module.ts:33-34`); `PageNotFoundModule` (holding `PageNotFoundComponent`) is imported **eagerly**, unlike every lazy feature module (`app.module.ts:15,33`).
 
 ## Practical implications
 
