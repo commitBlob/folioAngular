@@ -44,7 +44,7 @@
     "@angular/compiler-cli": "^17.3.12",
     "@angular/language-service": "^17.3.12",
     "@types/jest": "^29.5.14",
-    "@types/node": "^20.19.43",
+    "@types/node": "^22.20.8",
     "@typescript-eslint/eslint-plugin": "^7.2.0",
     "@typescript-eslint/parser": "^7.2.0",
     "eslint": "^8.57.0",
