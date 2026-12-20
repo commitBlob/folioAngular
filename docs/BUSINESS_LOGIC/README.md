@@ -123,9 +123,9 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:100-104`, `src/app/+contact-page/contact-page.component.spec.ts:50-54` | three required fields |
 | CONT-BR-003 | `src/app/+contact-page/contact-page.component.ts:47-65`, `src/app/+contact-page/contact-page.component.spec.ts:89-109` | email messages |
 | CONT-BR-004 | `src/app/+contact-page/contact-page.component.ts:106-109`, `src/app/+contact-page/contact-page.component.spec.ts:151-164` | 800 ms wait (debounce test) |
-| CONT-BR-005 | `src/app/+contact-page/contact-page.component.ts:43-45`, `src/app/+contact-page/contact-page.component.ts:67-69`, `src/app/+contact-page/contact-page.component.html:34-36`, `src/app/+contact-page/contact-page.component.html:51-53` | errors after touch |
-| CONT-BR-006 | `src/app/+contact-page/contact-page.component.html:49-54` | 500 character limit and counter |
-| CONT-BR-007 | `src/app/+contact-page/contact-page.component.ts:71-92`, `src/app/+contact-page/contact-page.component.html:58-60` | send disabled until valid |
+| CONT-BR-005 | `src/app/+contact-page/contact-page.component.ts:43-45`, `src/app/+contact-page/contact-page.component.ts:67-69`, `src/app/+contact-page/contact-page.component.html:35-37`, `src/app/+contact-page/contact-page.component.html:54-56` | errors after touch |
+| CONT-BR-006 | `src/app/+contact-page/contact-page.component.html:52-57` | 500 character limit and counter |
+| CONT-BR-007 | `src/app/+contact-page/contact-page.component.ts:71-92`, `src/app/+contact-page/contact-page.component.html:61-63` | send disabled until valid |
 | CONT-BR-008 | `src/app/+contact-page/contact-page.component.ts:79-90`, `src/app/+contact-page/contact-page.component.html:20-28` | animation then response screen |
 | CONT-BR-009 | `src/app/+contact-page/contact-page.component.ts:94-96` | back to About |
 | CONT-EC-001 | `src/app/+contact-page/contact-page.service.ts:7-9`, `src/app/+contact-page/contact-page.component.html:6-6`, `src/app/+contact-page/contact-page.component.html:22-22` | send returns nothing; response screen reads it |
@@ -202,4 +202,4 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-013 | `.github/workflows/ci.yml:108-128`, `tools/visual-regression/gallery_swipe.py:57-66` | gallery swipe gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 0d2911f -->
+<!-- baseline: 76aedd6 -->
