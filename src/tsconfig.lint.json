@@ -1,0 +1,8 @@
+// Lint only: one project covering every TypeScript file under src/ (app, specs, test setup, environments),
+// so ESLint's type-aware rules need no `createDefaultProgram` fallback.
+{
+  "extends": "./tsconfig.spec.json",
+  "include": [
+    "**/*.ts"
+  ]
+}

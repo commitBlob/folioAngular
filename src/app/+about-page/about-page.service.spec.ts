@@ -42,7 +42,7 @@ describe('AboutPageService', () => {
     let didError = false;
     service.getImages().subscribe({ error: () => didError = true });
     const req = httpMock.expectOne('./assets/data/projectdissimilar/profile_pictures.json');
-    req.error(new ErrorEvent('network error', { message: 'down' }));
+    req.error(new ProgressEvent('error'));
     expect(didError).toBe(true);
   });
 

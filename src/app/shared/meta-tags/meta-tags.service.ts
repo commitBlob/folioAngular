@@ -16,7 +16,7 @@ export class MetaTagsService {
   }
 
   setDescriptionMetaTag(): any {
-     // tslint:disable-next-line
+     // eslint-disable-next-line max-len
     const description = `Hello, and welcome. I'm ${this.name}. Currently I work in ${this.currentCompany} as a ${this.roleTitle}. This website is an extension of my CV`;
     return {name: 'description', content: description};
   }

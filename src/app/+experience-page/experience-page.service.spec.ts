@@ -50,7 +50,7 @@ describe('ExperiencePageService', () => {
     let didError = false;
     service.getProjectsList().subscribe({ error: () => didError = true });
     const req = httpMock.expectOne('./assets/data/projectdissimilar/projects.json');
-    req.error(new ErrorEvent('network error', { message: 'down' }));
+    req.error(new ProgressEvent('error'));
     expect(didError).toBe(true);
   });
 

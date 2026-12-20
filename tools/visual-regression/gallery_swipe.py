@@ -8,16 +8,23 @@ so this is the repeatable way to prove the (swipeleft)/(swiperight) wiring survi
 Usage: python gallery_swipe.py <base-url>      e.g. http://localhost:4300 (dev) or http://localhost:4310 (spa_serve.py dist)
 Project 2 has 9 gallery images. Swipe right = next, swipe left = previous, wrap-around at both ends
 (BUSINESS_LOGIC PORT-BR-004 / PORT-BR-005). Exit code 1 if any step fails.
+
+Runs in CI (job gallery-swipe). Drives the installed Microsoft Edge; set SWIPE_BROWSER_CHANNEL (e.g. chrome)
+to use another installed Chromium-based browser.
 """
+import os
 import sys
 from playwright.sync_api import sync_playwright
 
 BASE = sys.argv[1].rstrip('/')
+CHANNEL = os.environ.get('SWIPE_BROWSER_CHANNEL', 'msedge')
 UA = ('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 '
       '(KHTML, like Gecko) Chrome/130.0.0.0 Safari/537.36')
 
 SWIPE_JS = """async (dir) => {
   const el = document.querySelector('.project-details-active-image img');
+  // Each swipe changes the image; a still-loading one has no width, so the gesture would go nowhere.
+  await el.decode();
   const r = el.getBoundingClientRect();
   const y = r.top + r.height / 2;
   const a = dir === 'right' ? r.left + r.width * 0.3 : r.left + r.width * 0.7;
@@ -40,7 +47,7 @@ def active_index(page):
 
 results = []
 with sync_playwright() as p:
-    browser = p.chromium.launch(channel='msedge', headless=True)
+    browser = p.chromium.launch(channel=CHANNEL, headless=True)
     ctx = browser.new_context(viewport={'width': 390, 'height': 844}, user_agent=UA, reduced_motion='reduce')
     page = ctx.new_page()
     errors = []

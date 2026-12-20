@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio Angular 13 Stack</title>
+<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 12.2 to 13.4 upgrade. Shows the build, test and lint paths before and after (Jest 24 to 27, TSLint to ESLint, Node 12 to 16), JavaScript size, the version table, the evidence that the site still behaves including a mutation score, and open risks. An engineering reference sheet with teal marking what changed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. Three gates before and after, a JavaScript-size figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  html { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.bars svg { min-width: 640px; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.bad { fill: var(--warn-soft); stroke: var(--warn); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .v.bad { fill: var(--warn); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .seg-main { fill: var(--muted); }
+  .seg-poly { fill: var(--accent); }
+  .seg-other { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+  .barlabel { font: 600 13px var(--font-body); fill: var(--fg); }
+  .barvalue { font: 500 12px var(--font-mono); fill: var(--fg); }
+  .barnote { font: 400 11.5px var(--font-body); fill: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+  .swatch.bad { border: 1.5px solid var(--warn); background: var(--warn-soft); }
+  .swatch.main { border: 0; background: var(--muted); }
+  .swatch.poly { border: 0; background: var(--accent); }
+  .swatch.other { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 12.2 to 13.4</p>
+    <h1>The site looks the same; the tooling around it was largely replaced.</h1>
+    <p class="lede">Angular 13 publishes its packages as ES modules only and drops the TSLint builder. That forced a new test stack and a new linter. Node moved to 16 at the same time. No page, route or data file changed, and deployment is the same pipeline.</p>
+    <ul class="verdict">
+      <li><b>0.000%</b> screen change, 22 screens, dev and production</li>
+      <li><b>167/167</b> unit tests, cold cache</li>
+      <li><b>82.33%</b> mutation score, before and after</li>
+      <li><b>1049 KB</b> JavaScript, was 1086 KB</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Three paths, before and after</h2>
+    <figure>
+      <div class="diagram wide"><svg viewBox="0 0 880 578" role="img" aria-label="The build, test and lint paths before and after. Build: Angular CLI 12.2 with ngcc converting old Material libraries becomes CLI 13.3 with libraries already in Ivy format and a persistent cache. Test: Jest 24 loading CommonJS bundles becomes Jest 27 transforming ES module files. Lint: the TSLint builder with codelyzer becomes angular-eslint with ESLint 8.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+  <text class="rowsub" x="10" y="18">BUILD</text>
+  <text class="rowlabel" x="10" y="67">Angular 12.2</text><rect class="box old" x="150" y="28" width="220" height="68" rx="4"/><text class="t" x="260" y="52" text-anchor="middle">Sources</text><text class="v" x="260" y="70" text-anchor="middle">TypeScript 4.3.5</text><text class="v" x="260" y="86" text-anchor="middle">Node 12</text><line x1="370" y1="62" x2="398" y2="62" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box old" x="400" y="28" width="220" height="68" rx="4"/><text class="t" x="510" y="52" text-anchor="middle">CLI 12.2</text><text class="v" x="510" y="70" text-anchor="middle">ngcc converts</text><text class="v" x="510" y="86" text-anchor="middle">Material 12</text><line x1="620" y1="62" x2="648" y2="62" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box old" x="650" y="28" width="220" height="68" rx="4"/><text class="t" x="760" y="52" text-anchor="middle">Bundle</text><text class="v" x="760" y="70" text-anchor="middle">webpack 5.50</text><text class="v" x="760" y="86" text-anchor="middle">JS 1086 KB</text>
+  <text class="rowlabel" x="10" y="145">Angular 13.4</text><rect class="box chg" x="150" y="106" width="220" height="68" rx="4"/><text class="t" x="260" y="130" text-anchor="middle">Sources</text><text class="v chg" x="260" y="148" text-anchor="middle">TypeScript 4.6.4</text><text class="v chg" x="260" y="164" text-anchor="middle">Node 16.20.2</text><line x1="370" y1="140" x2="398" y2="140" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box chg" x="400" y="106" width="220" height="68" rx="4"/><text class="t" x="510" y="130" text-anchor="middle">CLI 13.3</text><text class="v chg" x="510" y="148" text-anchor="middle">Material 13 is Ivy</text><text class="v chg" x="510" y="164" text-anchor="middle">cache: .angular/</text><line x1="620" y1="140" x2="648" y2="140" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box chg" x="650" y="106" width="220" height="68" rx="4"/><text class="t" x="760" y="130" text-anchor="middle">Bundle</text><text class="v chg" x="760" y="148" text-anchor="middle">webpack 5.76</text><text class="v chg" x="760" y="164" text-anchor="middle">JS 1049 KB</text>
+  <line class="rule" x1="10" y1="194" x2="870" y2="194"/>
+  <text class="rowsub" x="10" y="214">TEST</text>
+  <text class="rowlabel" x="10" y="263">Before</text><rect class="box old" x="150" y="224" width="220" height="68" rx="4"/><text class="t" x="260" y="248" text-anchor="middle">167 specs</text><text class="v" x="260" y="266" text-anchor="middle">emitDecoratorMetadata</text><text class="v" x="260" y="282" text-anchor="middle">set by hand</text><line x1="370" y1="258" x2="398" y2="258" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box old" x="400" y="224" width="220" height="68" rx="4"/><text class="t" x="510" y="248" text-anchor="middle">Jest 24 · ts-jest 24</text><text class="v" x="510" y="266" text-anchor="middle">preset 7</text><text class="v" x="510" y="282" text-anchor="middle">CommonJS only</text><line x1="620" y1="258" x2="648" y2="258" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box old" x="650" y="224" width="220" height="68" rx="4"/><text class="t" x="760" y="248" text-anchor="middle">Angular 12</text><text class="v" x="760" y="266" text-anchor="middle">UMD bundles</text><text class="v" x="760" y="282" text-anchor="middle"></text>
+  <text class="rowlabel" x="10" y="341">After</text><rect class="box chg" x="150" y="302" width="220" height="68" rx="4"/><text class="t" x="260" y="326" text-anchor="middle">167 specs</text><text class="v chg" x="260" y="344" text-anchor="middle">preset records</text><text class="v chg" x="260" y="360" text-anchor="middle">constructor types</text><line x1="370" y1="336" x2="398" y2="336" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box chg" x="400" y="302" width="220" height="68" rx="4"/><text class="t" x="510" y="326" text-anchor="middle">Jest 27 · ts-jest 27</text><text class="v chg" x="510" y="344" text-anchor="middle">preset 11</text><text class="v chg" x="510" y="360" text-anchor="middle">transforms .mjs</text><line x1="620" y1="336" x2="648" y2="336" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box chg" x="650" y="302" width="220" height="68" rx="4"/><text class="t" x="760" y="326" text-anchor="middle">Angular 13</text><text class="v chg" x="760" y="344" text-anchor="middle">ES modules only</text><text class="v chg" x="760" y="360" text-anchor="middle"></text>
+  <line class="rule" x1="10" y1="390" x2="870" y2="390"/>
+  <text class="rowsub" x="10" y="410">LINT</text>
+  <text class="rowlabel" x="10" y="459">Before</text><rect class="box old" x="150" y="420" width="220" height="68" rx="4"/><text class="t" x="260" y="444" text-anchor="middle">ng lint</text><text class="v" x="260" y="462" text-anchor="middle">build-angular:tslint</text><text class="v" x="260" y="478" text-anchor="middle"></text><line x1="370" y1="454" x2="398" y2="454" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box old" x="400" y="420" width="220" height="68" rx="4"/><text class="t" x="510" y="444" text-anchor="middle">TSLint 6</text><text class="v" x="510" y="462" text-anchor="middle">codelyzer 6</text><text class="v" x="510" y="478" text-anchor="middle"></text><line x1="620" y1="454" x2="648" y2="454" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box old" x="650" y="420" width="220" height="68" rx="4"/><text class="t" x="760" y="444" text-anchor="middle">tslint.json</text><text class="v" x="760" y="462" text-anchor="middle">two tsconfigs</text><text class="v" x="760" y="478" text-anchor="middle"></text>
+  <text class="rowlabel" x="10" y="537">After</text><rect class="box chg" x="150" y="498" width="220" height="68" rx="4"/><text class="t" x="260" y="522" text-anchor="middle">ng lint</text><text class="v chg" x="260" y="540" text-anchor="middle">@angular-eslint/builder</text><text class="v chg" x="260" y="556" text-anchor="middle"></text><line x1="370" y1="532" x2="398" y2="532" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box chg" x="400" y="498" width="220" height="68" rx="4"/><text class="t" x="510" y="522" text-anchor="middle">ESLint 8</text><text class="v chg" x="510" y="540" text-anchor="middle">angular-eslint 13</text><text class="v chg" x="510" y="556" text-anchor="middle"></text><line x1="620" y1="532" x2="648" y2="532" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar)"/><rect class="box chg" x="650" y="498" width="220" height="68" rx="4"/><text class="t" x="760" y="522" text-anchor="middle">.eslintrc.json</text><text class="v chg" x="760" y="540" text-anchor="middle">tsconfig.lint.json</text><text class="v chg" x="760" y="556" text-anchor="middle"></text>
+</svg></div>
+      <div class="legend"><span><i class="swatch old"></i>before</span><span><i class="swatch"></i>changed</span></div>
+      <figcaption>Build changes least: the same bundler, newer versions, and no View Engine conversion step for Material. Test and lint were replaced because the old tools cannot read Angular 13.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Where the JavaScript went</h2>
+    <figure>
+      <div class="diagram bars">
+        <svg viewBox="0 0 760 170" role="img" aria-label="Production JavaScript. Angular 12.2: main 1015 kilobytes, polyfills 33, other chunks 38, total 1086. Angular 13.4: main 978, polyfills 33, other 38, total 1049.">
+          <text class="barlabel" x="10" y="22">Angular 12.2</text><rect class="seg-main" x="10" y="30" width="406.0" height="28" rx="2"/><rect class="seg-poly" x="416.0" y="30" width="13.2" height="28"/><rect class="seg-other" x="429.2" y="30" width="15.2" height="28" rx="2"/><text class="barvalue" x="464.4" y="49">1086 KB</text>
+          <text class="barlabel" x="10" y="96">Angular 13.4</text><rect class="seg-main" x="10" y="104" width="391.2" height="28" rx="2"/><rect class="seg-poly" x="401.2" y="104" width="13.2" height="28"/><rect class="seg-other" x="414.4" y="104" width="15.2" height="28" rx="2"/><text class="barvalue" x="449.6" y="123">1049 KB</text>
+          <text class="barnote" x="10" y="156">KB as the CLI prints them. Other chunks = runtime plus six lazy pages. CSS: 173 KB to 176 KB.</text>
+        </svg>
+      </div>
+      <div class="legend"><span><i class="swatch main"></i>main bundle</span><span><i class="swatch poly"></i>polyfills</span><span><i class="swatch other"></i>runtime and lazy pages</span></div>
+      <figcaption>About 37 KB smaller, all in the main bundle.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Package</th><th class="num">Before</th><th class="num">After</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>@angular/* (core, router, forms, …)</td><td class="num">12.2.17</td><td class="num up">13.4.0</td><td>Target</td></tr>
+          <tr><td>@angular/cli, build-angular</td><td class="num">12.2.18</td><td class="num up">13.3.11</td><td>Target</td></tr>
+          <tr><td>Material, CDK, moment adapter</td><td class="num">12.2.13</td><td class="num up">13.3.9</td><td>Latest 13.x; ships Ivy libraries</td></tr>
+          <tr><td>TypeScript</td><td class="num">4.3.5</td><td class="num up">4.6.4</td><td>compiler-cli 13.4 needs &gt;=4.4.2 &lt;4.7</td></tr>
+          <tr><td>Node / npm</td><td class="num">12.22.12 / 6.14</td><td class="num up">16.20.2 / 8.19</td><td>Chosen now; Angular 14 drops Node 12</td></tr>
+          <tr><td>Jest / ts-jest / preset</td><td class="num">24.9 / 24.3 / 7.1</td><td class="num up">27.5 / 27.1 / 11.1</td><td>Angular 13 is ES modules only</td></tr>
+          <tr><td>Lint</td><td class="num">TSLint 6.1</td><td class="num up">ESLint 8.57</td><td>The TSLint builder no longer exists</td></tr>
+          <tr><td>webpack / sass</td><td class="num">5.50 / 1.36</td><td class="num up">5.76 / 1.49</td><td>Pulled by build-angular</td></tr>
+          <tr class="same"><td>RxJS, zone.js, tslib, hammerjs, moment</td><td class="num">6.6.7 · 0.11.8 · 2.x · 2.0.8 · 2.31</td><td class="num">unchanged</td><td>Inside the new peer ranges</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Smaller changes worth knowing</h2>
+    <ul class="plain">
+      <li>The lockfile is now version 2, which holds the app version twice. <code>scripts/set-version.js</code> stamps both, or releases would drift.</li>
+      <li><code>package.json</code> overrides <code>@nrwl/cli</code> to 13.1.3. Without it the lint builder installs a second <code>nx</code> that needs Node 18.</li>
+      <li>Theme imports lost the <code>~</code> prefix (Material migration).</li>
+      <li><code>TestBed</code> now destroys the test module after each test by default. All specs pass with it.</li>
+      <li>HTTP error specs use <code>ProgressEvent</code>; the <code>ErrorEvent</code> form is deprecated.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the 12.2 baseline, desktop and mobile, 22 screens: 0.000% on every screen for the dev server and the served production bundle. No console errors; smoke checks 6 of 6; gallery swipe passes.</li>
+      <li>Lint clean; 167 of 167 tests; statements 96.49%, branches 52 of 52. A fresh <code>npm ci</code> in a throwaway worktree followed by lint and tests gave the same result.</li>
+      <li>StrykerJS 5.6.1, 464 mutants: 382 killed before and 382 after. The assertions still catch changes after the test stack swap.</li>
+      <li>Coverage totals are smaller than on 12.2 (485 statements, was 607). The test transform and compile target both changed; which accounts for the difference was not checked. All app files except two type-only files are still measured.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 13, Node 16 and ESLint 8 are all end of life.</b> <code>npm audit --omit=dev</code> reports 11 advisories (4 high). The 12.2 count came from npm 6, which counts differently, so the two are not compared. They clear only by continuing up the version chain.</p>
+    <ul class="plain">
+      <li><b>Angular 14 will need a second look at Jest.</b> Preset 11 is the last line that admits Node 12; on Node 16 a newer preset is now possible.</li>
+      <li><b>Two Sass styles in one theme file.</b> <code>_theme.scss</code> uses <code>@use</code> next to a legacy <code>@import</code>; the legacy import breaks first when Material drops it.</li>
+      <li><b>The swipe check is not in CI.</b> It is the only guard on the HammerJS gestures.</li>
+      <li><b>Lint parity is close, not exact.</b> ESLint rules were matched to the old TSLint file by hand and by probe; a few checks behave slightly differently.</li>
+    </ul>
+  </section>
+
+  <footer>Verified on Node 16.20.2 / npm 8.19.4, code at commit 230150e. The repository is the source of truth; this page is a snapshot of the 12.2 to 13.4 step.</footer>
+</main>
+</body>
+</html>

@@ -3,7 +3,7 @@
 [![CI](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml/badge.svg)](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/commitBlob/folioAngular)](https://github.com/commitBlob/folioAngular/releases)
 
-Personal portfolio SPA of Maro Radovic, built with Angular 12.2 (Angular CLI 12.2). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
+Personal portfolio SPA of Maro Radovic, built with Angular 13.4 (Angular CLI 13.3). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
 
 ## Development
 
@@ -14,10 +14,10 @@ npm run build:prod     # Production build → dist/
 npm run build:gh-pages # Production build with /folioAngular/ base href (used by CI)
 npm test               # Jest unit tests
 npm run test:watch     # Jest in watch mode
-npm run lint           # TSLint
+npm run lint           # ESLint
 ```
 
-Node 12 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 12.2 needs ^12.14.1 or ≥ 14, so 12 is the floor). Run `nvm use` before `npm ci`.
+Node 16.20.2 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 13.3 needs `^12.20.0 || ^14.15.0 || >=16.10.0`). Run `nvm use` before `npm ci`.
 
 ## Releases
 
