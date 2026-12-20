@@ -11,8 +11,8 @@
         ]
       },
       "extends": [
-        "plugin:@angular-eslint/ng-cli-compat",
-        "plugin:@angular-eslint/ng-cli-compat--formatting-add-on",
+        "./tools/eslint/ng-cli-compat.json",
+        "./tools/eslint/ng-cli-compat-formatting.json",
         "plugin:@angular-eslint/template/process-inline-templates"
       ],
       "rules": {
@@ -83,7 +83,9 @@
           "error",
           "always",
           {
-            "exceptions": ["*"],
+            "exceptions": [
+              "*"
+            ],
             "markers": [
               "/"
             ]
