@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 20.20.2 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 17.3 needs `^18.13.0 || >=20.9.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
+Node 22.24.0 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 18.2 needs `^18.19.1 || ^20.11.1 || >=22.0.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # ESLint (angular-eslint; .eslintrc.json, shared rules in
 
 ## Architecture
 
-Angular 17.3 portfolio SPA (Ivy renderer, Angular CLI 17.3 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 5.4, Angular Material 17 with MDC components). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 18.2 portfolio SPA (Ivy renderer, Angular CLI 18.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 5.4, Angular Material 18 with MDC components). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend. HTTP is wired with `provideHttpClient()` in `AppModule`: an interceptor must be registered with `withInterceptors(...)`, because a class registered under `HTTP_INTERCEPTORS` is silently ignored.
 
 ### Feature modules (`src/app/+*-page/`)
 
@@ -52,7 +52,7 @@ No component-level styles. All SCSS lives in `src/assets/styles/` and is importe
 
 ### Testing
 
-Unit tests use Jest (`jest.config.js`, Jest 29 with `jest-preset-angular` 13), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
+Unit tests use Jest (`jest.config.js`, Jest 29 with `jest-preset-angular` 14), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
 
 ### Visual regression
 
@@ -62,8 +62,8 @@ Unit tests use Jest (`jest.config.js`, Jest 29 with `jest-preset-angular` 13), b
 
 Single pipeline in `.github/workflows/ci.yml` (push + PR to `master`):
 
-- **lint** and **test** run in parallel on Node 20 (`.nvmrc`).
-- **build** (Node 20) runs `build:gh-pages`, adds `404.html` (copy of `index.html`, the GitHub Pages SPA fallback) and `.nojekyll`, and uploads the Pages artifact.
+- **lint** and **test** run in parallel on Node 22 (`.nvmrc`).
+- **build** (Node 22) runs `build:gh-pages`, adds `404.html` (copy of `index.html`, the GitHub Pages SPA fallback) and `.nojekyll`, and uploads the Pages artifact.
 - **gallery-swipe** serves a `build:prod` bundle and runs `tools/visual-regression/gallery_swipe.py` in the runner's Microsoft Edge (Playwright for Python); **build** and **release** wait for it.
 - **deploy** (master pushes only) publishes to GitHub Pages: <https://commitblob.github.io/folioAngular/>.
 - **release** (master pushes only, Node 22 — semantic-release needs ≥ 20) runs semantic-release via npx (deliberately *not* in devDependencies, to keep the app lockfile free of release tooling). Config in `.releaserc.json`: analyses Conventional Commits (preset `conventionalcommits`, loaded through an extra `-p` package on the `npx` line, plus rules that let `chore(upgrade)` and `chore(deps)` release), then creates a git tag `vX.Y.Z` and publishes a GitHub Release with auto-generated notes via `@semantic-release/github`. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` to stamp the new version into `package.json` and `package-lock.json` (text replace of both version fields, so nothing else in the lockfile changes), and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected (PR + code-owner review), so the job checks out and pushes with the `RELEASE_PAT` secret (an admin token; `enforce_admins` is off) instead of `GITHUB_TOKEN`. Never edit the `version` fields by hand — the release job owns them. Nothing in the app reads the version.

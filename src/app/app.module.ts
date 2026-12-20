@@ -2,7 +2,7 @@
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { BrowserModule, HammerModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient } from '@angular/common/http';
 import { NgModule } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
@@ -28,7 +28,6 @@ import 'hammerjs';
     BrowserModule,
     BrowserAnimationsModule,
     FormsModule,
-    HttpClientModule,
     MaterialModule,
     PageNotFoundModule,
     RouterModule.forRoot(routes),
@@ -40,7 +39,8 @@ import 'hammerjs';
   ],
   providers: [
     BrowserDetectService,
-    MetaTagsService
+    MetaTagsService,
+    provideHttpClient()
   ],
   bootstrap: [AppComponent]
 })

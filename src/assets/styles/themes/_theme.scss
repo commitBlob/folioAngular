@@ -77,26 +77,26 @@ $folio-palette-secondary: (
 // Define the palettes for your theme using the Material Design palettes available in palette.scss
 // (imported above). For each palette, you can optionally specify a default, lighter, and darker
 // hue.
-$folio-app-primary: mat.define-palette($folio-palette-primary);
-$folio-app-accent: mat.define-palette($folio-palette-secondary, A200, A100, A400);
+$folio-app-primary: mat.m2-define-palette($folio-palette-primary);
+$folio-app-accent: mat.m2-define-palette($folio-palette-secondary, A200, A100, A400);
 
 // The warn palette is optional (defaults to red).
-$folio-app-warn: mat.define-palette(mat.$red-palette);
+$folio-app-warn: mat.m2-define-palette(mat.$m2-red-palette);
 
 // Create the theme object (a Sass map containing all of the palettes).
-$folio-app-theme: mat.define-light-theme((
+$folio-app-theme: mat.m2-define-light-theme((
   color: (
     primary: $folio-app-primary,
     accent: $folio-app-accent,
     warn: $folio-app-warn,
   ),
   // The pre-MDC type scale (no letter spacing), so panels and buttons keep their old metrics.
-  typography: mat.define-typography-config(
-    $subtitle-2: mat.define-typography-level(15px, 24px, 400, $letter-spacing: normal), // panel header
-    $body-1: mat.define-typography-level(16px, 24px, 400, $letter-spacing: normal), // form fields
-    $body-2: mat.define-typography-level(14px, 20px, 400, $letter-spacing: normal), // panel content
-    $button: mat.define-typography-level(14px, 14px, 500, $letter-spacing: normal),
-    $caption: mat.define-typography-level(12px, 20px, 400, $letter-spacing: normal), // hints
+  typography: mat.m2-define-typography-config(
+    $subtitle-2: mat.m2-define-typography-level(15px, 24px, 400, $letter-spacing: normal), // panel header
+    $body-1: mat.m2-define-typography-level(16px, 24px, 400, $letter-spacing: normal), // form fields
+    $body-2: mat.m2-define-typography-level(14px, 20px, 400, $letter-spacing: normal), // panel content
+    $button: mat.m2-define-typography-level(14px, 14px, 500, $letter-spacing: normal),
+    $caption: mat.m2-define-typography-level(12px, 20px, 400, $letter-spacing: normal), // hints
   ),
   density: 0,
 ));

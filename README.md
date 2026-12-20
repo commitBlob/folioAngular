@@ -3,7 +3,7 @@
 [![CI](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml/badge.svg)](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/commitBlob/folioAngular)](https://github.com/commitBlob/folioAngular/releases)
 
-Personal portfolio SPA of Maro Radovic, built with Angular 17.3 (Angular CLI 17.3). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
+Personal portfolio SPA of Maro Radovic, built with Angular 18.2 (Angular CLI 18.2). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
 
 ## Development
 
@@ -17,7 +17,7 @@ npm run test:watch     # Jest in watch mode
 npm run lint           # ESLint
 ```
 
-Node 20.20.2 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 17.3 needs `^18.13.0 || >=20.9.0`). Run `nvm use` before `npm ci`.
+Node 22.24.0 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 18.2 needs `^18.19.1 || ^20.11.1 || >=22.0.0`). Run `nvm use` before `npm ci`.
 
 ## Releases
 

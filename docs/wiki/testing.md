@@ -7,10 +7,10 @@ tags: [playbook, testing, jest, coverage]
 timestamp: 2026-12-20T00:00:00Z
 anchors:
   - jest.config.js@52afd52
-  - src/setup-jest.ts@230150e
+  - src/setup-jest.ts@2404cec
   - src/setup-jest-global-mocks.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/testing/meta-stubs.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/+about-page/about-page.service.spec.ts@230150e
+  - src/app/+about-page/about-page.service.spec.ts@2404cec
   - src/app/app.component.spec.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
 ---
 
@@ -38,7 +38,7 @@ Coverage (`jest.config.js:12-29`):
 
 ## Bootstrap files
 
-- `src/setup-jest.ts` (`setupFilesAfterEnv`) — two lines: `import 'jest-preset-angular/setup-jest'; import './setup-jest-global-mocks';`. This replaces the Karma-era `src/test.ts`.
+- `src/setup-jest.ts` (`setupFilesAfterEnv`) — it imports `./setup-jest-global-mocks` and calls `setupZoneTestEnv()` from `jest-preset-angular/setup-env/zone`. This replaces the Karma-era `src/test.ts`.
 - `src/setup-jest-global-mocks.ts` — stubs browser APIs jsdom doesn't implement, applied to **every** test file globally:
   - `localStorage`/`sessionStorage` — in-memory closure-backed mock (lines 4-15).
   - `window.matchMedia` → `{ matches: false, addListener, removeListener }` (17-23) — comment: "Angular Material reads matchMedia/getComputedStyle on init."
@@ -51,12 +51,11 @@ Coverage (`jest.config.js:12-29`):
 
 ## Canonical service-spec pattern
 
-`HttpClientTestingModule` + `HttpTestingController`, one `describe` per service. From `about-page.service.spec.ts:1-19` (identical shape reused across every HTTP-backed service spec, e.g. `portfolio-page.service.spec.ts`):
+`provideHttpClient()` + `provideHttpClientTesting()` + `HttpTestingController`, one `describe` per service. From `about-page.service.spec.ts:1-19` (identical shape reused across every HTTP-backed service spec, e.g. `portfolio-page.service.spec.ts`):
 
 ```ts
 TestBed.configureTestingModule({
-  imports: [HttpClientTestingModule],
-  providers: [AboutPageService]
+  providers: [provideHttpClient(), provideHttpClientTesting(), AboutPageService]
 });
 service = TestBed.inject(AboutPageService);   // TestBed.get is deprecated since Angular 9
 httpMock = TestBed.inject(HttpTestingController);
@@ -80,7 +79,7 @@ Page components that need `Meta`/`Title`/`MetaTagsService` should provide `metaS
 
 ## Checklist for a new spec
 
-1. Service spec → `HttpClientTestingModule` + `HttpTestingController`, silence `console.error`, `httpMock.verify()` in `afterEach`, assert on the exact `'./assets/data/projectdissimilar/<name>.json'` URL string.
+1. Service spec → `provideHttpClient()`, `provideHttpClientTesting()` (in that order) + `HttpTestingController`, silence `console.error`, `httpMock.verify()` in `afterEach`, assert on the exact `'./assets/data/projectdissimilar/<name>.json'` URL string.
 2. Component spec → stub every injected service with `jest.fn()`-based providers (or the shared `meta-stubs.ts` helpers), `NO_ERRORS_SCHEMA` + `overrideComponent` if you only need class-level behavior.
 3. Check `jest.config.js`'s `collectCoverageFrom` excludes before assuming a new `.module.ts`/`.routes.ts` needs its own spec — those are intentionally uncovered.
 4. Run `npm run test:ci` locally before pushing; it fails the whole suite if global coverage drops below 90/80/90/90 (statements/branches/functions/lines).
