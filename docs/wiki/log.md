@@ -129,3 +129,9 @@ Verified: `npm run lint`, `npm run test:ci` (167/167; coverage unchanged), `buil
 ## [2026-12-20] update | unused core-js dependency removed
 
 Anchor `package.json` re-verified and bumped to `d2fd2f8`. `core-js` 2 was a direct dependency that nothing imported since the polyfills were dropped. Verified: `npm ci`, `npm run lint`, `npm run test:ci` (167/167), `build:prod` (bundle file names and hashes identical, so the visual and mutation checks were not re-run) and the dev build.
+
+## [2026-12-20] update | Angular 16.2 → 17.3 upgrade (core/CLI 17, Material 17, TypeScript 5.4.5, zone.js 0.14, Node 20.20.2)
+
+Anchors `package.json` and `angular.json` re-verified and bumped to `e1e1490`. `ng update` renamed `browserTarget` to `buildTarget` and escaped literal `@` in two templates; `RouterTestingModule` (deprecated in 17) was replaced in the one spec that used it. New `tools/visual-regression/nav_capture.py` walks every route in one page load, because Angular 17 removes a destroyed component's styles.
+
+Verified: `npm run lint` (effective rules identical to Angular 16), `npm run test:ci` (167/167; coverage unchanged), `build:prod`, a fresh `npm ci` in a throwaway worktree followed by lint, `test:ci` and `build:gh-pages`, `tools/visual-regression` against the 16.2 baseline (all 22 screens and the 28-stop navigation walk 0.000%, both `ng serve` and `build:prod`; hidden contact form labels differ by up to 0.62% on mobile, accepted), smoke 6/6, gallery swipe 7/7. StrykerJS 7.3.0 82.44% before and after. Not yet run on a GitHub runner.
