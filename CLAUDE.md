@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 20.20.2 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 16.2 needs `^16.14.0 || >=18.10.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
+Node 20.20.2 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 17.3 needs `^18.13.0 || >=20.9.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # ESLint (angular-eslint; .eslintrc.json, shared rules in
 
 ## Architecture
 
-Angular 16.2 portfolio SPA (Ivy renderer, Angular CLI 16.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.9, Angular Material 16 with MDC components). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 17.3 portfolio SPA (Ivy renderer, Angular CLI 17.3 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 5.4, Angular Material 17 with MDC components). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 
@@ -56,7 +56,7 @@ Unit tests use Jest (`jest.config.js`, Jest 29 with `jest-preset-angular` 13), b
 
 ### Visual regression
 
-`tools/visual-regression/` captures full-page screenshots of every route at desktop and mobile widths, and pixel-diffs two runs (Playwright for Python driving the installed Edge). Take a baseline before any layout-affecting change, especially each Angular upgrade step, and diff both `ng serve` and a served `build:prod` against it. See its README.
+`tools/visual-regression/` captures full-page screenshots of every route at desktop and mobile widths, and pixel-diffs two runs (Playwright for Python driving the installed Edge). `capture.py` reloads per route; `nav_capture.py` walks all routes in one page load to catch styles lost or leaked between views. Take a baseline before any layout-affecting change, especially each Angular upgrade step, and diff both `ng serve` and a served `build:prod` against it. See its README.
 
 ### CI / Deployment / Releases
 
