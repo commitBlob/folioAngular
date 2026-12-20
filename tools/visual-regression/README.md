@@ -39,6 +39,12 @@ python -m venv ~/.venvs/folio-vr
    ~/.venvs/folio-vr/Scripts/python tools/visual-regression/spa_serve.py dist 4310
    ```
 
-Routes covered are listed in `ROUTES` in `capture.py`; add new pages there. Static screenshots don't exercise form typing, so check that by hand. `capture.py` clicks the nav menu and expansion panels (`STATES`), waits for the page size to settle before each screenshot, and runs a behaviour smoke at the end (only the CV link downloads, the CV is served as a PDF, the Contact icon navigates in-app). It exits non-zero if a smoke check fails, so it also works against a `build:gh-pages` bundle served under `/folioAngular/`.
+`capture.py` reloads the page for every route, so it cannot see styles that depend on a view created or destroyed earlier (Angular 17 removes a destroyed component's styles). `nav_capture.py` walks all routes inside one page load; run it before and after a change, against the dev server or a served bundle, and diff the two runs:
+
+```bash
+~/.venvs/folio-vr/Scripts/python tools/visual-regression/nav_capture.py http://localhost:4300 screenshots/<old>-nav
+```
+
+Routes covered are listed in `ROUTES` in `capture.py` and `WALK` in `nav_capture.py`; add new pages there. Static screenshots don't exercise form typing, so check that by hand. `capture.py` clicks the nav menu and expansion panels (`STATES`), waits for the page size to settle before each screenshot, and runs a behaviour smoke at the end (only the CV link downloads, the CV is served as a PDF, the Contact icon navigates in-app). It exits non-zero if a smoke check fails, so it also works against a `build:gh-pages` bundle served under `/folioAngular/`.
 
 Touch behaviour that screenshots cannot show is checked by `gallery_swipe.py`: it swipes the project gallery (HammerJS `swipeleft`/`swiperight`) and reads which dot is active, against either the dev server or a root-served `build:prod` bundle (`python tools/visual-regression/gallery_swipe.py http://localhost:4300`). It dispatches pointer events inside the page because simulated mouse drags and CDP touch swipes do not trigger HammerJS reliably. Run it after any Angular or Material upgrade. CI runs it too (job `gallery-swipe` in `.github/workflows/ci.yml`) and blocks publishing if it fails. It uses the installed Edge; set `SWIPE_BROWSER_CHANNEL=chrome` to use Chrome instead.
