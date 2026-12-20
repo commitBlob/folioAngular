@@ -1,7 +1,6 @@
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
-import { Router } from '@angular/router';
-import { RouterTestingModule } from '@angular/router/testing';
+import { Router, RouterModule } from '@angular/router';
 import { Meta, Title } from '@angular/platform-browser';
 import { of, Subject } from 'rxjs';
 import { existsSync } from 'fs';
@@ -136,7 +135,7 @@ describe('AboutPageComponent social icons', () => {
 
   const render = (icons: any[], images = of([{ image: 'A' }, { image: 'B' }])) => {
     TestBed.configureTestingModule({
-      imports: [RouterTestingModule.withRoutes([])],
+      imports: [RouterModule.forRoot([])],
       declarations: [AboutPageComponent],
       providers: [
         { provide: AboutPageService, useValue: {
