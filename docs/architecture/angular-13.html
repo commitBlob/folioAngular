@@ -214,7 +214,7 @@
       <li>Visual diff against the 12.2 baseline, desktop and mobile, 22 screens: 0.000% on every screen for the dev server and the served production bundle. No console errors; smoke checks 6 of 6; gallery swipe passes.</li>
       <li>Lint clean; 167 of 167 tests; statements 96.49%, branches 52 of 52. A fresh <code>npm ci</code> in a throwaway worktree followed by lint and tests gave the same result.</li>
       <li>StrykerJS 5.6.1, 464 mutants: 382 killed before and 382 after. The assertions still catch changes after the test stack swap.</li>
-      <li>Coverage totals are smaller than on 12.2 (485 statements, was 607) because the new transform counts differently; all app files except two type-only files are still measured.</li>
+      <li>Coverage totals are smaller than on 12.2 (485 statements, was 607). The test transform and compile target both changed; which accounts for the difference was not checked. All app files except two type-only files are still measured.</li>
     </ul>
   </section>
 
