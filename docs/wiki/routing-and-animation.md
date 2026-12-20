@@ -4,13 +4,13 @@ title: Routing and Router-Transition Animation
 description: How the root route table, app shell template, and the routerAnimation trigger cooperate to slide pages in and out on navigation.
 resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f5591808f3588a37f9ea7c/src/app/app.routes.ts
 tags: [control-flow, routing, animation, footgun]
-timestamp: 2026-07-08T00:00:00Z
+timestamp: 2026-12-20T00:00:00Z
 anchors:
   - src/app/app.routes.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
   - src/app/animations.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/app.module.ts@a3b6b0d
+  - src/app/app.module.ts@52afd52
 ---
 
 # Routing and Router-Transition Animation
@@ -61,7 +61,7 @@ The slide transition between pages is wired across 4 files with no single file s
 
 5. **Gating before any of this runs:** `AppComponent` only renders the router-outlet branch if `browserSupported` is true (`app.component.html:1-2`, `*ngIf="!browserSupported else isChromeOrFF"`), set once in the constructor from `BrowserDetectService.chromeOrFirefoxCheck()` (`app.component.ts:17-18`). See [shared-infrastructure.md](./shared-infrastructure.md) for the browser gate itself.
 
-6. Root wiring: `RouterModule.forRoot(routes, { relativeLinkResolution: 'legacy' })` and `SharedModule.forRoot()` in `AppModule.imports` (`app.module.ts:36-37`; the option is the Angular 11 migration's explicit pre-v11 default and a no-op here); `PageNotFoundModule` (holding `PageNotFoundComponent`) is imported **eagerly**, unlike every lazy feature module (`app.module.ts:15,33`).
+6. Root wiring: `RouterModule.forRoot(routes)` and `SharedModule.forRoot()` in `AppModule.imports` (`app.module.ts:34-35`); `PageNotFoundModule` (holding `PageNotFoundComponent`) is imported **eagerly**, unlike every lazy feature module (`app.module.ts:15,33`).
 
 ## Practical implications
 

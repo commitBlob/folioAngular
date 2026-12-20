@@ -1,7 +1,7 @@
 // Core
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
@@ -16,7 +16,11 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 })
 export class ContactPageComponent implements OnInit, OnDestroy {
 
-  contactForm: FormGroup;
+  contactForm: FormGroup<{
+    name: FormControl<string>;
+    email: FormControl<string>;
+    message: FormControl<string>;
+  }>;
   pageName = 'Contact Me';
 
   animateMe = false;
@@ -28,7 +32,7 @@ export class ContactPageComponent implements OnInit, OnDestroy {
 
   private emailChangesSubscription: Subscription;
 
-  constructor(private formBuilder: FormBuilder,
+  constructor(private formBuilder: NonNullableFormBuilder,
               private contactService: ContactPageService,
               private router: Router,
               private title: Title,
@@ -99,7 +103,7 @@ export class ContactPageComponent implements OnInit, OnDestroy {
       message: ['', [Validators.required]]
     });
 
-    const emailControl = this.contactForm.get('email');
+    const emailControl = this.contactForm.controls.email;
     this.emailChangesSubscription = emailControl.valueChanges.pipe(debounceTime(800)).subscribe(() => {
       this.doCheckEmail();
     });

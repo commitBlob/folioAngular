@@ -100,3 +100,9 @@ Verified: `npm run lint`, `npm run test:ci` (167/167; statements 96.49%, branche
 ## [2026-12-20] update | gallery swipe check runs in CI
 
 Anchor `.github/workflows/ci.yml` bumped to `904b556`. New job `gallery-swipe` serves a `build:prod` bundle and runs `tools/visual-regression/gallery_swipe.py` in the runner’s Microsoft Edge; `build` and `release` now wait for it. Verified locally on Windows: passes on the current code (Edge and Chrome), fails 4 of 7 steps with the swipe handlers removed and with `import 'hammerjs'` removed. Not yet run on a GitHub runner.
+
+## [2026-12-20] update | Angular 13.4 → 14.3 upgrade (core/CLI 14, Material 14.2, Jest 29; Node 16.20.2 and TypeScript 4.6.4 unchanged)
+
+Anchors re-verified and bumped to `52afd52` (`package.json`, `angular.json`, `jest.config.js`, `app.module.ts`). Jest 27 cannot resolve Angular 14 entry points, so Jest moved 27 → 29 with `jest-preset-angular` 13 and the ts-jest options moved from `globals` to `transform`. The `@nrwl/cli` override went (angular-eslint 14 does not use `nx`). `tsconfig.json` targets es2020. The contact form is typed and the deprecated `relativeLinkResolution` router option is removed. `bowser` and `moment` are declared CommonJS dependencies.
+
+Verified: `npm run lint`, `npm run test:ci` (167/167; statements 96.49%, branches 52/52, functions 118/118, lines 96.51%), a fresh `npm ci` in a throwaway worktree followed by lint, `test:ci` and `build:gh-pages` (output identical to the main checkout), and `tools/visual-regression` against the 13.4 baseline: all 22 screens 0.000% for both `ng serve` and the production bundle, smoke 6/6, gallery swipe 7/7. StrykerJS 7.3.0 (5.6.1 cannot drive Jest 29, so both sides were re-run) 82.48% before, 82.44% after. JavaScript main 978 KB to 991 KB; CSS 176 KB to 177 KB. `npm audit --omit=dev`: 11 (7 moderate, 4 high), unchanged.

@@ -4,7 +4,7 @@
 |-------|-------|
 | Generated | 2026-12-13 |
 | Model | Claude Sonnet 5.5 |
-| Test suite | Jest unit tests: 25 test files, 167 tests, all passing at the time of the latest update (2026-12-19) |
+| Test suite | Jest unit tests: 25 test files, 167 tests, all passing at the time of the latest update (2026-12-20) |
 | Confidence ceiling | **High** (most behaviour is evidenced by tests; visual-only behaviour such as hover effects is evidenced by code and styles only) |
 
 ## Table of Contents
@@ -120,17 +120,17 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | PROF-EC-002 | `src/app/+about-page/social-icon.ts:1-6`, `src/assets/data/projectdissimilar/social_icons.json:20-25`, `src/app/+about-page/about-page.component.spec.ts:196-202` | CV path relative to site base |
 | PROF-EC-003 | `src/app/+about-page/about-page.component.ts:53-61`, `src/app/shared/http/handle-http-error.ts:8-13` | no error handler on the load |
 | CONT-BR-001 | `src/app/+contact-page/contact-page.component.html:5-18` | unavailable message with LinkedIn and email |
-| CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:96-100`, `src/app/+contact-page/contact-page.component.spec.ts:50-54` | three required fields |
-| CONT-BR-003 | `src/app/+contact-page/contact-page.component.ts:43-61`, `src/app/+contact-page/contact-page.component.spec.ts:89-109` | email messages |
-| CONT-BR-004 | `src/app/+contact-page/contact-page.component.ts:102-105`, `src/app/+contact-page/contact-page.component.spec.ts:151-164` | 800 ms wait (debounce test) |
-| CONT-BR-005 | `src/app/+contact-page/contact-page.component.ts:39-41`, `src/app/+contact-page/contact-page.component.ts:63-65`, `src/app/+contact-page/contact-page.component.html:34-36`, `src/app/+contact-page/contact-page.component.html:51-53` | errors after touch |
+| CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:100-104`, `src/app/+contact-page/contact-page.component.spec.ts:50-54` | three required fields |
+| CONT-BR-003 | `src/app/+contact-page/contact-page.component.ts:47-65`, `src/app/+contact-page/contact-page.component.spec.ts:89-109` | email messages |
+| CONT-BR-004 | `src/app/+contact-page/contact-page.component.ts:106-109`, `src/app/+contact-page/contact-page.component.spec.ts:151-164` | 800 ms wait (debounce test) |
+| CONT-BR-005 | `src/app/+contact-page/contact-page.component.ts:43-45`, `src/app/+contact-page/contact-page.component.ts:67-69`, `src/app/+contact-page/contact-page.component.html:34-36`, `src/app/+contact-page/contact-page.component.html:51-53` | errors after touch |
 | CONT-BR-006 | `src/app/+contact-page/contact-page.component.html:49-54` | 500 character limit and counter |
-| CONT-BR-007 | `src/app/+contact-page/contact-page.component.ts:67-88`, `src/app/+contact-page/contact-page.component.html:58-60` | send disabled until valid |
-| CONT-BR-008 | `src/app/+contact-page/contact-page.component.ts:75-86`, `src/app/+contact-page/contact-page.component.html:20-28` | animation then response screen |
-| CONT-BR-009 | `src/app/+contact-page/contact-page.component.ts:90-92` | back to About |
+| CONT-BR-007 | `src/app/+contact-page/contact-page.component.ts:71-92`, `src/app/+contact-page/contact-page.component.html:58-60` | send disabled until valid |
+| CONT-BR-008 | `src/app/+contact-page/contact-page.component.ts:79-90`, `src/app/+contact-page/contact-page.component.html:20-28` | animation then response screen |
+| CONT-BR-009 | `src/app/+contact-page/contact-page.component.ts:94-96` | back to About |
 | CONT-EC-001 | `src/app/+contact-page/contact-page.service.ts:7-9`, `src/app/+contact-page/contact-page.component.html:6-6`, `src/app/+contact-page/contact-page.component.html:22-22` | send returns nothing; response screen reads it |
-| CONT-EC-002 | `src/app/+contact-page/contact-page.component.ts:82-85` | error shown as a response screen |
-| CONT-LH-001 | `src/app/+contact-page/contact-page.component.ts:25-25`, `src/app/+contact-page/contact-page.component.html:5-28`, `src/app/+contact-page/contact-page.service.ts:7-9` | fixed switch true |
+| CONT-EC-002 | `src/app/+contact-page/contact-page.component.ts:86-89` | error shown as a response screen |
+| CONT-LH-001 | `src/app/+contact-page/contact-page.component.ts:29-29`, `src/app/+contact-page/contact-page.component.html:5-28`, `src/app/+contact-page/contact-page.service.ts:7-9` | fixed switch true |
 | EXPR-BR-001 | `src/app/+experience-page/experience-page.component.html:8-11`, `src/assets/data/projectdissimilar/positions.json` | data order, newest first |
 | EXPR-BR-002 | `src/app/+experience-page/experience-page.component.ts:36-38`, `src/app/+experience-page/experience-page.component.spec.ts` | Present suffix (generatePeriod) |
 | EXPR-BR-003 | `src/app/+experience-page/experience-page.component.html:24-32` | expandable description |
@@ -180,7 +180,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | SITE-BR-005 | `src/app/animations.ts:9-41`, `src/app/app.component.html:10-11`, `src/app/app.component.ts:29-31` | page transitions |
 | SITE-BR-006 | `src/app/app.routes.ts:49-52`, `src/app/404-page/page-not-found.component.html:1-3`, `src/app/404-page/page-not-found.component.ts:12-14` | 404 page |
 | SITE-BR-007 | `src/app/shared/meta-tags/meta-tags.service.ts:14-16`, `src/app/shared/profile/profile.ts:1-7` | title format |
-| SITE-BR-008 | `src/app/shared/meta-tags/meta-tags.service.ts:18-22`, `src/app/+contact-page/contact-page.component.ts:114-118`, `src/app/+skills-page/skills-page.component.ts:75-79` | descriptions |
+| SITE-BR-008 | `src/app/shared/meta-tags/meta-tags.service.ts:18-22`, `src/app/+contact-page/contact-page.component.ts:118-122`, `src/app/+skills-page/skills-page.component.ts:75-79` | descriptions |
 | SITE-BR-009 | `src/app/shared/profile/profile.ts:1-7`, `src/app/shared/meta-tags/meta-tags.service.ts:10-12` | one shared source |
 | SITE-BR-010 | `src/app/+about-page/about-page.service.ts:15-21`, `src/app/+skills-page/skills-page.service.ts:17-23` | static files only |
 | SITE-EC-001 | `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `tools/visual-regression/README.md:5-5` | Edge blocked |
@@ -202,4 +202,4 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-013 | `.github/workflows/ci.yml:108-128`, `tools/visual-regression/gallery_swipe.py:57-66` | gallery swipe gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 04284c5 -->
+<!-- baseline: 0d2911f -->

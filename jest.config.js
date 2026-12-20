@@ -3,11 +3,11 @@ module.exports = {
   setupFilesAfterEnv: ['<rootDir>/src/setup-jest.ts'],
   roots: ['<rootDir>/src'],
   // The preset looks for tsconfig.spec.json in <rootDir>; this repo keeps it in src/.
-  globals: {
-    'ts-jest': {
+  transform: {
+    '^.+\\.(ts|js|mjs|html|svg)$': ['jest-preset-angular', {
       tsconfig: '<rootDir>/src/tsconfig.spec.json',
       stringifyContentPathRegex: '\\.(html|svg)$'
-    }
+    }]
   },
   collectCoverage: true,
   coverageDirectory: '<rootDir>/coverage',
