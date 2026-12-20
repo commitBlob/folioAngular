@@ -83,9 +83,7 @@
           "error",
           "always",
           {
-            "exceptions": [
-              "*"
-            ],
+            "exceptions": ["*"],
             "markers": [
               "/"
             ]

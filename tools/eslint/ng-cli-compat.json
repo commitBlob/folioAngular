@@ -1,3 +1,5 @@
+// Copied from @angular-eslint/eslint-plugin 15.2.1 (MIT, see ./LICENSE): configs/ng-cli-compat.json with configs/base.json merged in.
+// angular-eslint 16 no longer ships it. Rules are unchanged; local overrides belong in .eslintrc.json.
 {
   "parser": "@typescript-eslint/parser",
   "env": {
