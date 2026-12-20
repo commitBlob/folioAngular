@@ -1,8 +1,5 @@
 {
   "root": true,
-  "ignorePatterns": [
-    "projects/**/*"
-  ],
   "overrides": [
     {
       "files": [
@@ -10,10 +7,8 @@
       ],
       "parserOptions": {
         "project": [
-          "src/tsconfig.app.json",
-          "src/tsconfig.spec.json"
-        ],
-        "createDefaultProgram": true
+          "src/tsconfig.lint.json"
+        ]
       },
       "extends": [
         "plugin:@angular-eslint/ng-cli-compat",
@@ -21,14 +16,7 @@
         "plugin:@angular-eslint/template/process-inline-templates"
       ],
       "rules": {
-        "@angular-eslint/component-selector": [
-          "off",
-          {
-            "type": "element",
-            "prefix": "app",
-            "style": "kebab-case"
-          }
-        ],
+        "@angular-eslint/component-selector": "off",
         "@angular-eslint/directive-selector": [
           "error",
           {
@@ -86,7 +74,21 @@
             "allowTernary": true
           }
         ],
-        "prefer-arrow/prefer-arrow-functions": "off"
+        "prefer-arrow/prefer-arrow-functions": "off",
+        "comma-spacing": "error",
+        "keyword-spacing": "error",
+        "no-tabs": "error",
+        "space-infix-ops": "error",
+        "spaced-comment": [
+          "error",
+          "always",
+          {
+            "exceptions": ["*"],
+            "markers": [
+              "/"
+            ]
+          }
+        ]
       },
       "plugins": [
         "deprecation"

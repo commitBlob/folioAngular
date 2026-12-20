@@ -4,6 +4,7 @@
     "outDir": "../out-tsc/spec",
     "baseUrl": "./",
     "module": "commonjs",
+    // Zone.js cannot patch native async/await, so stay below es2017.
     "target": "es2016",
     "types": [
       "jest",
