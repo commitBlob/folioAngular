@@ -6,7 +6,7 @@ resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f559
 tags: [playbook, testing, jest, coverage]
 timestamp: 2026-12-20T00:00:00Z
 anchors:
-  - jest.config.js@230150e
+  - jest.config.js@52afd52
   - src/setup-jest.ts@230150e
   - src/setup-jest-global-mocks.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/testing/meta-stubs.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
@@ -23,11 +23,11 @@ New tests need to match an established pattern (Jest + `jest-preset-angular`, sp
 ## Configuration (`jest.config.js`)
 
 ```js
-preset: 'jest-preset-angular'                       // 11.x: Jest 27 + ts-jest 27
+preset: 'jest-preset-angular'                       // 13.x: Jest 29 + ts-jest 29
 setupFilesAfterEnv: ['<rootDir>/src/setup-jest.ts']
 roots: ['<rootDir>/src']
 ```
-(`jest.config.js:1-4`). The preset supplies the `jsdom` environment and the transform for `.ts`, `.html` and Angular’s `.mjs` files. The `globals` block (`jest.config.js:6-11`) only repoints `ts-jest` at `src/tsconfig.spec.json`.
+(`jest.config.js:1-4`). The preset supplies the `jsdom` environment and the transform for `.ts`, `.html` and Angular’s `.mjs` files. The `transform` block (`jest.config.js:6-11`) only repoints `ts-jest` at `src/tsconfig.spec.json`.
 
 **Coverage and the cache.** `ts-jest` compiles with types, so branch coverage measures real logic (52/52). A warm Jest cache can hold files compiled by an older TypeScript and report a different number than CI; run `npx jest --clearCache` after any TypeScript, tsconfig or Jest upgrade. Since Angular 13, `TestBed` destroys the test module after each test by default.
 

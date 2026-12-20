@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 16.20.2 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 13.3 needs `^12.20.0 || ^14.15.0 || >=16.10.0`, and Angular 14 will drop Node 12. Run `nvm use` before installing. The lockfile is v2 (npm 8).
+Node 16.20.2 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 14.2 needs `^14.15.0 || >=16.10.0`. Run `nvm use` before installing. The lockfile is v2 (npm 8).
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # ESLint (angular-eslint; .eslintrc.json)
 
 ## Architecture
 
-Angular 13.4 portfolio SPA (Ivy renderer, Angular CLI 13.3 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.6, Angular Material 13). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 14.3 portfolio SPA (Ivy renderer, Angular CLI 14.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.6, Angular Material 14). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 
@@ -52,7 +52,7 @@ No component-level styles. All SCSS lives in `src/assets/styles/` and is importe
 
 ### Testing
 
-Unit tests use Jest (`jest.config.js`, Jest 27 with `jest-preset-angular` 11), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
+Unit tests use Jest (`jest.config.js`, Jest 29 with `jest-preset-angular` 13), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
 
 ### Visual regression
 
