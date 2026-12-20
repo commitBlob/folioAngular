@@ -1,6 +1,8 @@
 @use '@angular/material' as mat;
-@import '@angular/material/_theming';
-// Plus imports for other components in your app.
+
+// Text colours for the palette contrast maps below.
+$black-87-opacity: rgba(black, 0.87);
+$white-87-opacity: rgba(white, 0.87);
 
 // Include the base styles for Angular Material core. We include this here so that you only
 // have to load a single css file for Angular Material in your app.
