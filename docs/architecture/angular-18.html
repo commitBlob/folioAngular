@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio Angular 18 Stack</title>
+<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 17.3 to 18.2 upgrade. Shows the move from the HTTP module to the HTTP provider function, the test setup and Node 22 changes, the version table, bundle sizes, the evidence that the site looks and behaves the same, and open risks. An engineering reference sheet with teal marking what changed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. Three gates before and after, a JavaScript-size figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  html { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.bars svg { min-width: 640px; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.bad { fill: var(--warn-soft); stroke: var(--warn); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .v.bad { fill: var(--warn); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .seg-main { fill: var(--muted); }
+  .seg-poly { fill: var(--accent); }
+  .seg-other { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+  .barlabel { font: 600 13px var(--font-body); fill: var(--fg); }
+  .barvalue { font: 500 12px var(--font-mono); fill: var(--fg); }
+  .barnote { font: 400 11.5px var(--font-body); fill: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+  .swatch.bad { border: 1.5px solid var(--warn); background: var(--warn-soft); }
+  .swatch.main { border: 0; background: var(--muted); }
+  .swatch.poly { border: 0; background: var(--accent); }
+  .swatch.other { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 17.3 to 18.2</p>
+    <h1>Same screens, and HTTP is now a provider, not a module.</h1>
+    <p class="lede">Angular 18 deprecates <code>HttpClientModule</code>, so the app and its service tests use provider functions. The test preset and Node moved with it. The builder, routes, styles on screen and data are as before.</p>
+    <ul class="verdict">
+      <li><b>0.000%</b> change on 22 screens, a 28-stop walk and the contact form</li>
+      <li><b>167/167</b> unit tests</li>
+      <li><b>82.44%</b> mutation score, unchanged</li>
+      <li><b>956 → 961 kB</b> start-up bundle</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>How HttpClient is supplied</h2>
+    <figure>
+      <div class="diagram wide"><svg viewBox="0 0 880 218" role="img" aria-label="Before, AppModule imports HttpClientModule to get HttpClient. After, AppModule lists provideHttpClient in its providers. The feature services and the JSON files are unchanged."><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text class="rowlabel" x="10" y="24">Before · 17.3</text><rect class="box old" x="10" y="34" width="250" height="68" rx="4"/><text class="t" x="135" y="58" text-anchor="middle">AppModule imports</text><text class="v" x="135" y="76" text-anchor="middle">HttpClientModule</text><text class="v" x="135" y="92" text-anchor="middle">DI interceptors read</text><line x1="260" y1="68" x2="318" y2="112" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><text class="rowlabel" x="10" y="132">After · 18.2</text><rect class="box chg" x="10" y="142" width="250" height="68" rx="4"/><text class="t" x="135" y="166" text-anchor="middle">AppModule providers</text><text class="v chg" x="135" y="184" text-anchor="middle">provideHttpClient()</text><text class="v chg" x="135" y="200" text-anchor="middle">DI interceptors ignored</text><line x1="260" y1="176" x2="318" y2="132" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box same" x="320" y="88" width="130" height="68" rx="4"/><text class="t" x="385" y="112" text-anchor="middle">HttpClient</text><text class="v" x="385" y="130" text-anchor="middle">unchanged</text><line x1="450" y1="122" x2="508" y2="122" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box same" x="510" y="88" width="150" height="68" rx="4"/><text class="t" x="585" y="112" text-anchor="middle">6 page services</text><text class="v" x="585" y="130" text-anchor="middle">unchanged</text><line x1="660" y1="122" x2="718" y2="122" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box same" x="720" y="88" width="150" height="68" rx="4"/><text class="t" x="795" y="112" text-anchor="middle">static JSON</text><text class="v" x="795" y="130" text-anchor="middle">src/assets/data</text></svg></div>
+      <div class="legend"><span><i class="swatch"></i>changed</span><span><i class="swatch old"></i>removed</span><span><i class="swatch same"></i>unchanged</span></div>
+      <figcaption>The app has no interceptors, so requests behave as before. An interceptor added later must be passed to <code>withInterceptors(...)</code>; one registered under <code>HTTP_INTERCEPTORS</code> would be silently skipped.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Test chain</h2>
+    <figure>
+      <div class="diagram wide"><svg viewBox="0 0 880 100" role="img" aria-label="Test chain. Jest 29 is unchanged. jest-preset-angular moved from 13 to 14, the setup file now calls setupZoneTestEnv, and the six service specs use provideHttpClientTesting."><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect class="box same" x="10" y="16" width="150" height="68" rx="4"/><text class="t" x="85" y="40" text-anchor="middle">Jest 29</text><text class="v" x="85" y="58" text-anchor="middle">unchanged</text><line x1="160" y1="50" x2="198" y2="50" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="200" y="16" width="200" height="68" rx="4"/><text class="t" x="300" y="40" text-anchor="middle">jest-preset-angular</text><text class="v chg" x="300" y="58" text-anchor="middle">13 → 14</text><line x1="400" y1="50" x2="438" y2="50" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="440" y="16" width="200" height="68" rx="4"/><text class="t" x="540" y="40" text-anchor="middle">setup-jest.ts</text><text class="v chg" x="540" y="58" text-anchor="middle">setupZoneTestEnv()</text><line x1="640" y1="50" x2="678" y2="50" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="680" y="16" width="190" height="68" rx="4"/><text class="t" x="775" y="40" text-anchor="middle">6 service specs</text><text class="v chg" x="775" y="58" text-anchor="middle">provideHttp</text><text class="v chg" x="775" y="74" text-anchor="middle">ClientTesting()</text></svg></div>
+      <figcaption>The preset moved first, on Angular 17, because version 13 will not install beside Angular 18. <code>ng update</code> left the specs alone, probably because Jest has no target in <code>angular.json</code>, so they were changed by hand.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Package</th><th class="num">Before</th><th class="num">After</th><th>Why</th></tr></thead>
+        <tbody><tr><td>@angular/* (core, router, forms, …)</td><td class="num">17.3.12</td><td class="num up">18.2.14</td><td>Target</td></tr><tr><td>@angular/cli, build-angular</td><td class="num">17.3.17</td><td class="num up">18.2.21</td><td>Target</td></tr><tr><td>Material, CDK</td><td class="num">17.3.10</td><td class="num up">18.2.14</td><td>Latest 18.x</td></tr><tr><td>Node · @types/node</td><td class="num">20.20.2 · 20.19</td><td class="num up">22.24.0 · 22.20</td><td>Node 20 is past end of life</td></tr><tr><td>jest-preset-angular</td><td class="num">13.1.6</td><td class="num up">14.6.2</td><td>13 rejects Angular 18</td></tr><tr><td>angular-eslint</td><td class="num">17.5.3</td><td class="num up">18.4.3</td><td>Follows Angular</td></tr><tr><td>esbuild · sass</td><td class="num">0.21 · 1.71</td><td class="num up">0.23 · 1.77</td><td>Pulled by build-angular</td></tr><tr class="same"><td>TypeScript · zone.js · RxJS</td><td class="num">5.4.5 · 0.14.10 · 6.6.7</td><td class="num">unchanged</td><td>Inside the new ranges</td></tr><tr class="same"><td>webpack · ESLint · Jest</td><td class="num">5.94 · 8.57 · 29.7</td><td class="num">unchanged</td><td>Inside the new ranges</td></tr></tbody>
+      </table>
+    </div>
+    <p>Material 18 renames the theming functions the app uses with an <code>m2-</code> prefix. The theme values are the same.</p>
+  </section>
+
+  <section>
+    <h2>Bundle</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Production build</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+        <tbody>
+          <tr><td>main</td><td class="num">731.72 kB</td><td class="num">728.30 kB</td></tr>
+          <tr><td>styles</td><td class="num">187.70 kB</td><td class="num">195.00 kB</td></tr>
+          <tr><td>polyfills</td><td class="num">34.03 kB</td><td class="num">34.84 kB</td></tr>
+          <tr><td>Start-up total, raw</td><td class="num">956.40 kB</td><td class="num">961.16 kB</td></tr>
+          <tr><td>Start-up total, estimated transfer</td><td class="num">195.00 kB</td><td class="num">200.68 kB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the 17.3 baseline, desktop and mobile, for both the dev server and the production bundle: 0.000% everywhere.</li>
+      <li>Smoke checks pass; gallery swipe 7 of 7; no new console warnings.</li>
+      <li>A clean install followed by lint, tests and the GitHub Pages build passes. It has not yet run on a GitHub runner.</li>
+      <li>StrykerJS 7.3.0: 385 of 467 mutants killed before and after.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 18 is past end of life.</b> <code>npm audit --omit=dev</code> reports 10 advisories (4 high), the same as before. The Angular ones clear only by continuing up the version chain.</p>
+    <ul class="plain">
+      <li><b>Node 22 support ends in April 2027.</b></li>
+      <li><b>The theme is on the Material 2 API,</b> now marked <code>m2-</code>. Moving to Material 3 would change how the site looks.</li>
+      <li><b><code>eslint-plugin-jsdoc</code> 39 warns on install under Node 22.</b> Newer versions drop a rule the config enforces.</li>
+      <li><b>No budget on the start-up bundle.</b></li>
+    </ul>
+  </section>
+
+  <footer>Verified on Node 22.24.0 / npm 10.9.9, code at commit 2404cec. The repository is the source of truth; this page is a snapshot of the 17.3 to 18.2 step.</footer>
+</main>
+</body>
+</html>
