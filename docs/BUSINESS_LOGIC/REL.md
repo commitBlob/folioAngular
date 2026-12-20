@@ -79,7 +79,7 @@ How a change reaches the live site: the checks it must pass, when it is publishe
 > **Status:** Active
 
 > **REL-BR-011**
-> **Rule:** The code-style check, tests and site build run on the version of Node (the engine that runs the tools) named in the project's version file (currently Node 12). The release step runs on Node 22.
+> **Rule:** The code-style check, tests and site build run on the version of Node (the engine that runs the tools) named in the project's version file (currently Node 16). The release step runs on Node 22.
 > **Why (inferred):** Inferred: the site's old build tools do not run on newer Node, but the release tool needs a newer one.
 > **Confidence:** High (explicit in the pipeline)
 > **Status:** Active

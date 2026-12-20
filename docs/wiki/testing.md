@@ -4,13 +4,13 @@ title: Testing Playbook
 description: Jest configuration, coverage thresholds, jsdom mock rationale, and the canonical service-spec / component-spec patterns to copy for new tests.
 resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f5591808f3588a37f9ea7c/jest.config.js
 tags: [playbook, testing, jest, coverage]
-timestamp: 2026-07-08T00:00:00Z
+timestamp: 2026-12-20T00:00:00Z
 anchors:
-  - jest.config.js@1acd38236a0e26f9ede919d4e74e11ca6122ad6e
-  - src/setup-jest.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - jest.config.js@230150e
+  - src/setup-jest.ts@230150e
   - src/setup-jest-global-mocks.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/testing/meta-stubs.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/+about-page/about-page.service.spec.ts@07cefe3f8a027ecd133c33c03c56c630cca685d0
+  - src/app/+about-page/about-page.service.spec.ts@230150e
   - src/app/app.component.spec.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
 ---
 
@@ -23,22 +23,22 @@ New tests need to match an established pattern (Jest + `jest-preset-angular`, sp
 ## Configuration (`jest.config.js`)
 
 ```js
-preset: 'jest-preset-angular'                       // 7.x: Jest 24 + ts-jest 24
+preset: 'jest-preset-angular'                       // 11.x: Jest 27 + ts-jest 27
 setupFilesAfterEnv: ['<rootDir>/src/setup-jest.ts']
 roots: ['<rootDir>/src']
 ```
-(`jest.config.js:1-4`). The ts-jest options (`tsConfig: src/tsconfig.spec.json`, HTML stringified, styles stripped) come from the preset itself, so there is no `globals` block here.
+(`jest.config.js:1-4`). The preset supplies the `jsdom` environment and the transform for `.ts`, `.html` and Angular’s `.mjs` files. The `globals` block (`jest.config.js:6-11`) only repoints `ts-jest` at `src/tsconfig.spec.json`.
 
-**Why ts-jest 24 matters for coverage.** ts-jest 23.1 transpiled files without type information, so TypeScript emitted a `typeof X === "function" ? X : Object` fallback for every constructor parameter and decorated member. The `: Object` side is unreachable, and Istanbul counted 44 of 219 branches as uncovered (79.91%, below the gate). ts-jest 24 compiles with types and emits direct references, so branch coverage measures real logic (62/62). **Cache gotcha:** a warm Jest cache can hold files compiled by an older TypeScript and report a different number than CI; run `npx jest --clearCache` after any TypeScript, tsconfig or Jest upgrade.
+**Coverage and the cache.** `ts-jest` compiles with types, so branch coverage measures real logic (52/52). A warm Jest cache can hold files compiled by an older TypeScript and report a different number than CI; run `npx jest --clearCache` after any TypeScript, tsconfig or Jest upgrade. Since Angular 13, `TestBed` destroys the test module after each test by default.
 
-Coverage (`jest.config.js:5-22`):
+Coverage (`jest.config.js:12-29`):
 - `collectCoverageFrom`: `src/app/**/*.ts` **excluding** `**/*.module.ts`, `**/*.routes.ts`, `**/*.spec.ts`, `src/testing/**`.
 - **Global thresholds (exact, hard gate on `npm run test:ci`):** `statements: 90, branches: 80, functions: 90, lines: 90`.
 - Reporters: `html`, `lcovonly`, `text-summary`; output dir `<rootDir>/coverage` (uploaded as a CI artifact regardless of pass/fail, `.github/workflows/ci.yml:35-39`).
 
 ## Bootstrap files
 
-- `src/setup-jest.ts` (`setupFilesAfterEnv`) — two lines: `import 'jest-preset-angular'; import './setup-jest-global-mocks';`. This replaces the Karma-era `src/test.ts`.
+- `src/setup-jest.ts` (`setupFilesAfterEnv`) — two lines: `import 'jest-preset-angular/setup-jest'; import './setup-jest-global-mocks';`. This replaces the Karma-era `src/test.ts`.
 - `src/setup-jest-global-mocks.ts` — stubs browser APIs jsdom doesn't implement, applied to **every** test file globally:
   - `localStorage`/`sessionStorage` — in-memory closure-backed mock (lines 4-15).
   - `window.matchMedia` → `{ matches: false, addListener, removeListener }` (17-23) — comment: "Angular Material reads matchMedia/getComputedStyle on init."
@@ -62,7 +62,7 @@ service = TestBed.inject(AboutPageService);   // TestBed.get is deprecated since
 httpMock = TestBed.inject(HttpTestingController);
 jest.spyOn(console, 'error').mockImplementation(() => {}); // silence handleHttpError's console.error
 ```
-`afterEach(() => httpMock.verify())` (line 19) ensures no unexpected outstanding requests. Assertions use `httpMock.expectOne('<exact relative URL>')`, check `req.request.method === 'GET'`, then `req.flush(data)` for the happy path or `req.error(new ErrorEvent(...))` to exercise the `catch`/`handleError` branch (`about-page.service.spec.ts:41-58` also unit-tests `handleError` directly by casting the service `as any` to reach the private method).
+`afterEach(() => httpMock.verify())` (line 19) ensures no unexpected outstanding requests. Assertions use `httpMock.expectOne('<exact relative URL>')`, check `req.request.method === 'GET'`, then `req.flush(data)` for the happy path or `req.error(new ProgressEvent('error'))` (the `ErrorEvent` overload is deprecated) to exercise the `catch`/`handleError` branch (`about-page.service.spec.ts:41-58` also unit-tests `handleError` directly by casting the service `as any` to reach the private method).
 
 ## Canonical component-spec pattern
 

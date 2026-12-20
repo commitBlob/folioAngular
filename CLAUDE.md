@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 12 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 12.2 needs Node ^12.14.1 or ≥ 14 (the Angular 12 guide drops Node 10), so 12 stays the floor. Run `nvm use` before installing.
+Node 16.20.2 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 13.3 needs `^12.20.0 || ^14.15.0 || >=16.10.0`, and Angular 14 will drop Node 12. Run `nvm use` before installing. The lockfile is v2 (npm 8).
 
 ## Commands
 
@@ -24,12 +24,12 @@ npm run build:gh-pages # Production build with --base-href /folioAngular/ (used 
 npm test               # Jest unit tests
 npm run test:watch     # Jest in watch mode
 npm run test:ci        # Jest with coverage (CI mode; thresholds in jest.config.js)
-npm run lint           # TSLint
+npm run lint           # ESLint (angular-eslint; .eslintrc.json)
 ```
 
 ## Architecture
 
-Angular 12.2 portfolio SPA (Ivy renderer, Angular CLI 12.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.3, Angular Material 12). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 13.4 portfolio SPA (Ivy renderer, Angular CLI 13.3 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.6, Angular Material 13). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 
@@ -52,7 +52,7 @@ No component-level styles. All SCSS lives in `src/assets/styles/` and is importe
 
 ### Testing
 
-Unit tests use Jest (`jest.config.js`, `jest-preset-angular`), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
+Unit tests use Jest (`jest.config.js`, Jest 27 with `jest-preset-angular` 11), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
 
 ### Visual regression
 
@@ -62,10 +62,10 @@ Unit tests use Jest (`jest.config.js`, `jest-preset-angular`), bootstrapped via 
 
 Single pipeline in `.github/workflows/ci.yml` (push + PR to `master`):
 
-- **lint** and **test** run in parallel on Node 12.
-- **build** (Node 12) runs `build:gh-pages`, adds `404.html` (copy of `index.html`, the GitHub Pages SPA fallback) and `.nojekyll`, and uploads the Pages artifact.
+- **lint** and **test** run in parallel on Node 16 (`.nvmrc`).
+- **build** (Node 16) runs `build:gh-pages`, adds `404.html` (copy of `index.html`, the GitHub Pages SPA fallback) and `.nojekyll`, and uploads the Pages artifact.
 - **deploy** (master pushes only) publishes to GitHub Pages: <https://commitblob.github.io/folioAngular/>.
-- **release** (master pushes only, Node 22 — semantic-release needs ≥ 20) runs semantic-release via npx (deliberately *not* in devDependencies, to keep the Node 12 lockfile clean). Config in `.releaserc.json`: analyses Conventional Commits (preset `conventionalcommits`, loaded through an extra `-p` package on the `npx` line, plus rules that let `chore(upgrade)` and `chore(deps)` release), then creates a git tag `vX.Y.Z` and publishes a GitHub Release with auto-generated notes via `@semantic-release/github`. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` to stamp the new version into `package.json` and `package-lock.json` (text replace, so the v1 lockfile format is untouched), and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected (PR + code-owner review), so the job checks out and pushes with the `RELEASE_PAT` secret (an admin token; `enforce_admins` is off) instead of `GITHUB_TOKEN`. Never edit the `version` fields by hand — the release job owns them. Nothing in the app reads the version.
+- **release** (master pushes only, Node 22 — semantic-release needs ≥ 20) runs semantic-release via npx (deliberately *not* in devDependencies, to keep the app lockfile free of release tooling). Config in `.releaserc.json`: analyses Conventional Commits (preset `conventionalcommits`, loaded through an extra `-p` package on the `npx` line, plus rules that let `chore(upgrade)` and `chore(deps)` release), then creates a git tag `vX.Y.Z` and publishes a GitHub Release with auto-generated notes via `@semantic-release/github`. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` to stamp the new version into `package.json` and `package-lock.json` (text replace of both version fields, so nothing else in the lockfile changes), and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected (PR + code-owner review), so the job checks out and pushes with the `RELEASE_PAT` secret (an admin token; `enforce_admins` is off) instead of `GITHUB_TOKEN`. Never edit the `version` fields by hand — the release job owns them. Nothing in the app reads the version.
 
 Use Conventional Commit messages (`fix:` and `perf:` → patch, `feat:` → minor, `feat!:`/`BREAKING CHANGE` → major). Dependency and toolchain upgrades are committed as `chore(upgrade):` (or `chore(deps):`): they also cut a patch release and are listed under "Dependency Upgrades" in the release notes. Other types (`chore:`, `docs:`, `test:`, …) trigger no release and do not appear in the notes.
 

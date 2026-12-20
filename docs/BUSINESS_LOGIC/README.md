@@ -188,8 +188,8 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | SITE-EC-003 | `src/app/shared/http/handle-http-error.ts:8-13` | logged only |
 | SITE-LH-001 | `src/index.html:5-5`, `src/app/shared/profile/profile.ts:3-3` | static title copy |
 | REL-BR-001 | `.github/workflows/ci.yml:14-23`, `.github/workflows/ci.yml:41-44`, `.github/workflows/ci.yml:62-65` | lint required |
-| REL-BR-002 | `.github/workflows/ci.yml:25-34`, `jest.config.js:15-22` | tests and coverage floors |
-| REL-BR-003 | `jest.config.js:8-14` | coverage exclusions |
+| REL-BR-002 | `.github/workflows/ci.yml:25-34`, `jest.config.js:22-29` | tests and coverage floors |
+| REL-BR-003 | `jest.config.js:15-21` | coverage exclusions |
 | REL-BR-004 | `.github/workflows/ci.yml:3-7`, `.github/workflows/ci.yml:93-96` | publish from main only |
 | REL-BR-005 | `.github/workflows/ci.yml:51-51`, `package.json:11-11` | base path |
 | REL-BR-006 | `.releaserc.json:1-31`, `CLAUDE.md` | versions from commit messages (CI / Releases section) |
