@@ -189,7 +189,7 @@
     <h2>Evidence the app still behaves</h2>
     <ul class="plain">
       <li>Visual diff against the 16.2 baseline, desktop and mobile: 22 screens and the 28-stop walk at 0.000%, for both the dev server and the production bundle.</li>
-      <li>One accepted difference: on the contact form, which is switched off for visitors, the three floating labels are antialiased differently (up to 0.62% of pixels on mobile). Material 17 sets <code>will-change: auto</code> on them.</li>
+      <li>One accepted difference: on the contact form, which is switched off for visitors, the three floating labels are antialiased differently (up to 0.62% of pixels on mobile). Material 17 newly sets <code>will-change: auto</code> on them, which explains about half of that; the rest was not isolated.</li>
       <li>Smoke checks pass; gallery swipe 7 of 7.</li>
       <li>A clean install followed by lint, tests and the GitHub Pages build passes. It has not yet run on a GitHub runner.</li>
       <li>StrykerJS 7.3.0: 385 of 467 mutants killed before and after.</li>
