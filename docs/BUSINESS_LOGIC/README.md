@@ -111,13 +111,13 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | PROF-BR-002 | `src/app/+about-page/about-page.component.html:13-13`, `src/app/+about-page/about-page.component.html:17-28`, `src/app/+about-page/about-page.component.ts:38-44` | two pictures; hover on name toggles the back picture; test bounceImage toggles… |
 | PROF-BR-003 | `src/app/+about-page/about-page.component.ts:50-62`, `src/app/+about-page/about-page.component.html:17-17`, `src/app/+about-page/about-page.component.html:30-30` | pictures and icons wait for both loads |
 | PROF-BR-004 | `src/app/+about-page/about-page.component.html:30-42`, `src/assets/data/projectdissimilar/social_icons.json:1-26` | one list of four icons |
-| PROF-BR-005 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:185-188` | only the CV has download |
-| PROF-BR-006 | `src/app/+about-page/about-page.component.html:36-36`, `src/app/+about-page/about-page.component.spec.ts:204-211` | new tab, no opener |
-| PROF-BR-007 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:213-219` | accessible names |
+| PROF-BR-005 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:184-187` | only the CV has download |
+| PROF-BR-006 | `src/app/+about-page/about-page.component.html:36-36`, `src/app/+about-page/about-page.component.spec.ts:203-210` | new tab, no opener |
+| PROF-BR-007 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:212-218` | accessible names |
 | PROF-BR-008 | `src/app/+about-page/about-page.component.html:43-49` | four shortcut buttons |
 | PROF-BR-009 | `src/app/+about-page/about-page.component.ts:72-97` | sharing tags set on this page only |
-| PROF-EC-001 | `src/app/+about-page/about-page.component.ts:64-70`, `src/app/+about-page/about-page.component.html:34-38`, `src/app/+about-page/about-page.component.spec.ts:81-92`, `src/app/+about-page/about-page.component.spec.ts:221-227` | unknown type: no link, console error |
-| PROF-EC-002 | `src/app/+about-page/social-icon.ts:1-6`, `src/assets/data/projectdissimilar/social_icons.json:20-25`, `src/app/+about-page/about-page.component.spec.ts:196-202` | CV path relative to site base |
+| PROF-EC-001 | `src/app/+about-page/about-page.component.ts:64-70`, `src/app/+about-page/about-page.component.html:34-38`, `src/app/+about-page/about-page.component.spec.ts:80-91`, `src/app/+about-page/about-page.component.spec.ts:220-226` | unknown type: no link, console error |
+| PROF-EC-002 | `src/app/+about-page/social-icon.ts:1-6`, `src/assets/data/projectdissimilar/social_icons.json:20-25`, `src/app/+about-page/about-page.component.spec.ts:195-201` | CV path relative to site base |
 | PROF-EC-003 | `src/app/+about-page/about-page.component.ts:53-61`, `src/app/shared/http/handle-http-error.ts:8-13` | no error handler on the load |
 | CONT-BR-001 | `src/app/+contact-page/contact-page.component.html:5-18` | unavailable message with LinkedIn and email |
 | CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:100-104`, `src/app/+contact-page/contact-page.component.spec.ts:50-54` | three required fields |
@@ -202,4 +202,4 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-013 | `.github/workflows/ci.yml:108-128`, `tools/visual-regression/gallery_swipe.py:57-66` | gallery swipe gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: d2fd2f8 -->
+<!-- baseline: e1e1490 -->
