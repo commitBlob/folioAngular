@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio Angular 17 Stack</title>
+<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 16.2 to 17.3 upgrade. Shows how component styles are now removed with their view, the Node 20 move, the version table, bundle sizes, the evidence that the site still looks and behaves the same, and open risks. An engineering reference sheet with teal marking what changed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. Three gates before and after, a JavaScript-size figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  html { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.bars svg { min-width: 640px; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.bad { fill: var(--warn-soft); stroke: var(--warn); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .v.bad { fill: var(--warn); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .seg-main { fill: var(--muted); }
+  .seg-poly { fill: var(--accent); }
+  .seg-other { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+  .barlabel { font: 600 13px var(--font-body); fill: var(--fg); }
+  .barvalue { font: 500 12px var(--font-mono); fill: var(--fg); }
+  .barnote { font: 400 11.5px var(--font-body); fill: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+  .swatch.bad { border: 1.5px solid var(--warn); background: var(--warn-soft); }
+  .swatch.main { border: 0; background: var(--muted); }
+  .swatch.poly { border: 0; background: var(--accent); }
+  .swatch.other { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 16.2 to 17.3</p>
+    <h1>Same screens, but styles now leave with their view.</h1>
+    <p class="lede">Angular 17 removes a component's styles when its last instance is destroyed, and reserves <code>@</code> and <code>}</code> in templates. The app needed two templates escaped and one test line changed. The builder, routes and data are as before.</p>
+    <ul class="verdict">
+      <li><b>0.000%</b> change on 22 screens and a 28-stop walk</li>
+      <li><b>167/167</b> unit tests</li>
+      <li><b>82.44%</b> mutation score, unchanged</li>
+      <li><b>895 → 956 kB</b> start-up bundle</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Style blocks on the page while moving around</h2>
+    <figure>
+      <div class="diagram bars"><svg viewBox="0 0 880 210" role="img" aria-label="Number of style blocks in the page at each of 14 stops while moving around the running dev app. Angular 16 climbs from 1 to 5 and stays there. Angular 17 goes up and down, between 1 and 3, following the view on screen."><line class="rule" x1="48" y1="150" x2="872" y2="150"/><text class="v" x="38" y="154" text-anchor="end">0</text><line class="rule" x1="48" y1="126" x2="872" y2="126"/><text class="v" x="38" y="130" text-anchor="end">1</text><line class="rule" x1="48" y1="102" x2="872" y2="102"/><text class="v" x="38" y="106" text-anchor="end">2</text><line class="rule" x1="48" y1="78" x2="872" y2="78"/><text class="v" x="38" y="82" text-anchor="end">3</text><line class="rule" x1="48" y1="54" x2="872" y2="54"/><text class="v" x="38" y="58" text-anchor="end">4</text><line class="rule" x1="48" y1="30" x2="872" y2="30"/><text class="v" x="38" y="34" text-anchor="end">5</text><rect class="seg-main" x="56" y="126" width="18" height="24"/><rect class="seg-poly" x="76" y="126" width="18" height="24"/><text class="v" x="75" y="168" text-anchor="middle">about</text><rect class="seg-main" x="114" y="78" width="18" height="72"/><rect class="seg-poly" x="134" y="78" width="18" height="72"/><text class="v" x="133" y="184" text-anchor="middle">contact</text><rect class="seg-main" x="172" y="30" width="18" height="120"/><rect class="seg-poly" x="192" y="78" width="18" height="72"/><text class="v" x="191" y="168" text-anchor="middle">experience</text><rect class="seg-main" x="230" y="30" width="18" height="120"/><rect class="seg-poly" x="250" y="126" width="18" height="24"/><text class="v" x="249" y="184" text-anchor="middle">about</text><rect class="seg-main" x="288" y="30" width="18" height="120"/><rect class="seg-poly" x="308" y="78" width="18" height="72"/><text class="v" x="307" y="168" text-anchor="middle">faqs</text><rect class="seg-main" x="346" y="30" width="18" height="120"/><rect class="seg-poly" x="366" y="126" width="18" height="24"/><text class="v" x="365" y="184" text-anchor="middle">skills</text><rect class="seg-main" x="404" y="30" width="18" height="120"/><rect class="seg-poly" x="424" y="126" width="18" height="24"/><text class="v" x="423" y="168" text-anchor="middle">portfolio</text><rect class="seg-main" x="462" y="30" width="18" height="120"/><rect class="seg-poly" x="482" y="126" width="18" height="24"/><text class="v" x="481" y="184" text-anchor="middle">portfolio/1</text><rect class="seg-main" x="520" y="30" width="18" height="120"/><rect class="seg-poly" x="540" y="78" width="18" height="72"/><text class="v" x="539" y="168" text-anchor="middle">experience</text><rect class="seg-main" x="578" y="30" width="18" height="120"/><rect class="seg-poly" x="598" y="78" width="18" height="72"/><text class="v" x="597" y="184" text-anchor="middle">contact</text><rect class="seg-main" x="636" y="30" width="18" height="120"/><rect class="seg-poly" x="656" y="78" width="18" height="72"/><text class="v" x="655" y="168" text-anchor="middle">faqs</text><rect class="seg-main" x="694" y="30" width="18" height="120"/><rect class="seg-poly" x="714" y="126" width="18" height="24"/><text class="v" x="713" y="184" text-anchor="middle">about</text><rect class="seg-main" x="752" y="30" width="18" height="120"/><rect class="seg-poly" x="772" y="126" width="18" height="24"/><text class="v" x="771" y="168" text-anchor="middle">404</text><rect class="seg-main" x="810" y="30" width="18" height="120"/><rect class="seg-poly" x="830" y="126" width="18" height="24"/><text class="v" x="829" y="184" text-anchor="middle">about</text><text class="barnote" x="48" y="204">stops in order, left to right, without reloading the page</text></svg></div>
+      <div class="legend"><span><i class="swatch main"></i>Angular 16.2</span><span><i class="swatch poly"></i>Angular 17.3</span></div>
+      <figcaption>Count of <code>&lt;style&gt;</code> elements in the dev build at desktop width. These are Angular Material's styles; the app has no component styles of its own. A screenshot taken after a fresh load cannot show this, so <code>tools/visual-regression/nav_capture.py</code> now walks every route in one page load.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Which Node runs what</h2>
+    <figure>
+      <div class="diagram wide"><svg viewBox="0 0 880 180" role="img" aria-label="Which Node version each CI job uses. Lint, test, gallery swipe and build read the version file, which moved from Node 18 to Node 20. The release job stays pinned to Node 22."><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect class="box chg" x="10" y="56" width="190" height="68" rx="4"/><text class="t" x="105" y="80" text-anchor="middle">.nvmrc</text><text class="v chg" x="105" y="98" text-anchor="middle">18.20.8 → 20.20.2</text><text class="v chg" x="105" y="114" text-anchor="middle">also the local machine</text><line x1="200" y1="90" x2="248" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="250" y="56" width="250" height="68" rx="4"/><text class="t" x="375" y="80" text-anchor="middle">lint · test · gallery-swipe</text><text class="v chg" x="375" y="98" text-anchor="middle">run in parallel</text><text class="v chg" x="375" y="114" text-anchor="middle">Node from .nvmrc</text><line x1="500" y1="90" x2="548" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="550" y="56" width="150" height="68" rx="4"/><text class="t" x="625" y="80" text-anchor="middle">build</text><text class="v chg" x="625" y="98" text-anchor="middle">Pages artefact</text><text class="v chg" x="625" y="114" text-anchor="middle">Node from .nvmrc</text><line x1="700" y1="90" x2="718" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box same" x="720" y="56" width="150" height="68" rx="4"/><text class="t" x="795" y="80" text-anchor="middle">deploy</text><text class="v" x="795" y="98" text-anchor="middle">GitHub Pages</text><text class="v" x="795" y="114" text-anchor="middle">unchanged</text><rect class="box same" x="250" y="132" width="450" height="40" rx="4"/><text class="v" x="475" y="157" text-anchor="middle">release: semantic-release, pinned to Node 22, unchanged</text></svg></div>
+      <div class="legend"><span><i class="swatch"></i>moved to Node 20</span><span><i class="swatch same"></i>unchanged</span></div>
+      <figcaption>Angular 17 also runs on Node 18.13 or later; the move to 20 was a choice. Production bundle names and total size were identical on Node 18 and 20 before the framework changed.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Package</th><th class="num">Before</th><th class="num">After</th><th>Why</th></tr></thead>
+        <tbody><tr><td>@angular/* (core, router, forms, …)</td><td class="num">16.2.12</td><td class="num up">17.3.12</td><td>Target</td></tr><tr><td>@angular/cli, build-angular</td><td class="num">16.2.16</td><td class="num up">17.3.17</td><td>Target</td></tr><tr><td>Material, CDK</td><td class="num">16.2.14</td><td class="num up">17.3.10</td><td>Latest 17.x</td></tr><tr><td>TypeScript</td><td class="num">4.9.5</td><td class="num up">5.4.5</td><td>Angular 17 needs 5.2 or later</td></tr><tr><td>zone.js</td><td class="num">0.13.3</td><td class="num up">0.14.10</td><td>Angular 17 needs 0.14</td></tr><tr><td>Node · @types/node</td><td class="num">18.20.8 · 18.19</td><td class="num up">20.20.2 · 20.19</td><td>Chosen in this step</td></tr><tr><td>angular-eslint · typescript-eslint</td><td class="num">16.3.1 · 5.62</td><td class="num up">17.5.3 · 7.18</td><td>Follows Angular</td></tr><tr><td>eslint-plugin-deprecation</td><td class="num">1.5.0</td><td class="num up">3.0.0</td><td>Matches typescript-eslint 7</td></tr><tr><td>esbuild · sass</td><td class="num">0.18 · 1.64</td><td class="num up">0.21 · 1.71</td><td>Pulled by build-angular</td></tr><tr class="same"><td>webpack · RxJS · ESLint · Jest · preset</td><td class="num">5.94 · 6.6.7 · 8.57 · 29.7 · 13.1</td><td class="num">unchanged</td><td>Inside the new ranges</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bundle</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Production build</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+        <tbody>
+          <tr><td>main</td><td class="num">675.82 kB</td><td class="num">731.72 kB</td></tr>
+          <tr><td>styles</td><td class="num">182.90 kB</td><td class="num">187.70 kB</td></tr>
+          <tr><td>polyfills</td><td class="num">33.06 kB</td><td class="num">34.03 kB</td></tr>
+          <tr><td>Start-up total, raw</td><td class="num">894.73 kB</td><td class="num">956.40 kB</td></tr>
+          <tr><td>Start-up total, estimated transfer</td><td class="num">186.29 kB</td><td class="num">195.00 kB</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Of the growth in <code>main</code>, about 8 kB came with core 17 and 47 kB with Material 17.</p>
+  </section>
+
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the 16.2 baseline, desktop and mobile: 22 screens and the 28-stop walk at 0.000%, for both the dev server and the production bundle.</li>
+      <li>One accepted difference: on the contact form, which is switched off for visitors, the three floating labels are antialiased differently (up to 0.62% of pixels on mobile). Material 17 sets <code>will-change: auto</code> on them.</li>
+      <li>Smoke checks pass; gallery swipe 7 of 7.</li>
+      <li>A clean install followed by lint, tests and the GitHub Pages build passes. It has not yet run on a GitHub runner.</li>
+      <li>StrykerJS 7.3.0: 385 of 467 mutants killed before and after.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 17 and Node 20 are both past end of life.</b> <code>npm audit --omit=dev</code> reports 10 advisories (4 high), the same as before. The Angular ones clear only by continuing up the version chain.</p>
+    <ul class="plain">
+      <li><b>No budget on the start-up bundle,</b> so growth like this step's passes silently.</li>
+      <li><b><code>jest-preset-angular</code> 13 stops at Angular 17.</b> The next step must move to 14.</li>
+      <li><b>The app is still on the webpack builder.</b> The esbuild builder moves output to <code>dist/browser</code>, which would need the Pages steps and test servers changed.</li>
+    </ul>
+  </section>
+
+  <footer>Verified on Node 20.20.2 / npm 10.8.2, code at commit e1e1490. The repository is the source of truth; this page is a snapshot of the 16.2 to 17.3 step.</footer>
+</main>
+</body>
+</html>
