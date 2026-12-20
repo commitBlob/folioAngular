@@ -42,7 +42,7 @@ describe('SkillsPageService', () => {
     let didError = false;
     service.getSkillsList().subscribe({ error: () => didError = true });
     const req = httpMock.expectOne('./assets/data/projectdissimilar/skills_list.json');
-    req.error(new ErrorEvent('network error', { message: 'down' }));
+    req.error(new ProgressEvent('error'));
     expect(didError).toBe(true);
   });
 

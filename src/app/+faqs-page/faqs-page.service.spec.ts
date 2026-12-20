@@ -34,7 +34,7 @@ describe('FaqsPageService', () => {
     let didError = false;
     service.getFaqs().subscribe({ error: () => didError = true });
     const req = httpMock.expectOne('./assets/data/projectdissimilar/faqs_list.json');
-    req.error(new ErrorEvent('network error', { message: 'down' }));
+    req.error(new ProgressEvent('error'));
     expect(didError).toBe(true);
   });
 

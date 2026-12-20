@@ -34,7 +34,7 @@ describe('PortfolioPageService', () => {
     let didError = false;
     service.getProjects().subscribe({ error: () => didError = true });
     const req = httpMock.expectOne('./assets/data/projectdissimilar/projects.json');
-    req.error(new ErrorEvent('network error', { message: 'down' }));
+    req.error(new ProgressEvent('error'));
     expect(didError).toBe(true);
   });
 
