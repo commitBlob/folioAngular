@@ -40,7 +40,7 @@ jobs:
 
   build:
     runs-on: ubuntu-latest
-    needs: [lint, test]
+    needs: [lint, test, gallery-swipe]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -61,7 +61,7 @@ jobs:
 
   release:
     runs-on: ubuntu-latest
-    needs: [lint, test]
+    needs: [lint, test, gallery-swipe]
     if: github.event_name == 'push'
     # RELEASE_PAT lives in this environment, which is restricted to the master branch (repo settings > Environments).
     environment: release
@@ -103,3 +103,26 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # Swipe gestures need HammerJS, which Angular Material upgrades have removed before; unit tests do not notice.
+  gallery-swipe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: npm ci
+      # Root base href: spa_serve.py serves dist/ at /, so the gh-pages build would not load here.
+      - run: npm run build:prod
+      # Uses the Microsoft Edge preinstalled on the runner, so no browser download.
+      - run: pip install playwright==1.66.1
+      - name: Swipe the project gallery
+        run: |
+          python tools/visual-regression/spa_serve.py dist 4310 &
+          curl --retry 30 --retry-delay 1 --retry-connrefused --silent --output /dev/null http://127.0.0.1:4310/
+          python tools/visual-regression/gallery_swipe.py http://127.0.0.1:4310
