@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio Angular 16 Stack</title>
+<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 15.2 to 16.2 upgrade. Shows the Node 18 move and where the lint rules now live, before and after, with the version table, bundle sizes, the evidence that the site still looks and behaves the same, and open risks. An engineering reference sheet with teal marking what changed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. Three gates before and after, a JavaScript-size figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  html { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.bars svg { min-width: 640px; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.bad { fill: var(--warn-soft); stroke: var(--warn); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .v.bad { fill: var(--warn); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .seg-main { fill: var(--muted); }
+  .seg-poly { fill: var(--accent); }
+  .seg-other { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+  .barlabel { font: 600 13px var(--font-body); fill: var(--fg); }
+  .barvalue { font: 500 12px var(--font-mono); fill: var(--fg); }
+  .barnote { font: 400 11.5px var(--font-body); fill: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+  .swatch.bad { border: 1.5px solid var(--warn); background: var(--warn-soft); }
+  .swatch.main { border: 0; background: var(--muted); }
+  .swatch.poly { border: 0; background: var(--accent); }
+  .swatch.other { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 15.2 to 16.2</p>
+    <h1>A toolchain step. The app code did not change.</h1>
+    <p class="lede">Angular 16 moves to zone.js 0.13 and drops its old compatibility compiler. This app used none of the removed APIs, so no component, template, style, route or data file changed. What did change is the Node version and where two sets of lint rules live.</p>
+    <ul class="verdict">
+      <li><b>0.000%</b> change on 22 screens</li>
+      <li><b>167/167</b> unit tests</li>
+      <li><b>82.44%</b> mutation score, unchanged</li>
+      <li><b>897 → 895 kB</b> start-up bundle</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>Where the lint rules come from</h2>
+    <figure>
+      <div class="diagram wide"><svg viewBox="0 0 880 180" role="img" aria-label="Where the lint rules come from. Before: the repository's ESLint file extended two rule sets shipped inside the angular-eslint 15 package. After: angular-eslint 16 no longer ships them, so the repository extends copies it keeps in tools/eslint. The rules that apply are identical."><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text class="rowlabel" x="10" y="47">Angular 15.2</text><rect class="box old" x="150" y="8" width="220" height="68" rx="4"/><text class="t" x="260" y="32" text-anchor="middle">.eslintrc.json</text><text class="v" x="260" y="50" text-anchor="middle">local rule overrides</text><text class="v" x="260" y="66" text-anchor="middle">extends two presets</text><line x1="370" y1="42" x2="398" y2="42" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box old" x="400" y="8" width="220" height="68" rx="4"/><text class="t" x="510" y="32" text-anchor="middle">angular-eslint 15.2</text><text class="v" x="510" y="50" text-anchor="middle">ng-cli-compat</text><text class="v" x="510" y="66" text-anchor="middle">ng-cli-compat formatting</text><line x1="620" y1="42" x2="648" y2="42" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box old" x="650" y="8" width="220" height="68" rx="4"/><text class="t" x="760" y="32" text-anchor="middle">Rules that apply</text><text class="v" x="760" y="50" text-anchor="middle">101 for TypeScript</text><text class="v" x="760" y="66" text-anchor="middle">3 for templates</text><text class="rowlabel" x="10" y="139">Angular 16.2</text><rect class="box old" x="150" y="100" width="220" height="68" rx="4"/><text class="t" x="260" y="124" text-anchor="middle">.eslintrc.json</text><text class="v" x="260" y="142" text-anchor="middle">local rule overrides</text><text class="v" x="260" y="158" text-anchor="middle">extends two local files</text><line x1="370" y1="134" x2="398" y2="134" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box chg" x="400" y="100" width="220" height="68" rx="4"/><text class="t" x="510" y="124" text-anchor="middle">tools/eslint/</text><text class="v chg" x="510" y="142" text-anchor="middle">copies of both presets</text><text class="v chg" x="510" y="158" text-anchor="middle">now ours to maintain</text><line x1="620" y1="134" x2="648" y2="134" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box old" x="650" y="100" width="220" height="68" rx="4"/><text class="t" x="760" y="124" text-anchor="middle">Rules that apply</text><text class="v" x="760" y="142" text-anchor="middle">101 for TypeScript</text><text class="v" x="760" y="158" text-anchor="middle">3 for templates</text></svg></div>
+      <div class="legend"><span><i class="swatch old"></i>as before</span><span><i class="swatch"></i>new</span></div>
+      <figcaption>angular-eslint 16 removed the two <code>ng-cli-compat</code> presets. Copying them keeps lint exactly as strict as before; the resolved rule sets were compared and match. Their angular-eslint MIT licence sits beside them.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Which Node runs what</h2>
+    <figure>
+      <div class="diagram wide"><svg viewBox="0 0 880 180" role="img" aria-label="Which Node version each CI job uses. Lint, test, gallery swipe and build read the version file, which moved from Node 16 to Node 18. The release job stays pinned to Node 22."><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect class="box chg" x="10" y="56" width="190" height="68" rx="4"/><text class="t" x="105" y="80" text-anchor="middle">.nvmrc</text><text class="v chg" x="105" y="98" text-anchor="middle">16.20.2 → 18.20.8</text><text class="v chg" x="105" y="114" text-anchor="middle">also the local machine</text><line x1="200" y1="90" x2="248" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="250" y="56" width="250" height="68" rx="4"/><text class="t" x="375" y="80" text-anchor="middle">lint · test · gallery-swipe</text><text class="v chg" x="375" y="98" text-anchor="middle">run in parallel</text><text class="v chg" x="375" y="114" text-anchor="middle">Node from .nvmrc</text><line x1="500" y1="90" x2="548" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="550" y="56" width="150" height="68" rx="4"/><text class="t" x="625" y="80" text-anchor="middle">build</text><text class="v chg" x="625" y="98" text-anchor="middle">Pages artefact</text><text class="v chg" x="625" y="114" text-anchor="middle">Node from .nvmrc</text><line x1="700" y1="90" x2="718" y2="90" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box same" x="720" y="56" width="150" height="68" rx="4"/><text class="t" x="795" y="80" text-anchor="middle">deploy</text><text class="v" x="795" y="98" text-anchor="middle">GitHub Pages</text><text class="v" x="795" y="114" text-anchor="middle">unchanged</text><rect class="box same" x="250" y="132" width="450" height="40" rx="4"/><text class="v" x="475" y="157" text-anchor="middle">release: semantic-release, pinned to Node 22, unchanged</text></svg></div>
+      <div class="legend"><span><i class="swatch"></i>moved to Node 18</span><span><i class="swatch same"></i>unchanged</span></div>
+      <figcaption>Angular 16 accepts Node 16 or 18. Angular 17 needs 18.13 or later, so the move was made now. The Angular 15 production bundles were byte-for-byte the same on both Node versions.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Package</th><th class="num">Before</th><th class="num">After</th><th>Why</th></tr></thead>
+        <tbody>
+          <tr><td>@angular/* (core, router, forms, …)</td><td class="num">15.2.10</td><td class="num up">16.2.12</td><td>Target</td></tr>
+          <tr><td>@angular/cli, build-angular</td><td class="num">15.2.11</td><td class="num up">16.2.16</td><td>Target</td></tr>
+          <tr><td>Material, CDK</td><td class="num">15.2.9</td><td class="num up">16.2.14</td><td>Latest 16.x</td></tr>
+          <tr><td>zone.js</td><td class="num">0.11.8</td><td class="num up">0.13.3</td><td>Angular 16 requires 0.13</td></tr>
+          <tr><td>Node</td><td class="num">16.20.2</td><td class="num up">18.20.8</td><td>Ahead of Angular 17</td></tr>
+          <tr><td>@types/node</td><td class="num">16.18</td><td class="num up">18.19</td><td>Follows Node</td></tr>
+          <tr><td>angular-eslint</td><td class="num">15.2.1</td><td class="num up">16.3.1</td><td>Follows Angular</td></tr>
+          <tr><td>webpack · esbuild · sass</td><td class="num">5.76 · 0.17 · 1.58</td><td class="num up">5.94 · 0.18 · 1.64</td><td>Pulled by build-angular</td></tr>
+          <tr class="same"><td>TypeScript, RxJS, Jest</td><td class="num">4.9.5 · 6.6.7 · 29.7</td><td class="num">unchanged</td><td>Inside the new ranges</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bundle</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Production build</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+        <tbody>
+          <tr><td>main</td><td class="num">653.80 kB</td><td class="num">675.82 kB</td></tr>
+          <tr><td>styles</td><td class="num">206.81 kB</td><td class="num">182.90 kB</td></tr>
+          <tr><td>Start-up total, raw</td><td class="num">896.65 kB</td><td class="num">894.73 kB</td></tr>
+          <tr><td>Start-up total, estimated transfer</td><td class="num">186.03 kB</td><td class="num">186.29 kB</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the 15.2 baseline, desktop and mobile: 22 screens and 8 contact-form states at 0.000%, for both the dev server and the production bundle.</li>
+      <li>Smoke checks 6 of 6; gallery swipe 7 of 7.</li>
+      <li>A clean install followed by lint, tests and the GitHub Pages build passes. It has not yet run on a GitHub runner.</li>
+      <li>StrykerJS 7.3.0: 385 of 467 mutants killed before and after.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 16, Node 18 and ESLint 8 are all end of life.</b> <code>npm audit --omit=dev</code> reports 10 advisories (4 high), the same as before. The Angular ones clear only by continuing up the version chain.</p>
+    <ul class="plain">
+      <li><b>The copied lint presets do not update themselves.</b> A later ESLint or typescript-eslint major will drop some of their rules; flattening them into the main config is the natural moment to prune.</li>
+      <li><b>Unused Material modules still ship,</b> and so does every <code>moment</code> locale.</li>
+      <li><b><code>core-js</code> is still a dependency</b> although nothing imports it.</li>
+    </ul>
+  </section>
+
+  <footer>Verified on Node 18.20.8 / npm 10.8.2, code at commit 4c42ae8. The repository is the source of truth; this page is a snapshot of the 15.2 to 16.2 step.</footer>
+</main>
+</body>
+</html>
