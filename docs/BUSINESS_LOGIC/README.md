@@ -193,12 +193,12 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-004 | `.github/workflows/ci.yml:3-7`, `.github/workflows/ci.yml:93-96` | publish from main only |
 | REL-BR-005 | `.github/workflows/ci.yml:51-51`, `package.json:11-11` | base path |
 | REL-BR-006 | `.releaserc.json:1-31`, `CLAUDE.md` | versions from commit messages (CI / Releases section) |
-| REL-BR-007 | `.releaserc.json:24-28`, `scripts/set-version.js:16-26` | version stamp and bot commit |
+| REL-BR-007 | `.releaserc.json:24-28`, `scripts/set-version.js:19-31` | version stamp and bot commit |
 | REL-BR-008 | `.github/workflows/ci.yml:66-91` | admin token, restricted environment |
 | REL-BR-009 | `.github/workflows/ci.yml:9-11` | concurrency |
-| REL-BR-010 | `scripts/set-version.js:10-14`, `scripts/set-version.js:20-23` | version format check |
+| REL-BR-010 | `scripts/set-version.js:10-14`, `scripts/set-version.js:26-29` | version format check |
 | REL-BR-011 | `.github/workflows/ci.yml:18-21`, `.github/workflows/ci.yml:80-82`, `.nvmrc` | Node versions |
 | REL-BR-012 | `.browserslistrc:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/polyfills.ts:21-30` | build targets match the browser allowlist; no compatibility shims |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 9904314 -->
+<!-- baseline: cde98ce -->
