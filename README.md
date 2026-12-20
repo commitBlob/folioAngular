@@ -3,7 +3,7 @@
 [![CI](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml/badge.svg)](https://github.com/commitBlob/folioAngular/actions/workflows/ci.yml)
 [![Latest release](https://img.shields.io/github/v/release/commitBlob/folioAngular)](https://github.com/commitBlob/folioAngular/releases)
 
-Personal portfolio SPA of Maro Radovic, built with Angular 15.2 (Angular CLI 15.2). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
+Personal portfolio SPA of Maro Radovic, built with Angular 16.2 (Angular CLI 16.2). All content is served from static JSON files in `src/assets/data/` — there is no backend. Live at <https://commitblob.github.io/folioAngular/>.
 
 ## Development
 
@@ -17,7 +17,7 @@ npm run test:watch     # Jest in watch mode
 npm run lint           # ESLint
 ```
 
-Node 16.20.2 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 15.2 needs `^14.20.0 || ^16.13.0 || >=18.10.0`). Run `nvm use` before `npm ci`.
+Node 18.20.8 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 16.2 needs `^16.14.0 || >=18.10.0`). Run `nvm use` before `npm ci`.
 
 ## Releases
 
@@ -33,10 +33,3 @@ Use [Conventional Commits](https://www.conventionalcommits.org/):
 | `feat!: ...` / `BREAKING CHANGE:` footer | major   |
 
 Other types (plain `chore:`, `docs:`, `test:`, `refactor:`) don't trigger a release and don't appear in the release notes.
-
-## Docker
-
-```bash
-docker build -t $imageName .   # Build image
-docker run -p 80:80 $imageName # Serve on port 80 via nginx
-```
