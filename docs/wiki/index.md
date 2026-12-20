@@ -6,7 +6,7 @@ resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f559
 tags: [index, map, angular, portfolio-spa]
 timestamp: 2026-12-20T00:00:00Z
 anchors:
-  - package.json@4c42ae8
+  - package.json@d2fd2f8
   - .browserslistrc@07cefe3f8a027ecd133c33c03c56c630cca685d0
   - .github/workflows/ci.yml@904b556
   - angular.json@5a1f0f4

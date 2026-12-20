@@ -125,3 +125,7 @@ Verified: `npm ci`, `npm run lint`, `npm run test:ci` (167/167), `build:prod`, `
 Anchors re-verified and bumped to `4c42ae8` (`package.json`). angular-eslint 16 removed the `ng-cli-compat` shared configs, so they are copied into `tools/eslint/` (effective rules for TypeScript and HTML files identical). The unused SystemJS typing `src/typings.d.ts` is gone. Material's migrations changed no source. No application code changed. The README's Docker section was removed: there is no Dockerfile.
 
 Verified: `npm run lint`, `npm run test:ci` (167/167; coverage unchanged), `build:prod`, a fresh `npm ci` in a throwaway worktree followed by lint, `test:ci` and `build:gh-pages`, `tools/visual-regression` against the 15.2 baseline (all 22 screens and 8 contact-form states 0.000%, both `ng serve` and the production bundle), smoke 6/6, gallery swipe 7/7. StrykerJS 7.3.0 82.44% before and after. Initial bundle 896.65 kB to 894.73 kB raw (`main` +22 kB, CSS -24 kB). `npm audit --omit=dev`: 10 (6 moderate, 4 high), unchanged. Not yet run on a GitHub runner.
+
+## [2026-12-20] update | unused core-js dependency removed
+
+Anchor `package.json` re-verified and bumped to `d2fd2f8`. `core-js` 2 was a direct dependency that nothing imported since the polyfills were dropped. Verified: `npm ci`, `npm run lint`, `npm run test:ci` (167/167), `build:prod` (bundle file names and hashes identical, so the visual and mutation checks were not re-run) and the dev build.
