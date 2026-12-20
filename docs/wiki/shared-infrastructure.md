@@ -4,10 +4,10 @@ title: Shared Infrastructure
 description: SharedModule/MaterialModule composition, the navigation-items vs route-table mismatch, the Bowser-based browser gate, and MetaTagsService quirks.
 resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f5591808f3588a37f9ea7c/src/app/shared
 tags: [subsystem, di, navigation, browser-detection, meta-tags, footgun]
-timestamp: 2026-07-08T00:00:00Z
+timestamp: 2026-12-20T00:00:00Z
 anchors:
   - src/app/shared/shared.module.ts@4c781856104a1fcf733fa98c884bf22b02111640
-  - src/app/shared/materialModule.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
+  - src/app/shared/materialModule.ts@6028c2d
   - src/app/shared/navigation/navigation-items.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/navigation/navigation.inteface.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/navigation/navigation.service.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
@@ -35,7 +35,12 @@ Five small files under `src/app/shared/` each look trivial in isolation, but tog
 
 ## `MaterialModule` (`src/app/shared/materialModule.ts`)
 
-Per-component imports (`@angular/material/button`, `…/tabs`, `…/core` for the date tokens, and `@angular/material-moment-adapter`), as required since Material 9 (the single `@angular/material` barrel is removed; the Material 8 migration split it, `materialModule.ts:3-14`). Modules re-exported (lines 16-27): `MatTabsModule, MatCardModule, MatCheckboxModule, MatInputModule, MatSelectModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatDatepickerModule, MatExpansionModule`. Providers (38-42) wire the Moment date adapter for `MatDatepickerModule`: `DateAdapter → MomentDateAdapter`, `MAT_DATE_FORMATS → MAT_MOMENT_DATE_FORMATS`, `MAT_DATE_LOCALE → 'en-GB'`. Imported both by `AppModule` directly (`app.module.ts:13,32`) and via `SharedModule`/individual feature modules (e.g. `faqs-page.module.ts:7,14`, `contact-page.module.ts:11,17`) — i.e. some feature modules import it directly rather than relying on `SharedModule`'s re-export.
+Per-component imports (`@angular/material/button`, `…/tabs` and so on), as required since Material 9 (the single `@angular/material` barrel is removed; the Material 8 migration split it, `materialModule.ts:3-11`). Modules re-exported (lines 13-23): `MatTabsModule, MatCardModule, MatCheckboxModule, MatInputModule, MatSelectModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatExpansionModule`. The module declares **no providers**. Imported both by `AppModule` directly (`app.module.ts:13,32`) and via `SharedModule`/individual feature modules (e.g. `faqs-page.module.ts:7,14`, `contact-page.module.ts:11,17`) — i.e. some feature modules import it directly rather than relying on `SharedModule`'s re-export.
+
+- **MDC components (Angular Material 15).** Theme and override details are in [index.md](./index.md) under the Angular 15 toolchain row. `all-component-themes` and the imports above ship CSS and code for components no template uses.
+- **No date picker.** `MatDatepickerModule`, the `DateAdapter` providers and `@angular/material-moment-adapter` were removed as unused. Adding `mat-datepicker` later needs the module **and** a date adapter; without one it fails at runtime.
+- **`moment` is not in the initial bundle any more, and must not drift back.** Only `+about-page` and `+skills-page` import it, so webpack puts it in a shared lazy chunk (about 391 kB raw, with every locale: 139 `defineLocale` calls). Importing `moment` from anything eagerly loaded moves it back into `main`.
+- **Apparently unused:** as of 2026-12-20 nothing under `src/` uses `MatCheckboxModule`, `MatSelectModule`, `MatDialogModule` or `MatTooltipModule` outside this file.
 
 ## Navigation (`src/app/shared/navigation/`)
 

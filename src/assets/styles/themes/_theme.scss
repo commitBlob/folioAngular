@@ -1,6 +1,8 @@
 @use '@angular/material' as mat;
-@import '@angular/material/_theming';
-// Plus imports for other components in your app.
+
+// Text colours for the palette contrast maps below.
+$black-87-opacity: rgba(black, 0.87);
+$white-87-opacity: rgba(white, 0.87);
 
 // Include the base styles for Angular Material core. We include this here so that you only
 // have to load a single css file for Angular Material in your app.
@@ -82,7 +84,22 @@ $folio-app-accent: mat.define-palette($folio-palette-secondary, A200, A100, A400
 $folio-app-warn: mat.define-palette(mat.$red-palette);
 
 // Create the theme object (a Sass map containing all of the palettes).
-$folio-app-theme: mat.define-light-theme($folio-app-primary, $folio-app-accent, $folio-app-warn);
+$folio-app-theme: mat.define-light-theme((
+  color: (
+    primary: $folio-app-primary,
+    accent: $folio-app-accent,
+    warn: $folio-app-warn,
+  ),
+  // The pre-MDC type scale (no letter spacing), so panels and buttons keep their old metrics.
+  typography: mat.define-typography-config(
+    $subtitle-2: mat.define-typography-level(15px, 24px, 400, $letter-spacing: normal), // panel header
+    $body-1: mat.define-typography-level(16px, 24px, 400, $letter-spacing: normal), // form fields
+    $body-2: mat.define-typography-level(14px, 20px, 400, $letter-spacing: normal), // panel content
+    $button: mat.define-typography-level(14px, 14px, 500, $letter-spacing: normal),
+    $caption: mat.define-typography-level(12px, 20px, 400, $letter-spacing: normal), // hints
+  ),
+  density: 0,
+));
 
 // Include theme styles for core and each component used in your app.
 // Alternatively, you can import and @include the theme mixins for each component

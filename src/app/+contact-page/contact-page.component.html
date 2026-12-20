@@ -30,7 +30,8 @@
     <form (ngSubmit)="submitForm()" [formGroup]="contactForm">
       <div class="form-element">
         <mat-form-field>
-          <input matInput placeholder="Your Name" [type]="'text'" required formControlName="name">
+          <mat-label>Your Name</mat-label>
+          <input matInput [type]="'text'" required formControlName="name">
           <mat-hint class="errors" *ngIf="checkName()">
             Please fill in your name
           </mat-hint>
@@ -38,7 +39,8 @@
       </div>
       <div class="form-element">
         <mat-form-field>
-          <input matInput placeholder="Your Email Address" [type]="'email'" required formControlName="email">
+          <mat-label>Your Email Address</mat-label>
+          <input matInput [type]="'email'" required formControlName="email">
           <mat-hint class="errors" *ngIf="doCheckEmail()">
             {{emailError}}
           </mat-hint>
@@ -46,7 +48,8 @@
       </div>
       <div class="form-element">
         <mat-form-field>
-            <textarea matInput #message placeholder="Your Message" align="start" [type]="'text'" rows="6"
+            <mat-label>Your Message</mat-label>
+            <textarea matInput #message align="start" [type]="'text'" rows="6"
                       formControlName="message" maxlength="500" class="custom-scrollbar" required></textarea>
           <mat-hint class="errors" *ngIf="checkMessage()">
             Please insert your message
