@@ -119,3 +119,9 @@ Anchors re-verified and bumped to `5a1f0f4` (`package.json`, `angular.json`). Ma
 
 Verified: `npm ci`, `npm run lint`, `npm run test:ci` (167/167), `build:prod`, `build:gh-pages`, `tools/visual-regression` against the 14.3 baseline (worst screen 0.022%, contact; all others 0.000%), smoke 6/6, gallery swipe 7/7, the hidden contact form checked by hand. StrykerJS 7.3.0 82.44% before and after. Initial bundle 896.65 kB raw (the date picker removal alone had taken 1.18 MB to 806.89 kB; MDC components and CSS add the difference). `npm audit --omit=dev`: 10 (6 moderate, 4 high).
 
+
+## [2026-12-20] update | Angular 15.2 → 16.2 upgrade (core/CLI 16, Material 16, zone.js 0.13, Node 18.20.8; TypeScript 4.9.5 unchanged)
+
+Anchors re-verified and bumped to `4c42ae8` (`package.json`). angular-eslint 16 removed the `ng-cli-compat` shared configs, so they are copied into `tools/eslint/` (effective rules for TypeScript and HTML files identical). The unused SystemJS typing `src/typings.d.ts` is gone. Material's migrations changed no source. No application code changed. The README's Docker section was removed: there is no Dockerfile.
+
+Verified: `npm run lint`, `npm run test:ci` (167/167; coverage unchanged), `build:prod`, a fresh `npm ci` in a throwaway worktree followed by lint, `test:ci` and `build:gh-pages`, `tools/visual-regression` against the 15.2 baseline (all 22 screens and 8 contact-form states 0.000%, both `ng serve` and the production bundle), smoke 6/6, gallery swipe 7/7. StrykerJS 7.3.0 82.44% before and after. Initial bundle 896.65 kB to 894.73 kB raw (`main` +22 kB, CSS -24 kB). `npm audit --omit=dev`: 10 (6 moderate, 4 high), unchanged. Not yet run on a GitHub runner.

@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 16.20.2 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 15.2 needs `^14.20.0 || ^16.13.0 || >=18.10.0`. Run `nvm use` before installing. The lockfile is v2 (npm 8).
+Node 18.20.8 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 16.2 needs `^16.14.0 || >=18.10.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
 
 ## Commands
 
@@ -24,12 +24,12 @@ npm run build:gh-pages # Production build with --base-href /folioAngular/ (used 
 npm test               # Jest unit tests
 npm run test:watch     # Jest in watch mode
 npm run test:ci        # Jest with coverage (CI mode; thresholds in jest.config.js)
-npm run lint           # ESLint (angular-eslint; .eslintrc.json)
+npm run lint           # ESLint (angular-eslint; .eslintrc.json, shared rules in tools/eslint/)
 ```
 
 ## Architecture
 
-Angular 15.2 portfolio SPA (Ivy renderer, Angular CLI 15.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.9, Angular Material 15 with MDC components). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 16.2 portfolio SPA (Ivy renderer, Angular CLI 16.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.9, Angular Material 16 with MDC components). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 
@@ -62,8 +62,8 @@ Unit tests use Jest (`jest.config.js`, Jest 29 with `jest-preset-angular` 13), b
 
 Single pipeline in `.github/workflows/ci.yml` (push + PR to `master`):
 
-- **lint** and **test** run in parallel on Node 16 (`.nvmrc`).
-- **build** (Node 16) runs `build:gh-pages`, adds `404.html` (copy of `index.html`, the GitHub Pages SPA fallback) and `.nojekyll`, and uploads the Pages artifact.
+- **lint** and **test** run in parallel on Node 18 (`.nvmrc`).
+- **build** (Node 18) runs `build:gh-pages`, adds `404.html` (copy of `index.html`, the GitHub Pages SPA fallback) and `.nojekyll`, and uploads the Pages artifact.
 - **gallery-swipe** serves a `build:prod` bundle and runs `tools/visual-regression/gallery_swipe.py` in the runner's Microsoft Edge (Playwright for Python); **build** and **release** wait for it.
 - **deploy** (master pushes only) publishes to GitHub Pages: <https://commitblob.github.io/folioAngular/>.
 - **release** (master pushes only, Node 22 — semantic-release needs ≥ 20) runs semantic-release via npx (deliberately *not* in devDependencies, to keep the app lockfile free of release tooling). Config in `.releaserc.json`: analyses Conventional Commits (preset `conventionalcommits`, loaded through an extra `-p` package on the `npx` line, plus rules that let `chore(upgrade)` and `chore(deps)` release), then creates a git tag `vX.Y.Z` and publishes a GitHub Release with auto-generated notes via `@semantic-release/github`. After tagging, `@semantic-release/exec` runs `scripts/set-version.js` to stamp the new version into `package.json` and `package-lock.json` (text replace of both version fields, so nothing else in the lockfile changes), and `@semantic-release/git` commits both as `chore(release): X.Y.Z [skip ci]`. `master` is protected (PR + code-owner review), so the job checks out and pushes with the `RELEASE_PAT` secret (an admin token; `enforce_admins` is off) instead of `GITHUB_TOKEN`. Never edit the `version` fields by hand — the release job owns them. Nothing in the app reads the version.
