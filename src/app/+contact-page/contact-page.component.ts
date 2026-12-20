@@ -1,7 +1,7 @@
 // Core
 import { Component, OnDestroy, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { UntypedFormGroup, UntypedFormBuilder, Validators } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
 import { Subscription } from 'rxjs';
 import { debounceTime } from 'rxjs/operators';
@@ -16,7 +16,7 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 })
 export class ContactPageComponent implements OnInit, OnDestroy {
 
-  contactForm: FormGroup;
+  contactForm: UntypedFormGroup;
   pageName = 'Contact Me';
 
   animateMe = false;
@@ -28,7 +28,7 @@ export class ContactPageComponent implements OnInit, OnDestroy {
 
   private emailChangesSubscription: Subscription;
 
-  constructor(private formBuilder: FormBuilder,
+  constructor(private formBuilder: UntypedFormBuilder,
               private contactService: ContactPageService,
               private router: Router,
               private title: Title,

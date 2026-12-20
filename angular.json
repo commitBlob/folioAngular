@@ -25,7 +25,9 @@
             ],
             "scripts": [],
             "allowedCommonJsDependencies": [
-              "hammerjs"
+              "bowser",
+              "hammerjs",
+              "moment"
             ],
             "vendorChunk": true,
             "extractLicenses": false,
@@ -88,7 +90,6 @@
       }
     }
   },
-  "defaultProject": "folioAngular",
   "schematics": {
     "@schematics/angular:component": {
       "prefix": "app",
@@ -99,6 +100,8 @@
     }
   },
   "cli": {
-    "defaultCollection": "@angular-eslint/schematics"
+    "schematicCollections": [
+      "@angular-eslint/schematics"
+    ]
   }
 }
