@@ -17,7 +17,7 @@ npm run test:watch     # Jest in watch mode
 npm run lint           # ESLint
 ```
 
-Node 18.20.8 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 16.2 needs `^16.14.0 || >=18.10.0`). Run `nvm use` before `npm ci`.
+Node 20.20.2 is the pinned toolchain version (see `.nvmrc`; CI uses it too, and Angular CLI 16.2 needs `^16.14.0 || >=18.10.0`). Run `nvm use` before `npm ci`.
 
 ## Releases
 
