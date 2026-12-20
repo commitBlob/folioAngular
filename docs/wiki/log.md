@@ -112,3 +112,10 @@ Verified: `npm run lint`, `npm run test:ci` (167/167; statements 96.49%, branche
 Anchors re-verified and bumped to `6028c2d` (`package.json`, `materialModule.ts`). `MatDatepickerModule`, the three date providers and `@angular/material-moment-adapter` are gone. `moment` left `main` for a lazy chunk shared by about and skills.
 
 Verified: `npm run lint`, `npm run test:ci` (167/167), `build:prod`, and `tools/visual-regression`: all 22 screens 0.000% for both the production and development bundles (the development bundle was built and served statically, not through `ng serve`), smoke 6/6, gallery swipe 7/7. Initial bundle 1.18 MB to 806.89 kB raw (239.58 to 175.19 kB transfer); `main` 991.14 to 593.56 kB. About and skills now fetch a 390.95 kB (62.86 kB transfer) `moment` chunk, so a first visit to `/about`, the default route, transfers about the same as before.
+
+## [2026-12-20] update | Angular 14.3 → 15.2 upgrade (core/CLI 15, Material 15 MDC, TypeScript 4.9.5; Node 16.20.2 unchanged)
+
+Anchors re-verified and bumped to `5a1f0f4` (`package.json`, `angular.json`). Material moved straight to the MDC components: `mat-label` replaces floating placeholders, the theme carries the pre-MDC type scale, contact-form overrides target the MDC DOM, and the deprecated `_theming` import is gone. `tsconfig.json` targets ES2022 with `useDefineForClassFields: false`. Built on top of the date picker removal.
+
+Verified: `npm ci`, `npm run lint`, `npm run test:ci` (167/167), `build:prod`, `build:gh-pages`, `tools/visual-regression` against the 14.3 baseline (worst screen 0.022%, contact; all others 0.000%), smoke 6/6, gallery swipe 7/7, the hidden contact form checked by hand. StrykerJS 7.3.0 82.44% before and after. Initial bundle 896.65 kB raw (the date picker removal alone had taken 1.18 MB to 806.89 kB; MDC components and CSS add the difference). `npm audit --omit=dev`: 10 (6 moderate, 4 high).
+

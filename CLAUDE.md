@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 16.20.2 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 14.2 needs `^14.15.0 || >=16.10.0`. Run `nvm use` before installing. The lockfile is v2 (npm 8).
+Node 16.20.2 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 15.2 needs `^14.20.0 || ^16.13.0 || >=18.10.0`. Run `nvm use` before installing. The lockfile is v2 (npm 8).
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # ESLint (angular-eslint; .eslintrc.json)
 
 ## Architecture
 
-Angular 14.3 portfolio SPA (Ivy renderer, Angular CLI 14.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.6, Angular Material 14). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
+Angular 15.2 portfolio SPA (Ivy renderer, Angular CLI 15.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 4.9, Angular Material 15 with MDC components). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend.
 
 ### Feature modules (`src/app/+*-page/`)
 
