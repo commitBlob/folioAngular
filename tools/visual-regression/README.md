@@ -33,7 +33,7 @@ python -m venv ~/.venvs/folio-vr
 
    This prints the changed-pixel % per screen and writes red-overlay PNGs for anything that differs.
 
-4. **Check the shipped bundle too.** `ng serve` is JIT, but production is AOT with build-optimizer. Run `npm run build:prod`, serve `dist/` with SPA fallback, capture it and diff it against the same baseline:
+4. **Check the shipped bundle too.** `ng serve` is an unoptimised build served by Vite, while production is minified and tree-shaken, so the two can differ. Run `npm run build:prod`, serve `dist/` with SPA fallback, capture it and diff it against the same baseline:
 
    ```bash
    ~/.venvs/folio-vr/Scripts/python tools/visual-regression/spa_serve.py dist 4310

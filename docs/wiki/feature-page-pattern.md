@@ -4,9 +4,9 @@ title: Feature-Page Pattern
 description: The canonical component/module/routes/service shape used by the six lazy-loaded feature pages, and every real deviation from it.
 resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f5591808f3588a37f9ea7c/src/app
 tags: [convention, routing, angular-module, footgun]
-timestamp: 2026-07-08T00:00:00Z
+timestamp: 2026-12-23T00:00:00Z
 anchors:
-  - src/app/+about-page/about-page.component.ts@c6b4c2e
+  - src/app/+about-page/about-page.component.ts@cfe66eb
   - src/app/+about-page/about-page.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/+about-page/about-page.routes.ts@4c781856104a1fcf733fa98c884bf22b02111640
   - src/app/+about-page/about-page.service.ts@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0

@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 22.24.0 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 19.2 needs `^18.19.1 || ^20.11.1 || >=22.0.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
+Node 22.24.0 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 20.3 needs `^20.19.0 || ^22.12.0 || >=24.0.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
 
 ## Commands
 
@@ -29,7 +29,7 @@ npm run lint           # ESLint (angular-eslint; .eslintrc.json, shared rules in
 
 ## Architecture
 
-Angular 19.2 portfolio SPA (Ivy renderer, Angular CLI 19.2 on webpack 5, RxJS 6 without `rxjs-compat`, TypeScript 5.8, Angular Material 19 with MDC components). The app is NgModule-based: every component, directive and pipe declared in a module needs `standalone: false` (the default is standalone from Angular 19; `angular.json` makes `ng generate` add the flag). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend. HTTP is wired with `provideHttpClient()` in `AppModule`: an interceptor must be registered with `withInterceptors(...)`, because a class registered under `HTTP_INTERCEPTORS` is silently ignored.
+Angular 20.3 portfolio SPA (Ivy renderer, Angular CLI 20.3 with the `@angular/build` application builder (esbuild; output in `dist/`), RxJS 6 without `rxjs-compat`, TypeScript 5.8, Angular Material 20 with MDC components). The app is NgModule-based: every component, directive and pipe declared in a module needs `standalone: false` (the default is standalone from Angular 19; `angular.json` makes `ng generate` add the flag). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend. HTTP is wired with `provideHttpClient()` in `AppModule`: an interceptor must be registered with `withInterceptors(...)`, because a class registered under `HTTP_INTERCEPTORS` is silently ignored.
 
 ### Feature modules (`src/app/+*-page/`)
 
