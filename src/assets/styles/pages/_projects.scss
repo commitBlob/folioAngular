@@ -1,3 +1,6 @@
+@use '../base/color' as *;
+@use '../utils/respond' as *;
+
 $full-width: 100%;
 
 .projects-page-wrapper {
@@ -51,6 +54,11 @@ $full-width: 100%;
         }
 
         li {
+          padding: 0;
+          transition: all 0.5s ease-in-out;
+          position: relative;
+          z-index: 1;
+
           @include respond((max: 599px)) {
             width: calc(#{$full-width } / 3);
           }
@@ -62,11 +70,6 @@ $full-width: 100%;
           @include respond((min: 600px)) {
             width: calc(#{$full-width } / 4);
           }
-
-          padding: 0;
-          transition: all 0.5s ease-in-out;
-          position: relative;
-          z-index: 1;
         }
 
         img {

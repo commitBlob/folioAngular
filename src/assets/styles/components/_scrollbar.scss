@@ -1,3 +1,5 @@
+@use '../base/color' as *;
+
 .custom-scrollbar {
   &::-webkit-scrollbar {
     width: .4em;

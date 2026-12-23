@@ -1,3 +1,6 @@
+@use '../base/color' as *;
+@use '../base/typography' as *;
+
 .tag {
 
   &__body-start {

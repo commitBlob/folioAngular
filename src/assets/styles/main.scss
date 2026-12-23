@@ -1,68 +1,68 @@
 /*<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 || Base
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
-@import 'base/color';
-@import 'base/reset';
-@import 'base/typography';
+@use 'base/color';
+@use 'base/reset';
+@use 'base/typography';
 
 /*<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 || Components
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
-@import 'components/burger';
-@import 'components/buttons';
-@import 'components/career-timeline';
-@import 'components/color-change-animation';
-@import 'components/dots-list';
-@import 'components/faqs-block';
-@import 'components/hyperlinks';
-@import 'components/loader';
-@import 'components/navigation';
-@import 'components/position-projects';
-@import 'components/scrollbar';
-@import 'components/send-animation';
-@import 'components/tags';
+@use 'components/burger';
+@use 'components/buttons';
+@use 'components/career-timeline';
+@use 'components/color-change-animation';
+@use 'components/dots-list';
+@use 'components/faqs-block';
+@use 'components/hyperlinks';
+@use 'components/loader';
+@use 'components/navigation';
+@use 'components/position-projects';
+@use 'components/scrollbar';
+@use 'components/send-animation';
+@use 'components/tags';
 
 /*<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 || Layout
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
-@import 'layout/body';
-@import 'layout/footer';
-@import 'layout/grid';
+@use 'layout/body';
+@use 'layout/footer';
+@use 'layout/grid';
 
 /*<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 || Pages
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
-@import 'pages/browser-unsupported';
-@import 'pages/contact';
-@import 'pages/experience';
-@import 'pages/faqs';
-@import 'pages/home';
-@import 'pages/project-details';
-@import 'pages/projects';
-@import 'pages/skills';
+@use 'pages/browser-unsupported';
+@use 'pages/contact';
+@use 'pages/experience';
+@use 'pages/faqs';
+@use 'pages/home';
+@use 'pages/project-details';
+@use 'pages/projects';
+@use 'pages/skills';
 
 /*<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 || Themes
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
-@import 'themes/theme';
+@use 'themes/theme';
 
 /*<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 || Utils
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
-@import 'utils/bounce-out-animation';
-@import 'utils/fade-in-animation';
-@import 'utils/flip-animations';
-@import 'utils/height-respond';
-@import 'utils/pulse-animation';
-@import 'utils/respond';
-@import 'utils/rubber-animation';
-@import 'utils/zoom-in-animation';
+@use 'utils/bounce-out-animation';
+@use 'utils/fade-in-animation';
+@use 'utils/flip-animations';
+@use 'utils/height-respond';
+@use 'utils/pulse-animation';
+@use 'utils/respond';
+@use 'utils/rubber-animation';
+@use 'utils/zoom-in-animation';
 
 /*<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
 || Vendors
 >>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>>*/
-@import 'vendors/fontawesome';
-@import 'vendors/fa-solid';
-@import 'vendors/fa-brands';
-@import 'vendors/fa-regular';
+@use 'vendors/fontawesome';
+@use 'vendors/fa-solid';
+@use 'vendors/fa-brands';
+@use 'vendors/fa-regular';
 

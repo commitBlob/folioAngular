@@ -1,4 +1,5 @@
-@import '../utils/respond';
+@use '../utils/respond' as *;
+@use '../base/color' as *;
 
 .career-timeline {
   margin: 1em 0 0 .5em;

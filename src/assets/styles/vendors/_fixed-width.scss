@@ -1,4 +1,5 @@
 @use "sass:math"; // Dart Sass deprecates "/" for division (removed in 2.0)
+@use 'variables' as *;
 // Fixed Width Icons
 // -------------------------
 .#{$fa-css-prefix}-fw {

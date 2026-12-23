@@ -1,4 +1,6 @@
-@import '../utils/respond';
+@use '../utils/respond' as *;
+@use '../base/color' as *;
+@use '../base/typography' as *;
 
 .about-page-wrapper {
   @include respond((min: 800px)) {

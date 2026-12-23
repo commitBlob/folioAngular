@@ -1,3 +1,5 @@
+@use '../base/color' as *;
+
 body, html {
   background-color: $base-background;
   color: $brand-primary;

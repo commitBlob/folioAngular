@@ -1,3 +1,5 @@
+@use '../base/color' as *;
+
 mat-expansion-panel {
   background-color: $back-vari-1 !important;
   animation-duration: .5s !important;
