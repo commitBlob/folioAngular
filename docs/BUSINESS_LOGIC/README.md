@@ -4,7 +4,7 @@
 |-------|-------|
 | Generated | 2026-12-13 |
 | Model | Claude Sonnet 5.5 |
-| Test suite | Jest unit tests: 25 test files, 167 tests, all passing at the time of the latest update (2026-12-20) |
+| Test suite | Jest unit tests: 25 test files, 167 tests, all passing at the time of the latest update (2026-12-23) |
 | Confidence ceiling | **High** (most behaviour is evidenced by tests; visual-only behaviour such as hover effects is evidenced by code and styles only) |
 
 ## Table of Contents
@@ -202,4 +202,4 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-013 | `.github/workflows/ci.yml:108-128`, `tools/visual-regression/gallery_swipe.py:57-66` | gallery swipe gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 47bc11b -->
+<!-- baseline: b462ee9 -->
