@@ -8,7 +8,7 @@ timestamp: 2026-12-20T00:00:00Z
 anchors:
   - src/app/app.routes.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
   - src/app/animations.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
-  - src/app/app.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/app.component.ts@c6b4c2e
   - src/app/app.component.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.module.ts@2404cec
 ---
@@ -43,7 +43,7 @@ The slide transition between pages is wired across 4 files with no single file s
    ```
    `#route="outlet"` exposes the `RouterOutlet` directive instance (not the `ActivatedRoute`) as `route`, which is what gets passed into `getRouteAnimation`.
 
-3. **`src/app/app.component.ts:29-31`** reads the animation key from the outlet, not from `ActivatedRoute.snapshot.data`:
+3. **`src/app/app.component.ts:30-32`** reads the animation key from the outlet, not from `ActivatedRoute.snapshot.data`:
    ```ts
    getRouteAnimation(outlet) {
      return outlet.activatedRouteData.animation;
@@ -59,7 +59,7 @@ The slide transition between pages is wired across 4 files with no single file s
    - All three `query()` calls use `{optional: true}` so a missing enter/leave element doesn't throw.
    - **Footgun:** both outgoing and incoming views are `position: fixed` simultaneously during the overlap window — any other fixed-position element sharing the viewport can visually collide during the ~600ms transition.
 
-5. **Gating before any of this runs:** `AppComponent` only renders the router-outlet branch if `browserSupported` is true (`app.component.html:1-2`, `*ngIf="!browserSupported else isChromeOrFF"`), set once in the constructor from `BrowserDetectService.chromeOrFirefoxCheck()` (`app.component.ts:17-18`). See [shared-infrastructure.md](./shared-infrastructure.md) for the browser gate itself.
+5. **Gating before any of this runs:** `AppComponent` only renders the router-outlet branch if `browserSupported` is true (`app.component.html:1-2`, `*ngIf="!browserSupported else isChromeOrFF"`), set once in the constructor from `BrowserDetectService.chromeOrFirefoxCheck()` (`app.component.ts:18-19`). See [shared-infrastructure.md](./shared-infrastructure.md) for the browser gate itself.
 
 6. Root wiring: `RouterModule.forRoot(routes)` and `SharedModule.forRoot()` in `AppModule.imports` (`app.module.ts:33-34`); `PageNotFoundModule` (holding `PageNotFoundComponent`) is imported **eagerly**, unlike every lazy feature module (`app.module.ts:15,33`).
 

@@ -8,7 +8,8 @@ import { routerAnimation } from './animations';
 @Component({
   selector: 'app-root',
   templateUrl: './app.component.html',
-  animations: [routerAnimation]
+  animations: [routerAnimation],
+  standalone: false
 })
 export class AppComponent {
   menuOpen = false;

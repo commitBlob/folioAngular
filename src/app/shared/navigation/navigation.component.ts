@@ -7,7 +7,8 @@ import { NavigationService } from './navigation.service';
 
 @Component({
   selector: 'folio-navigation',
-  templateUrl: 'navigation.component.html'
+  templateUrl: 'navigation.component.html',
+  standalone: false
 })
 export class NavigationComponent implements OnInit {
   @Input() menuOpen;

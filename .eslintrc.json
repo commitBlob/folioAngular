@@ -34,6 +34,13 @@
           }
         ],
         "@typescript-eslint/no-inferrable-types": "off",
+        "no-restricted-syntax": [
+          "error",
+          {
+            "selector": "Decorator > CallExpression[callee.name=/^(Component|Directive)$/] > ObjectExpression > Property:matches([key.name='host'], [key.value='host'])",
+            "message": "Use @HostBinding or @HostListener rather than the host metadata property."
+          }
+        ],
         "brace-style": [
           "error",
           "1tbs",

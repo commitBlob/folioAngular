@@ -13,6 +13,7 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 @Component({
   selector: 'folio-contact',
   templateUrl: 'contact-page.component.html',
+  standalone: false
 })
 export class ContactPageComponent implements OnInit, OnDestroy {
 

@@ -1,4 +1,5 @@
-@import '../utils/respond';
+@use '../utils/respond' as *;
+@use '../base/color' as *;
 
 .experience-container {
   margin: 1em;

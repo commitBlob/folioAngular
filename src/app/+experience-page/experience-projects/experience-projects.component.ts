@@ -3,7 +3,8 @@ import { Router } from '@angular/router';
 
 @Component({
   selector: 'position-projects',
-  templateUrl: 'experience-projects.component.html'
+  templateUrl: 'experience-projects.component.html',
+  standalone: false
 })
 export class ExperienceProjectsComponent implements OnInit {
 

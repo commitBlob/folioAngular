@@ -107,80 +107,80 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 
 | Rule ID | File(s) | Key lines / evidence |
 |---|---|---|
-| PROF-BR-001 | `src/app/+about-page/about-page.component.ts:99-101`, `src/app/+about-page/about-page.component.html:10-16` | age counted from a fixed birth date; headline shows name, age and job title |
-| PROF-BR-002 | `src/app/+about-page/about-page.component.html:13-13`, `src/app/+about-page/about-page.component.html:17-28`, `src/app/+about-page/about-page.component.ts:38-44` | two pictures; hover on name toggles the back picture; test bounceImage toggles… |
-| PROF-BR-003 | `src/app/+about-page/about-page.component.ts:50-62`, `src/app/+about-page/about-page.component.html:17-17`, `src/app/+about-page/about-page.component.html:30-30` | pictures and icons wait for both loads |
+| PROF-BR-001 | `src/app/+about-page/about-page.component.ts:100-102`, `src/app/+about-page/about-page.component.html:10-16` | age counted from a fixed birth date; headline shows name, age and job title |
+| PROF-BR-002 | `src/app/+about-page/about-page.component.html:13-13`, `src/app/+about-page/about-page.component.html:17-28`, `src/app/+about-page/about-page.component.ts:39-45` | two pictures; hover on name toggles the back picture; test bounceImage toggles… |
+| PROF-BR-003 | `src/app/+about-page/about-page.component.ts:51-63`, `src/app/+about-page/about-page.component.html:17-17`, `src/app/+about-page/about-page.component.html:30-30` | pictures and icons wait for both loads |
 | PROF-BR-004 | `src/app/+about-page/about-page.component.html:30-42`, `src/assets/data/projectdissimilar/social_icons.json:1-26` | one list of four icons |
 | PROF-BR-005 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:184-187` | only the CV has download |
 | PROF-BR-006 | `src/app/+about-page/about-page.component.html:36-36`, `src/app/+about-page/about-page.component.spec.ts:203-210` | new tab, no opener |
 | PROF-BR-007 | `src/app/+about-page/about-page.component.html:35-37`, `src/app/+about-page/about-page.component.spec.ts:212-218` | accessible names |
 | PROF-BR-008 | `src/app/+about-page/about-page.component.html:43-49` | four shortcut buttons |
-| PROF-BR-009 | `src/app/+about-page/about-page.component.ts:72-97` | sharing tags set on this page only |
-| PROF-EC-001 | `src/app/+about-page/about-page.component.ts:64-70`, `src/app/+about-page/about-page.component.html:34-38`, `src/app/+about-page/about-page.component.spec.ts:80-91`, `src/app/+about-page/about-page.component.spec.ts:220-226` | unknown type: no link, console error |
+| PROF-BR-009 | `src/app/+about-page/about-page.component.ts:73-98` | sharing tags set on this page only |
+| PROF-EC-001 | `src/app/+about-page/about-page.component.ts:65-71`, `src/app/+about-page/about-page.component.html:34-38`, `src/app/+about-page/about-page.component.spec.ts:80-91`, `src/app/+about-page/about-page.component.spec.ts:220-226` | unknown type: no link, console error |
 | PROF-EC-002 | `src/app/+about-page/social-icon.ts:1-6`, `src/assets/data/projectdissimilar/social_icons.json:20-25`, `src/app/+about-page/about-page.component.spec.ts:195-201` | CV path relative to site base |
-| PROF-EC-003 | `src/app/+about-page/about-page.component.ts:53-61`, `src/app/shared/http/handle-http-error.ts:8-13` | no error handler on the load |
+| PROF-EC-003 | `src/app/+about-page/about-page.component.ts:54-62`, `src/app/shared/http/handle-http-error.ts:8-13` | no error handler on the load |
 | CONT-BR-001 | `src/app/+contact-page/contact-page.component.html:5-18` | unavailable message with LinkedIn and email |
-| CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:100-104`, `src/app/+contact-page/contact-page.component.spec.ts:50-54` | three required fields |
-| CONT-BR-003 | `src/app/+contact-page/contact-page.component.ts:47-65`, `src/app/+contact-page/contact-page.component.spec.ts:89-109` | email messages |
-| CONT-BR-004 | `src/app/+contact-page/contact-page.component.ts:106-109`, `src/app/+contact-page/contact-page.component.spec.ts:151-164` | 800 ms wait (debounce test) |
-| CONT-BR-005 | `src/app/+contact-page/contact-page.component.ts:43-45`, `src/app/+contact-page/contact-page.component.ts:67-69`, `src/app/+contact-page/contact-page.component.html:35-37`, `src/app/+contact-page/contact-page.component.html:54-56` | errors after touch |
+| CONT-BR-002 | `src/app/+contact-page/contact-page.component.ts:101-105`, `src/app/+contact-page/contact-page.component.spec.ts:50-54` | three required fields |
+| CONT-BR-003 | `src/app/+contact-page/contact-page.component.ts:48-66`, `src/app/+contact-page/contact-page.component.spec.ts:89-109` | email messages |
+| CONT-BR-004 | `src/app/+contact-page/contact-page.component.ts:107-110`, `src/app/+contact-page/contact-page.component.spec.ts:151-164` | 800 ms wait (debounce test) |
+| CONT-BR-005 | `src/app/+contact-page/contact-page.component.ts:44-46`, `src/app/+contact-page/contact-page.component.ts:68-70`, `src/app/+contact-page/contact-page.component.html:35-37`, `src/app/+contact-page/contact-page.component.html:54-56` | errors after touch |
 | CONT-BR-006 | `src/app/+contact-page/contact-page.component.html:52-57` | 500 character limit and counter |
-| CONT-BR-007 | `src/app/+contact-page/contact-page.component.ts:71-92`, `src/app/+contact-page/contact-page.component.html:61-63` | send disabled until valid |
-| CONT-BR-008 | `src/app/+contact-page/contact-page.component.ts:79-90`, `src/app/+contact-page/contact-page.component.html:20-28` | animation then response screen |
-| CONT-BR-009 | `src/app/+contact-page/contact-page.component.ts:94-96` | back to About |
+| CONT-BR-007 | `src/app/+contact-page/contact-page.component.ts:72-93`, `src/app/+contact-page/contact-page.component.html:61-63` | send disabled until valid |
+| CONT-BR-008 | `src/app/+contact-page/contact-page.component.ts:80-91`, `src/app/+contact-page/contact-page.component.html:20-28` | animation then response screen |
+| CONT-BR-009 | `src/app/+contact-page/contact-page.component.ts:95-97` | back to About |
 | CONT-EC-001 | `src/app/+contact-page/contact-page.service.ts:7-9`, `src/app/+contact-page/contact-page.component.html:6-6`, `src/app/+contact-page/contact-page.component.html:22-22` | send returns nothing; response screen reads it |
-| CONT-EC-002 | `src/app/+contact-page/contact-page.component.ts:86-89` | error shown as a response screen |
-| CONT-LH-001 | `src/app/+contact-page/contact-page.component.ts:29-29`, `src/app/+contact-page/contact-page.component.html:5-28`, `src/app/+contact-page/contact-page.service.ts:7-9` | fixed switch true |
+| CONT-EC-002 | `src/app/+contact-page/contact-page.component.ts:87-90` | error shown as a response screen |
+| CONT-LH-001 | `src/app/+contact-page/contact-page.component.ts:30-30`, `src/app/+contact-page/contact-page.component.html:5-28`, `src/app/+contact-page/contact-page.service.ts:7-9` | fixed switch true |
 | EXPR-BR-001 | `src/app/+experience-page/experience-page.component.html:8-11`, `src/assets/data/projectdissimilar/positions.json` | data order, newest first |
-| EXPR-BR-002 | `src/app/+experience-page/experience-page.component.ts:36-38`, `src/app/+experience-page/experience-page.component.spec.ts` | Present suffix (generatePeriod) |
+| EXPR-BR-002 | `src/app/+experience-page/experience-page.component.ts:37-39`, `src/app/+experience-page/experience-page.component.spec.ts` | Present suffix (generatePeriod) |
 | EXPR-BR-003 | `src/app/+experience-page/experience-page.component.html:24-32` | expandable description |
 | EXPR-BR-004 | `src/app/+experience-page/experience-page.component.html:33-42`, `src/app/+experience-page/career-timeline/career-timeline.component.html:1-15` | timeline content |
-| EXPR-BR-005 | `src/app/+experience-page/career-timeline/career-timeline.component.ts:19-21`, `src/app/+experience-page/career-timeline/career-timeline.component.spec.ts` | "here" marker |
-| EXPR-BR-006 | `src/app/+experience-page/experience-page.component.ts:44-51`, `src/app/+experience-page/experience-page.component.spec.ts:74-94` | jump to card |
-| EXPR-BR-007 | `src/app/+experience-page/experience-projects/experience-projects.component.ts:23-41`, `src/app/+experience-page/experience-projects/experience-projects.component.html:1-6` | related projects |
+| EXPR-BR-005 | `src/app/+experience-page/career-timeline/career-timeline.component.ts:20-22`, `src/app/+experience-page/career-timeline/career-timeline.component.spec.ts` | "here" marker |
+| EXPR-BR-006 | `src/app/+experience-page/experience-page.component.ts:45-52`, `src/app/+experience-page/experience-page.component.spec.ts:74-94` | jump to card |
+| EXPR-BR-007 | `src/app/+experience-page/experience-projects/experience-projects.component.ts:24-42`, `src/app/+experience-page/experience-projects/experience-projects.component.html:1-6` | related projects |
 | EXPR-BR-008 | `src/app/+experience-page/experience-page.component.html:48-66`, `src/assets/data/projectdissimilar/education.json` | education list |
 | EXPR-BR-009 | `src/assets/data/projectdissimilar/positions.json`, `src/assets/data/projectdissimilar/career_progression.json` | "via Version 1" naming |
-| EXPR-EC-001 | `src/app/+experience-page/experience-page.component.ts:40-42`, `src/app/+experience-page/experience-page.component.spec.ts:60-72` | exact name match |
-| EXPR-EC-002 | `src/app/+experience-page/experience-projects/experience-projects.component.ts:27-31`, `src/assets/data/projectdissimilar/projects.json` | inactive included |
-| EXPR-EC-003 | `src/app/+experience-page/experience-projects/experience-projects.component.ts:27-31`, `src/assets/data/projectdissimilar/projects.json` | personal has no card |
-| EXPR-EC-004 | `src/app/+experience-page/experience-page.component.ts:55-65` | all four loads needed |
-| EXPR-LH-001 | `src/app/+experience-page/experience-page.component.ts:21-21`, `src/app/+experience-page/experience-page.component.ts:25-25`, `src/app/+experience-page/experience-page.component.html:11-11`, `src/app/+experience-page/experience-page.component.spec.ts:74-94` | highlight never set; no style |
-| EXPR-LH-002 | `src/app/+experience-page/experience-page.service.ts:14-19`, `src/app/+experience-page/experience-page.component.ts:61-61` | wrapper object |
+| EXPR-EC-001 | `src/app/+experience-page/experience-page.component.ts:41-43`, `src/app/+experience-page/experience-page.component.spec.ts:60-72` | exact name match |
+| EXPR-EC-002 | `src/app/+experience-page/experience-projects/experience-projects.component.ts:28-32`, `src/assets/data/projectdissimilar/projects.json` | inactive included |
+| EXPR-EC-003 | `src/app/+experience-page/experience-projects/experience-projects.component.ts:28-32`, `src/assets/data/projectdissimilar/projects.json` | personal has no card |
+| EXPR-EC-004 | `src/app/+experience-page/experience-page.component.ts:56-66` | all four loads needed |
+| EXPR-LH-001 | `src/app/+experience-page/experience-page.component.ts:22-22`, `src/app/+experience-page/experience-page.component.ts:26-26`, `src/app/+experience-page/experience-page.component.html:11-11`, `src/app/+experience-page/experience-page.component.spec.ts:74-94` | highlight never set; no style |
+| EXPR-LH-002 | `src/app/+experience-page/experience-page.service.ts:14-19`, `src/app/+experience-page/experience-page.component.ts:62-62` | wrapper object |
 | FAQS-BR-001 | `src/app/+faqs-page/faqs-block.component.html:9-18` | numbered accordion |
 | FAQS-BR-002 | `src/app/+faqs-page/faqs-block.component.html:16-16` | answers keep formatting |
-| FAQS-BR-003 | `src/app/+faqs-page/faqs-block.component.ts:26-30`, `src/app/+faqs-page/faqs-block.component.spec.ts` | back one step (navigateBack) |
+| FAQS-BR-003 | `src/app/+faqs-page/faqs-block.component.ts:27-31`, `src/app/+faqs-page/faqs-block.component.spec.ts` | back one step (navigateBack) |
 | FAQS-EC-001 | `src/app/shared/navigation/navigation-items.ts:3-30`, `src/app/app.routes.ts:40-43` | not in menu; no animation key |
-| FAQS-EC-002 | `src/app/+faqs-page/faqs-block.component.ts:32-38`, `src/assets/data/projectdissimilar/faqs_list.json` | flags never read |
-| FAQS-LH-001 | `src/app/+faqs-page/faqs-block.component.ts:34-37`, `src/app/+faqs-page/faqs-block.component.spec.ts` | 500 ms pause (fakeAsync test) |
-| FAQS-LH-002 | `src/app/+faqs-page/faqs-block.component.ts:26-30` | list cleared before leaving |
-| PORT-BR-001 | `src/app/+portfolio-page/portfolio-page.component.ts:19-21`, `src/app/+portfolio-page/portfolio-page.component.spec.ts` | active only (activeProjects, "does not render inactive") |
-| PORT-BR-002 | `src/app/+portfolio-page/portfolio-page.component.html:11-25`, `src/app/+portfolio-page/portfolio-page.component.ts:34-36` | tile behaviour |
+| FAQS-EC-002 | `src/app/+faqs-page/faqs-block.component.ts:33-39`, `src/assets/data/projectdissimilar/faqs_list.json` | flags never read |
+| FAQS-LH-001 | `src/app/+faqs-page/faqs-block.component.ts:35-38`, `src/app/+faqs-page/faqs-block.component.spec.ts` | 500 ms pause (fakeAsync test) |
+| FAQS-LH-002 | `src/app/+faqs-page/faqs-block.component.ts:27-31` | list cleared before leaving |
+| PORT-BR-001 | `src/app/+portfolio-page/portfolio-page.component.ts:20-22`, `src/app/+portfolio-page/portfolio-page.component.spec.ts` | active only (activeProjects, "does not render inactive") |
+| PORT-BR-002 | `src/app/+portfolio-page/portfolio-page.component.html:11-25`, `src/app/+portfolio-page/portfolio-page.component.ts:35-37` | tile behaviour |
 | PORT-BR-003 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/+portfolio-page/project-details/project-details.service.spec.ts:41-52` | matched by id |
-| PORT-BR-004 | `src/app/+portfolio-page/project-details/project-details.component.ts:33-72`, `src/app/+portfolio-page/project-details/project-details.component.ts:110-121`, `src/app/+portfolio-page/project-details/project-details.component.html:15-19` | gallery with wrap-around |
-| PORT-BR-005 | `src/app/+portfolio-page/project-details/project-details.component.ts:74-83` | swipe direction |
-| PORT-BR-006 | `src/app/+portfolio-page/project-details/project-details.component.ts:85-98` | arrow keys |
+| PORT-BR-004 | `src/app/+portfolio-page/project-details/project-details.component.ts:34-73`, `src/app/+portfolio-page/project-details/project-details.component.ts:111-122`, `src/app/+portfolio-page/project-details/project-details.component.html:15-19` | gallery with wrap-around |
+| PORT-BR-005 | `src/app/+portfolio-page/project-details/project-details.component.ts:75-84` | swipe direction |
+| PORT-BR-006 | `src/app/+portfolio-page/project-details/project-details.component.ts:86-99` | arrow keys |
 | PORT-BR-007 | `src/app/+portfolio-page/project-details/project-details.component.html:20-24` | hint with 2 or more images |
-| PORT-BR-008 | `src/app/+portfolio-page/project-details/project-details.component.ts:100-104`, `src/app/+portfolio-page/project-details/project-details.component.html:44-57` | stack icons |
+| PORT-BR-008 | `src/app/+portfolio-page/project-details/project-details.component.ts:101-105`, `src/app/+portfolio-page/project-details/project-details.component.html:44-57` | stack icons |
 | PORT-BR-009 | `src/app/+portfolio-page/project-details/project-details.component.html:61-66`, `src/assets/data/projectdissimilar/project_details.json` | link only if present |
-| PORT-BR-010 | `src/app/+portfolio-page/project-details/project-details.component.ts:106-108` | back in history |
-| PORT-EC-001 | `src/app/+portfolio-page/project-details/project-details.component.ts:110-121`, `src/app/+portfolio-page/project-details/project-details.component.html:6-6` | unknown id shows empty page |
+| PORT-BR-010 | `src/app/+portfolio-page/project-details/project-details.component.ts:107-109` | back in history |
+| PORT-EC-001 | `src/app/+portfolio-page/project-details/project-details.component.ts:111-122`, `src/app/+portfolio-page/project-details/project-details.component.html:6-6` | unknown id shows empty page |
 | PORT-EC-002 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/app.routes.ts:44-48` | no active check |
 | PORT-EC-003 | `src/assets/data/projectdissimilar/projects.json`, `src/assets/data/projectdissimilar/project_details.json` | flags disagree for 9, 10, 11 |
-| SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:31-35`, `src/app/+skills-page/skills-page.component.html:6-35` | icon type grouping and order |
+| SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:32-36`, `src/app/+skills-page/skills-page.component.html:6-35` | icon type grouping and order |
 | SKIL-BR-002 | `src/app/+skills-page/skills-page.component.html:7-13`, `src/app/+skills-page/skills-page.component.html:22-28`, `src/assets/data/projectdissimilar/skills_list.json` | live date versus stored months |
-| SKIL-BR-003 | `src/app/+skills-page/skills-page.component.ts:37-62`, `src/app/+skills-page/skills-page.component.spec.ts` | label wording (convertMonths, calculateExperience) |
-| SKIL-BR-004 | `src/assets/styles/pages/_skills.scss:38-44`, `src/assets/styles/pages/_skills.scss:67-74` | shown on hover only |
+| SKIL-BR-003 | `src/app/+skills-page/skills-page.component.ts:38-63`, `src/app/+skills-page/skills-page.component.spec.ts` | label wording (convertMonths, calculateExperience) |
+| SKIL-BR-004 | `src/assets/styles/pages/_skills.scss:40-46`, `src/assets/styles/pages/_skills.scss:69-76` | shown on hover only |
 | SKIL-BR-005 | `src/app/+skills-page/skills-page.component.html:3-3`, `src/assets/data/projectdissimilar/skills_content.json` | intro text |
-| SKIL-EC-001 | `src/app/+skills-page/skills-page.component.ts:45-45`, `src/app/+skills-page/skills-page.component.ts:59-59` | decimal versus whole years |
+| SKIL-EC-001 | `src/app/+skills-page/skills-page.component.ts:46-46`, `src/app/+skills-page/skills-page.component.ts:60-60` | decimal versus whole years |
 | SKIL-EC-002 | `src/assets/data/projectdissimilar/skills_list.json`, `src/app/+skills-page/skills-page.component.html:11-13` | retired figure is stored |
 | SITE-BR-001 | `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/app/app.component.html:1-1`, `src/app/shared/browser-unsupported/browser-unsupported.component.html:1-9` | allowlist |
 | SITE-BR-002 | `src/app/app.routes.ts:9-14` | root to About |
 | SITE-BR-003 | `src/app/shared/navigation/navigation-items.ts:3-30`, `src/app/shared/navigation/navigation.component.html:3-10` | menu items |
-| SITE-BR-004 | `src/app/shared/navigation/navigation.component.ts:22-25`, `src/app/app.component.ts:21-27`, `src/app/app.component.html:5-7` | menu state |
-| SITE-BR-005 | `src/app/animations.ts:9-41`, `src/app/app.component.html:10-11`, `src/app/app.component.ts:29-31` | page transitions |
-| SITE-BR-006 | `src/app/app.routes.ts:49-52`, `src/app/404-page/page-not-found.component.html:1-3`, `src/app/404-page/page-not-found.component.ts:12-14` | 404 page |
+| SITE-BR-004 | `src/app/shared/navigation/navigation.component.ts:23-26`, `src/app/app.component.ts:22-28`, `src/app/app.component.html:5-7` | menu state |
+| SITE-BR-005 | `src/app/animations.ts:9-41`, `src/app/app.component.html:10-11`, `src/app/app.component.ts:30-32` | page transitions |
+| SITE-BR-006 | `src/app/app.routes.ts:49-52`, `src/app/404-page/page-not-found.component.html:1-3`, `src/app/404-page/page-not-found.component.ts:13-15` | 404 page |
 | SITE-BR-007 | `src/app/shared/meta-tags/meta-tags.service.ts:14-16`, `src/app/shared/profile/profile.ts:1-7` | title format |
-| SITE-BR-008 | `src/app/shared/meta-tags/meta-tags.service.ts:18-22`, `src/app/+contact-page/contact-page.component.ts:118-122`, `src/app/+skills-page/skills-page.component.ts:75-79` | descriptions |
+| SITE-BR-008 | `src/app/shared/meta-tags/meta-tags.service.ts:18-22`, `src/app/+contact-page/contact-page.component.ts:119-123`, `src/app/+skills-page/skills-page.component.ts:76-80` | descriptions |
 | SITE-BR-009 | `src/app/shared/profile/profile.ts:1-7`, `src/app/shared/meta-tags/meta-tags.service.ts:10-12` | one shared source |
 | SITE-BR-010 | `src/app/+about-page/about-page.service.ts:15-21`, `src/app/+skills-page/skills-page.service.ts:17-23` | static files only |
 | SITE-EC-001 | `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `tools/visual-regression/README.md:5-5` | Edge blocked |
@@ -202,4 +202,4 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-013 | `.github/workflows/ci.yml:108-128`, `tools/visual-regression/gallery_swipe.py:57-66` | gallery swipe gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 05d0151 -->
+<!-- baseline: 47bc11b -->

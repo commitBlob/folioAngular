@@ -1,3 +1,5 @@
+@use '../base/color' as *;
+
 @keyframes bounce-out {
   0% {
     box-shadow: 0 0 0 0.2em $neon-pink;

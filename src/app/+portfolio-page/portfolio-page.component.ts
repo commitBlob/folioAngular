@@ -9,7 +9,8 @@ import { PortfolioPageService } from './portfolio-page.service';
 
 @Component({
   selector: 'folio-portfolio',
-  templateUrl: 'portfolio-page.component.html'
+  templateUrl: 'portfolio-page.component.html',
+  standalone: false
 })
 export class PortfolioPageComponent implements OnInit {
 

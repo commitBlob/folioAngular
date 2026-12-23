@@ -14,7 +14,7 @@ anchors:
   - src/app/shared/navigation/navigation.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/browser-detect/browser-detect.service.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/meta-tags/meta-tags.service.ts@230150e
-  - src/app/app.component.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/app.component.ts@c6b4c2e
   - src/app/app.component.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/profile/profile.ts@73eaf99e33f220552a4eb003b02186ded2c33715
 ---
@@ -37,7 +37,7 @@ Five small files under `src/app/shared/` each look trivial in isolation, but tog
 
 Per-component imports (`@angular/material/button`, `…/tabs` and so on), as required since Material 9 (the single `@angular/material` barrel is removed; the Material 8 migration split it, `materialModule.ts:3-11`). Modules re-exported (lines 13-23): `MatTabsModule, MatCardModule, MatCheckboxModule, MatInputModule, MatSelectModule, MatButtonModule, MatDialogModule, MatTooltipModule, MatExpansionModule`. The module declares **no providers**. Imported both by `AppModule` directly (`app.module.ts:13,32`) and via `SharedModule`/individual feature modules (e.g. `faqs-page.module.ts:7,14`, `contact-page.module.ts:11,17`) — i.e. some feature modules import it directly rather than relying on `SharedModule`'s re-export.
 
-- **MDC components (Angular Material 18).** Theme and override details are in [index.md](./index.md) under the Angular 18 toolchain row. `all-component-themes` and the imports above ship CSS and code for components no template uses.
+- **MDC components (Angular Material 19).** Theme and override details are in [index.md](./index.md) under the Angular 19 toolchain row. `all-component-themes` and the imports above ship CSS and code for components no template uses.
 - **No date picker.** `MatDatepickerModule`, the `DateAdapter` providers and `@angular/material-moment-adapter` were removed as unused. Adding `mat-datepicker` later needs the module **and** a date adapter; without one it fails at runtime.
 - **`moment` is not in the initial bundle any more, and must not drift back.** Only `+about-page` and `+skills-page` import it, so webpack puts it in a shared lazy chunk (about 391 kB raw, with every locale: 139 `defineLocale` calls). Importing `moment` from anything eagerly loaded moves it back into `main`.
 - **Apparently unused:** as of 2026-12-20 nothing under `src/` uses `MatCheckboxModule`, `MatSelectModule`, `MatDialogModule` or `MatTooltipModule` outside this file.
@@ -52,7 +52,7 @@ Per-component imports (`@angular/material/button`, `…/tabs` and so on), as req
 ## Browser gate
 
 - `BrowserDetectService.chromeOrFirefoxCheck()` (`browser-detect.service.ts:8-13`) uses **Bowser 2.x**: `Bowser.getParser(window.navigator.userAgent).getBrowserName()`, then `return (browserName === 'Chrome' || browserName === 'Firefox')`. This is **string equality against Bowser's canonical browser name**, not a user-agent regex — any browser Bowser doesn't label exactly `'Chrome'` or `'Firefox'` (Edge, Safari, Chromium-based forks, etc.) fails the check.
-- Consumed once, in `AppComponent`'s constructor: `this.browserSupported = browserService.chromeOrFirefoxCheck();` (`app.component.ts:17-18`) — computed once at app bootstrap, not reactive to anything.
+- Consumed once, in `AppComponent`'s constructor: `this.browserSupported = browserService.chromeOrFirefoxCheck();` (`app.component.ts:18-19`) — computed once at app bootstrap, not reactive to anything.
 - Template gate: `app.component.html:1-2` — `<app-browser-unsupported *ngIf="!browserSupported else isChromeOrFF">`, with the entire real UI (nav, burger menu, animated router-outlet) inside the `#isChromeOrFF` `ng-template`. Failing the check means `BrowserUnsupportedComponent` renders and nothing else in the app tree ever mounts (no router, no nav).
 
 ## `profile` constant (`src/app/shared/profile/profile.ts`)

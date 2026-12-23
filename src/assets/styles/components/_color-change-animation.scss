@@ -1,3 +1,5 @@
+@use '../base/color' as *;
+
 @keyframes colorChange {
   0% {
     color: $neon-green;

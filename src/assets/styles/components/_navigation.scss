@@ -1,4 +1,5 @@
-@import '../utils/height-respond';
+@use '../utils/height-respond' as *;
+@use '../base/color' as *;
 
 .navigation-wrapper {
   height: 100%;

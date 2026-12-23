@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio Angular 19 Stack</title>
+<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 18.2 to 19.2 upgrade. Shows the change in the standalone default, a lint rule that moved, the version table, bundle sizes, the evidence that the site looks and behaves the same, and open risks. An engineering reference sheet with teal marking what changed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. Three gates before and after, a JavaScript-size figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  html { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.bars svg { min-width: 640px; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.bad { fill: var(--warn-soft); stroke: var(--warn); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .v.bad { fill: var(--warn); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .seg-main { fill: var(--muted); }
+  .seg-poly { fill: var(--accent); }
+  .seg-other { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+  .barlabel { font: 600 13px var(--font-body); fill: var(--fg); }
+  .barvalue { font: 500 12px var(--font-mono); fill: var(--fg); }
+  .barnote { font: 400 11.5px var(--font-body); fill: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+  .swatch.bad { border: 1.5px solid var(--warn); background: var(--warn-soft); }
+  .swatch.main { border: 0; background: var(--muted); }
+  .swatch.poly { border: 0; background: var(--accent); }
+  .swatch.other { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 18.2 to 19.2</p>
+    <h1>Same structure and screens; NgModule declarations now say so.</h1>
+    <p class="lede">Angular 19 makes components, directives and pipes standalone unless told otherwise, so each one declared in a module now carries <code>standalone: false</code>. The builder, routes, tests, CI and Node are as before.</p>
+    <ul class="verdict">
+      <li><b>0.000%</b> change on 22 screens, a 28-stop walk and the contact form</li>
+      <li><b>167/167</b> unit tests</li>
+      <li><b>82.44%</b> mutation score, unchanged</li>
+      <li><b>961 → 972 kB</b> start-up bundle</li>
+    </ul>
+  </header>
+
+  <section>
+    <h2>The standalone default</h2>
+    <figure>
+      <div class="diagram wide"><svg viewBox="0 0 880 218" role="img" aria-label="Before, thirteen declarations had no flag and were NgModule declarations by default. After, they carry standalone false. Feature modules and lazy routes are unchanged."><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text class="rowlabel" x="10" y="24">Before · 18.2</text><rect class="box old" x="10" y="34" width="260" height="68" rx="4"/><text class="t" x="140" y="58" text-anchor="middle">13 declarations</text><text class="v" x="140" y="76" text-anchor="middle">no flag</text><text class="v" x="140" y="92" text-anchor="middle">default: NgModule</text><text class="rowlabel" x="10" y="132">After · 19.2</text><rect class="box chg" x="10" y="142" width="260" height="68" rx="4"/><text class="t" x="140" y="166" text-anchor="middle">13 declarations</text><text class="v chg" x="140" y="184" text-anchor="middle">standalone: false</text><text class="v chg" x="140" y="200" text-anchor="middle">default is now standalone</text><line x1="270" y1="68" x2="348" y2="112" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><line x1="270" y1="176" x2="348" y2="132" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box same" x="350" y="88" width="200" height="68" rx="4"/><text class="t" x="450" y="112" text-anchor="middle">Feature modules</text><text class="v" x="450" y="130" text-anchor="middle">same declarations</text><line x1="550" y1="122" x2="628" y2="122" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box same" x="630" y="88" width="240" height="68" rx="4"/><text class="t" x="750" y="112" text-anchor="middle">Lazy routes</text><text class="v" x="750" y="130" text-anchor="middle">same chunks and paths</text></svg></div>
+      <div class="legend"><span><i class="swatch"></i>changed</span><span><i class="swatch old"></i>replaced</span><span><i class="swatch same"></i>unchanged</span></div>
+      <figcaption>A new component added to a module needs the flag too. <code>angular.json</code> now makes <code>ng generate</code> add it for components, directives and pipes.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2>A lint rule that moved</h2>
+    <figure>
+      <div class="diagram wide"><svg viewBox="0 0 880 100" role="img" aria-label="The copied lint preset used a rule banning host metadata. angular-eslint 19 removed it, so the same ban is now a no-restricted-syntax rule in .eslintrc.json."><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect class="box old" x="10" y="16" width="260" height="68" rx="4"/><text class="t" x="140" y="40" text-anchor="middle">ng-cli-compat preset</text><text class="v" x="140" y="58" text-anchor="middle">no-host-metadata-property</text><line x1="270" y1="50" x2="318" y2="50" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="320" y="16" width="230" height="68" rx="4"/><text class="t" x="435" y="40" text-anchor="middle">angular-eslint 19</text><text class="v chg" x="435" y="58" text-anchor="middle">rule removed</text><line x1="550" y1="50" x2="598" y2="50" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="600" y="16" width="270" height="68" rx="4"/><text class="t" x="735" y="40" text-anchor="middle">.eslintrc.json</text><text class="v chg" x="735" y="58" text-anchor="middle">no-restricted-syntax</text></svg></div>
+      <figcaption>The ban is unchanged and was checked with a throwaway component and directive. The other 100 TypeScript rules and 3 template rules resolve as before.</figcaption>
+    </figure>
+    <p>Two style changes: Material 19 replaces <code>mat.core()</code> with <code>mat.elevation-classes()</code> and <code>mat.app-background()</code>, and the stylesheets moved from <code>@import</code> to Sass modules, which clears the deprecation warnings. The production CSS is byte-identical across the module move.</p>
+  </section>
+
+  <section>
+    <h2>Versions</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Package</th><th class="num">Before</th><th class="num">After</th><th>Why</th></tr></thead>
+        <tbody><tr><td>@angular/* (core, router, forms, …)</td><td class="num">18.2.14</td><td class="num up">19.2.25</td><td>Target</td></tr><tr><td>@angular/cli, build-angular</td><td class="num">18.2.21</td><td class="num up">19.2.27</td><td>Target</td></tr><tr><td>Material, CDK</td><td class="num">18.2.14</td><td class="num up">19.2.19</td><td>Latest 19.x</td></tr><tr><td>TypeScript</td><td class="num">5.4.5</td><td class="num up">5.8.3</td><td>19 needs 5.5 or later</td></tr><tr><td>zone.js</td><td class="num">0.14.10</td><td class="num up">0.15.1</td><td>Peer range of 19</td></tr><tr><td>angular-eslint</td><td class="num">18.4.3</td><td class="num up">19.8.1</td><td>Follows Angular</td></tr><tr><td>sass</td><td class="num">1.77</td><td class="num up">1.85</td><td>Pulled by build-angular</td></tr><tr class="same"><td>Node · jest-preset-angular · RxJS</td><td class="num">22.24.0 · 14.6.2 · 6.6.7</td><td class="num">unchanged</td><td>Inside the new ranges</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Bundle</h2>
+    <div class="scroll">
+      <table>
+        <thead><tr><th>Production build</th><th class="num">Before</th><th class="num">After</th></tr></thead>
+        <tbody><tr><td>main</td><td class="num">728.30 kB</td><td class="num">740.40 kB</td></tr><tr><td>styles</td><td class="num">195.00 kB</td><td class="num">194.28 kB</td></tr><tr><td>polyfills</td><td class="num">34.84 kB</td><td class="num">34.88 kB</td></tr><tr><td>Start-up total, raw</td><td class="num">961.16 kB</td><td class="num">972.41 kB</td></tr><tr><td>Start-up total, estimated transfer</td><td class="num">200.68 kB</td><td class="num">203.83 kB</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the 18.2 baseline, desktop and mobile, for both the dev server and the production bundle: 0.000% everywhere.</li>
+      <li>Smoke checks pass; gallery swipe 7 of 7; the production console is clean on every route.</li>
+      <li>A clean install followed by lint, tests and the GitHub Pages build passes. It has not yet run on a GitHub runner.</li>
+      <li>StrykerJS 7.3.0: 385 of 467 mutants killed before and after.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 19 is past end of life.</b> <code>npm audit --omit=dev</code> reports 11 advisories (7 high), against 11 (6 high) before. The Angular ones clear only on a later major. The app has no server rendering, translation, hydration or sign-in, which several of them need.</p>
+    <ul class="plain">
+      <li><b>Node 22 support ends in April 2027.</b></li>
+      <li><b>The app still uses the webpack builder</b> and the Material 2 theming API. Both will need a move on a later major.</li>
+      <li><b><code>eslint-plugin-jsdoc</code> 39 warns on install under Node 22.</b></li>
+      <li><b>No budget on the start-up bundle.</b></li>
+    </ul>
+  </section>
+
+  <footer>Verified on Node 22.24.0 / npm 10.9.9, styles verified after commit 3ae4b2a, other code at c6b4c2e. The repository is the source of truth; this page is a snapshot of the 18.2 to 19.2 step.</footer>
+</main>
+</body>
+</html>
