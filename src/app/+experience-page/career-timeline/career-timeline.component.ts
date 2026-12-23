@@ -3,7 +3,8 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'career-timeline',
-  templateUrl: 'career-timeline.component.html'
+  templateUrl: 'career-timeline.component.html',
+  standalone: false
 })
 export class CareerTimelineComponent {
 

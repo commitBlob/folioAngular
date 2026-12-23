@@ -36,7 +36,13 @@
       }
     ],
     "@angular-eslint/no-conflicting-lifecycle": "error",
-    "@angular-eslint/no-host-metadata-property": "error",
+    "no-restricted-syntax": [
+      "error",
+      {
+        "selector": "Decorator > CallExpression[callee.name=/^(Component|Directive)$/] > ObjectExpression > Property:matches([key.name='host'], [key.value='host'])",
+        "message": "Use @HostBinding or @HostListener rather than the host metadata property."
+      }
+    ],
     "@angular-eslint/no-input-rename": "error",
     "@angular-eslint/no-inputs-metadata-property": "error",
     "@angular-eslint/no-output-native": "error",

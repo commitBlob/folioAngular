@@ -12,7 +12,8 @@ import * as moment from 'moment/moment';
 
 @Component({
   selector: 'folio-skills',
-  templateUrl: 'skills-page.component.html'
+  templateUrl: 'skills-page.component.html',
+  standalone: false
 })
 export class SkillsPageComponent implements OnInit {
 

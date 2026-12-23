@@ -9,7 +9,8 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 
 @Component({
   selector: 'faqs-block',
-  templateUrl: 'faqs-block.component.html'
+  templateUrl: 'faqs-block.component.html',
+  standalone: false
 })
 export class FaqsBlockComponent implements OnInit {
 

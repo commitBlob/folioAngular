@@ -15,7 +15,8 @@ import * as moment from 'moment/moment';
 
 @Component({
   selector: 'folio-about',
-  templateUrl: 'about-page.component.html'
+  templateUrl: 'about-page.component.html',
+  standalone: false
 })
 export class AboutPageComponent implements OnInit {
   age: number;

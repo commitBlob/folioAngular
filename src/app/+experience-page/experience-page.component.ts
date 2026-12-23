@@ -9,7 +9,8 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 
 @Component({
   selector: 'folio-xp',
-  templateUrl: 'experience-page.component.html'
+  templateUrl: 'experience-page.component.html',
+  standalone: false
 })
 export class ExperiencePageComponent implements OnInit {
 

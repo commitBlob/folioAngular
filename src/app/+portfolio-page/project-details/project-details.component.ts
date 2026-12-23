@@ -9,7 +9,8 @@ import { ProjectDetailsService } from './project-details.service';
 
 @Component({
   selector: 'folio-project-details',
-  templateUrl: 'project-details.component.html'
+  templateUrl: 'project-details.component.html',
+  standalone: false
 })
 export class ProjectDetailsComponent implements OnInit {
   projectSubscription: Subscription;
