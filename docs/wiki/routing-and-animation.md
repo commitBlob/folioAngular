@@ -21,7 +21,7 @@ The slide transition between pages is wired across 4 files with no single file s
 
 ## The flow
 
-1. **`src/app/app.routes.ts`** — each top-level `Route` carries `data: { animation: '<name>' }` (verbatim values below). Lazy pages use dynamic-`import()` `loadChildren`, e.g. `loadChildren: () => import('./+about-page/about-page.module').then(m => m.AboutPageModule)` (`app.routes.ts:17`) — a path relative to `app.routes.ts`, resolved to its own chunk by webpack. (Until Angular 8 this was a string, `'app/+about-page/about-page.module#AboutPageModule'`; that form is removed in Angular 9.)
+1. **`src/app/app.routes.ts`** — each top-level `Route` carries `data: { animation: '<name>' }` (verbatim values below). Lazy pages use dynamic-`import()` `loadChildren`, e.g. `loadChildren: () => import('./+about-page/about-page.module').then(m => m.AboutPageModule)` (`app.routes.ts:17`) — a path relative to `app.routes.ts`, resolved to its own chunk by the build (esbuild). (Until Angular 8 this was a string, `'app/+about-page/about-page.module#AboutPageModule'`; that form is removed in Angular 9.)
 
    | Route | `data.animation` | Notes |
    |---|---|---|
