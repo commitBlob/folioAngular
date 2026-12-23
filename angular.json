@@ -93,10 +93,15 @@
   "schematics": {
     "@schematics/angular:component": {
       "prefix": "app",
-      "style": "css"
+      "style": "css",
+      "standalone": false
     },
     "@schematics/angular:directive": {
-      "prefix": "app"
+      "prefix": "app",
+      "standalone": false
+    },
+    "@schematics/angular:pipe": {
+      "standalone": false
     },
     "@angular-eslint/schematics:application": {
       "setParserOptionsProject": true
