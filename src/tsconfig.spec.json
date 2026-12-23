@@ -4,6 +4,8 @@
     "outDir": "../out-tsc/spec",
     "baseUrl": "./",
     "module": "commonjs",
+    // Jest runs CommonJS, which TypeScript rejects with the app's "bundler" resolution (TS5095).
+    "moduleResolution": "node",
     // Zone.js cannot patch native async/await, so stay below es2017.
     "target": "es2016",
     "types": [

@@ -2,7 +2,7 @@ import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Meta, Title } from '@angular/platform-browser';
 import { of } from 'rxjs';
-import * as moment from 'moment/moment';
+import moment from 'moment';
 
 import { SkillsPageComponent } from './skills-page.component';
 import { SkillsPageService } from './skills-page.service';
