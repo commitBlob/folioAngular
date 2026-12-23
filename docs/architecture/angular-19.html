@@ -155,7 +155,7 @@
       <div class="diagram wide"><svg viewBox="0 0 880 100" role="img" aria-label="The copied lint preset used a rule banning host metadata. angular-eslint 19 removed it, so the same ban is now a no-restricted-syntax rule in .eslintrc.json."><defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><rect class="box old" x="10" y="16" width="260" height="68" rx="4"/><text class="t" x="140" y="40" text-anchor="middle">ng-cli-compat preset</text><text class="v" x="140" y="58" text-anchor="middle">no-host-metadata-property</text><line x1="270" y1="50" x2="318" y2="50" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="320" y="16" width="230" height="68" rx="4"/><text class="t" x="435" y="40" text-anchor="middle">angular-eslint 19</text><text class="v chg" x="435" y="58" text-anchor="middle">rule removed</text><line x1="550" y1="50" x2="598" y2="50" stroke="currentColor" stroke-width="1.5" marker-end="url(#a2)"/><rect class="box chg" x="600" y="16" width="270" height="68" rx="4"/><text class="t" x="735" y="40" text-anchor="middle">.eslintrc.json</text><text class="v chg" x="735" y="58" text-anchor="middle">no-restricted-syntax</text></svg></div>
       <figcaption>The ban is unchanged and was checked with a throwaway component and directive. The other 100 TypeScript rules and 3 template rules resolve as before.</figcaption>
     </figure>
-    <p>One style change: Material 19 replaces <code>mat.core()</code> with <code>mat.elevation-classes()</code> and <code>mat.app-background()</code>.</p>
+    <p>Two style changes: Material 19 replaces <code>mat.core()</code> with <code>mat.elevation-classes()</code> and <code>mat.app-background()</code>, and the stylesheets moved from <code>@import</code> to Sass modules, which clears the deprecation warnings. The production CSS is byte-identical across the module move.</p>
   </section>
 
   <section>
@@ -192,7 +192,6 @@
     <h2>Open risks</h2>
     <p class="note"><b>Angular 19 is past end of life.</b> <code>npm audit --omit=dev</code> reports 11 advisories (7 high), against 11 (6 high) before. The Angular ones clear only on a later major. The app has no server rendering, translation, hydration or sign-in, which several of them need.</p>
     <ul class="plain">
-      <li><b>16 new Sass deprecation warnings</b> (<code>@import</code>, <code>map-get</code>). The build passes; the dev server also shows them in the browser console.</li>
       <li><b>Node 22 support ends in April 2027.</b></li>
       <li><b>The app still uses the webpack builder</b> and the Material 2 theming API. Both will need a move on a later major.</li>
       <li><b><code>eslint-plugin-jsdoc</code> 39 warns on install under Node 22.</b></li>
@@ -200,7 +199,7 @@
     </ul>
   </section>
 
-  <footer>Verified on Node 22.24.0 / npm 10.9.9, code at commit c6b4c2e. The repository is the source of truth; this page is a snapshot of the 18.2 to 19.2 step.</footer>
+  <footer>Verified on Node 22.24.0 / npm 10.9.9, styles verified after commit 3ae4b2a, other code at c6b4c2e. The repository is the source of truth; this page is a snapshot of the 18.2 to 19.2 step.</footer>
 </main>
 </body>
 </html>

@@ -48,7 +48,7 @@ Routes are registered in `app.routes.ts` via dynamic-`import()` `loadChildren` w
 
 ### Styling
 
-No component-level styles. All SCSS lives in `src/assets/styles/` and is imported through `src/assets/styles/main.scss` (the single entry point configured in `angular.json`). Structure: `base/`, `components/`, `layout/`, `pages/`, `themes/`, `utils/`, `vendors/`. FontAwesome is self-hosted in `src/assets/fonts/`.
+No component-level styles. All SCSS lives in `src/assets/styles/` and is loaded with `@use` from `src/assets/styles/main.scss` (the single entry point configured in `angular.json`). Sass modules do not share a global scope: each partial must `@use` the variables and mixins it needs (for example `@use '../base/color' as *;`). Structure: `base/`, `components/`, `layout/`, `pages/`, `themes/`, `utils/`, `vendors/`. FontAwesome is self-hosted in `src/assets/fonts/`.
 
 ### Testing
 

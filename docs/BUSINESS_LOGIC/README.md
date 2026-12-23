@@ -169,7 +169,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:32-36`, `src/app/+skills-page/skills-page.component.html:6-35` | icon type grouping and order |
 | SKIL-BR-002 | `src/app/+skills-page/skills-page.component.html:7-13`, `src/app/+skills-page/skills-page.component.html:22-28`, `src/assets/data/projectdissimilar/skills_list.json` | live date versus stored months |
 | SKIL-BR-003 | `src/app/+skills-page/skills-page.component.ts:38-63`, `src/app/+skills-page/skills-page.component.spec.ts` | label wording (convertMonths, calculateExperience) |
-| SKIL-BR-004 | `src/assets/styles/pages/_skills.scss:38-44`, `src/assets/styles/pages/_skills.scss:67-74` | shown on hover only |
+| SKIL-BR-004 | `src/assets/styles/pages/_skills.scss:40-46`, `src/assets/styles/pages/_skills.scss:69-76` | shown on hover only |
 | SKIL-BR-005 | `src/app/+skills-page/skills-page.component.html:3-3`, `src/assets/data/projectdissimilar/skills_content.json` | intro text |
 | SKIL-EC-001 | `src/app/+skills-page/skills-page.component.ts:46-46`, `src/app/+skills-page/skills-page.component.ts:60-60` | decimal versus whole years |
 | SKIL-EC-002 | `src/assets/data/projectdissimilar/skills_list.json`, `src/app/+skills-page/skills-page.component.html:11-13` | retired figure is stored |
