@@ -8,7 +8,7 @@ import { SkillsPageService } from './skills-page.service';
 import { SkillsInterface } from './skills.interface';
 
 // Moment
-import * as moment from 'moment/moment';
+import moment from 'moment';
 
 @Component({
   selector: 'folio-skills',

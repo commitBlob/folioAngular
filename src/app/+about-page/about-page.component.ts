@@ -11,7 +11,7 @@ import { profile } from '../shared/profile/profile';
 import { SOCIAL_ICON_TYPES, SocialIcon } from './social-icon';
 
 // Moment
-import * as moment from 'moment/moment';
+import moment from 'moment';
 
 @Component({
   selector: 'folio-about',

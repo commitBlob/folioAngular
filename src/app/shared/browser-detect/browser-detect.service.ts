@@ -1,6 +1,6 @@
 // Core
 import { Injectable } from '@angular/core';
-import * as Bowser from 'bowser';
+import Bowser from 'bowser';
 
 @Injectable()
 export class BrowserDetectService {
