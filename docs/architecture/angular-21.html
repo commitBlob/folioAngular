@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Folio Angular 21 Stack</title>
+<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 20.3 to 21.2 upgrade. Shows the change to how unit tests compile, the move to built-in template control flow, version and bundle tables, evidence that the site looks and behaves the same, and open risks. An engineering reference sheet with teal marking what changed.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+  /* Layout concept: a reference sheet. A build-pipeline figure, then tables. Teal marks only what changed. */
+  :root {
+    --bg: #f3f6f8;
+    --surface: #ffffff;
+    --fg: #13202b;
+    --muted: #566676;
+    --line: #d3dce4;
+    --accent: #0a7a74;
+    --accent-soft: #dcf1ef;
+    --warn: #9a5b00;
+    --warn-soft: #fbeed8;
+    --font-body: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0e1920;
+      --surface: #15252e;
+      --fg: #e5edf2;
+      --muted: #93a5b3;
+      --line: #2a3b48;
+      --accent: #4fd1c5;
+      --accent-soft: #123a3c;
+      --warn: #e2a65a;
+      --warn-soft: #3a2c14;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0e1920;
+    --surface: #15252e;
+    --fg: #e5edf2;
+    --muted: #93a5b3;
+    --line: #2a3b48;
+    --accent: #4fd1c5;
+    --accent-soft: #123a3c;
+    --warn: #e2a65a;
+    --warn-soft: #3a2c14;
+    color-scheme: dark;
+  }
+
+  html { color-scheme: light; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--fg);
+    font-family: var(--font-body);
+    font-size: 15px;
+    line-height: 1.55;
+    padding-block: 32px 56px;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  main { max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+  h1 { font-size: 30px; line-height: 1.15; font-weight: 600; margin: 0 0 10px; text-wrap: balance; }
+  h2 { font-size: 20px; line-height: 1.25; font-weight: 600; margin: 0 0 8px; text-wrap: balance; }
+  p { margin: 0; max-width: 68ch; }
+  code, .mono { font-family: var(--font-mono); font-size: 0.9em; }
+  .eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
+  .lede { color: var(--muted); font-size: 16px; }
+  section { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+
+  .verdict { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 4px 0 0; padding: 0; list-style: none; font-size: 14px; }
+  .verdict li { display: flex; gap: 8px; align-items: baseline; }
+  .verdict b { font-family: var(--font-mono); font-weight: 500; color: var(--accent); }
+
+  figure { margin: 0; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+  .diagram { overflow-x: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 12px; }
+  .diagram svg { display: block; height: auto; width: 100%; color: var(--fg); }
+  .diagram.wide svg { min-width: 760px; }
+  .diagram.bars svg { min-width: 640px; }
+  figcaption { color: var(--muted); font-size: 13.5px; max-width: 72ch; }
+
+  .box { fill: var(--surface); stroke: var(--line); stroke-width: 1.5; }
+  .box.chg { fill: var(--accent-soft); stroke: var(--accent); }
+  .box.old { fill: var(--surface); stroke: var(--muted); }
+  .box.bad { fill: var(--warn-soft); stroke: var(--warn); }
+  .box.same { fill: none; stroke: var(--muted); stroke-dasharray: 4 3; }
+  .t { font: 600 13px var(--font-body); fill: var(--fg); }
+  .v { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .v.chg { fill: var(--accent); font-weight: 500; }
+  .v.bad { fill: var(--warn); font-weight: 500; }
+  .lbl { font: 400 11.5px var(--font-body); fill: var(--muted); }
+  .rowlabel { font: 600 14px var(--font-body); fill: var(--fg); }
+  .rowsub { font: 400 11.5px var(--font-mono); fill: var(--muted); }
+  .rule { stroke: var(--line); stroke-width: 1; }
+  .seg-main { fill: var(--muted); }
+  .seg-poly { fill: var(--accent); }
+  .seg-other { fill: var(--surface); stroke: var(--muted); stroke-width: 1.5; }
+  .barlabel { font: 600 13px var(--font-body); fill: var(--fg); }
+  .barvalue { font: 500 12px var(--font-mono); fill: var(--fg); }
+  .barnote { font: 400 11.5px var(--font-body); fill: var(--muted); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 13px; color: var(--muted); }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .swatch { width: 18px; height: 12px; border-radius: 2px; border: 1.5px solid var(--accent); background: var(--accent-soft); }
+  .swatch.same { border: 1.5px dashed var(--muted); background: transparent; }
+  .swatch.old { border: 1.5px solid var(--muted); background: var(--surface); }
+  .swatch.bad { border: 1.5px solid var(--warn); background: var(--warn-soft); }
+  .swatch.main { border: 0; background: var(--muted); }
+  .swatch.poly { border: 0; background: var(--accent); }
+  .swatch.other { border: 1.5px solid var(--muted); background: var(--surface); }
+
+  .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--surface); }
+  table { border-collapse: collapse; width: 100%; min-width: 560px; font-size: 14px; }
+  th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  tr:last-child td { border-bottom: 0; }
+  th { font-weight: 500; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); background: var(--bg); }
+  td.num, th.num { font-family: var(--font-mono); font-size: 13px; white-space: nowrap; }
+  td.up { color: var(--accent); }
+  tr.same td { color: var(--muted); }
+
+  .note { background: var(--warn-soft); border: 1px solid var(--warn); border-radius: 6px; padding: 12px 14px; font-size: 14px; max-width: none; }
+  .note b { color: var(--warn); }
+  ul.plain { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; max-width: 72ch; }
+  footer { color: var(--muted); font-size: 13px; }
+  @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <p class="eyebrow">folioAngular · upgrade 20.3 to 21.2</p>
+    <h1>Same screens, newer test stack and templates.</h1>
+    <p class="lede">Angular 21 and Material 21, Jest 30, and every template moved to built-in control flow. The application builder, modules, routes, CI steps and Node are as before.</p>
+    <ul class="verdict">
+      <li><b>0.000%</b> change on 22 screens, a 28-stop walk and the contact form</li>
+      <li><b>167/167</b> unit tests</li>
+      <li><b>81.14%</b> mutation score, unchanged</li>
+      <li><b>201 → 202 kB</b> start-up transfer</li>
+    </ul>
+  </header>
+  <section>
+    <h2>Why the test config changed</h2>
+    <figure>
+      <div class="diagram wide"><svg viewBox="0 0 880 236" role="img" aria-label="Before, the test config asked TypeScript for node resolution, which cannot see Angular 21 types. After, it inherits bundler resolution and the Jest preset keeps it while still emitting CommonJS."><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text class="rowlabel" x="10" y="22">Angular 21 with the old spec tsconfig</text><rect class="box old" x="10" y="34" width="240" height="68" rx="4"/><text class="t" x="130" y="58" text-anchor="middle">tsconfig.spec.json</text><text class="v " x="130" y="78" text-anchor="middle">moduleResolution: node</text><line x1="250" y1="68" x2="308" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box old" x="310" y="34" width="240" height="68" rx="4"/><text class="t" x="430" y="58" text-anchor="middle">ts-jest type-check</text><text class="v " x="430" y="78" text-anchor="middle">ignores package exports</text><line x1="550" y1="68" x2="608" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box bad" x="610" y="34" width="260" height="68" rx="4"/><text class="t" x="740" y="58" text-anchor="middle">19 of 25 suites fail</text><text class="v bad" x="740" y="78" text-anchor="middle">TS2307 on @angular/*</text><text class="rowlabel" x="10" y="142">Now</text><rect class="box chg" x="10" y="154" width="240" height="68" rx="4"/><text class="t" x="130" y="178" text-anchor="middle">tsconfig.spec.json</text><text class="v chg" x="130" y="198" text-anchor="middle">inherits bundler</text><line x1="250" y1="188" x2="308" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box chg" x="310" y="154" width="240" height="68" rx="4"/><text class="t" x="430" y="178" text-anchor="middle">jest-preset-angular 16</text><text class="v chg" x="430" y="198" text-anchor="middle">keeps bundler, emits CommonJS</text><line x1="550" y1="188" x2="608" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box chg" x="610" y="154" width="260" height="68" rx="4"/><text class="t" x="740" y="178" text-anchor="middle">25 suites pass</text><text class="v chg" x="740" y="198" text-anchor="middle">167 tests</text></svg></div>
+      <div class="legend"><span><i class="swatch"></i>what runs now</span><span><i class="swatch old"></i>replaced</span><span><i class="swatch bad"></i>the problem</span></div>
+      <figcaption>Angular 21 types resolve only through <code>package.json</code> exports. The preset patches a ts-jest internal to keep <code>bundler</code> resolution; if a later release breaks that, tests fail loudly with TS2307.</figcaption>
+    </figure>
+  </section>
+  <section>
+    <h2>What changed in the code</h2>
+    <div class="scroll"><table><thead><tr><th>Part</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Templates</td><td><code>*ngIf</code>, <code>*ngFor</code>, <code>ngSwitch</code></td><td><code>@if</code>, <code>@for</code>, <code>@switch</code> (11 files)</td></tr><tr><td>Change detection</td><td>Zone, implicit</td><td>Zone, via <code>provideZoneChangeDetection()</code> in <code>main.ts</code></td></tr><tr><td>Unit tests</td><td>Jest 29, preset 14</td><td>Jest 30, preset 16, <code>jest-environment-jsdom</code></td></tr><tr><td>Lint</td><td>angular-eslint 20</td><td>angular-eslint 21; old template syntax now fails</td></tr><tr><td>tsconfig <code>lib</code></td><td><code>es2017</code>, <code>dom</code></td><td>default for the target</td></tr></tbody></table></div>
+  </section>
+  <section>
+    <h2>Versions and size</h2>
+    <div class="scroll"><table><thead><tr><th>Item</th><th class=num>Before</th><th class=num>After</th><th>Note</th></tr></thead><tbody><tr><td>@angular/* framework</td><td>20.3.36</td><td>21.2.28</td><td>Target</td></tr><tr><td>CLI and build</td><td>20.3.43</td><td>21.2.34</td><td>Target</td></tr><tr><td>Material, CDK</td><td>20.2.14</td><td>21.2.14</td><td>Latest 21.x</td></tr><tr><td>angular-eslint</td><td>20.7.0</td><td>21.4.0</td><td>typescript-eslint stays 7</td></tr><tr><td>TypeScript</td><td>5.8.3</td><td>5.9.3</td><td>21 needs 5.9</td></tr><tr><td>Start-up bundle, raw</td><td>984.06 kB</td><td>995.85 kB</td><td>Warning at 1.05 MB</td></tr><tr><td>Start-up bundle, transfer</td><td>200.95 kB</td><td>201.71 kB</td><td>Estimated</td></tr></tbody></table></div>
+  </section>
+  <section>
+    <h2>Evidence the app still behaves</h2>
+    <ul class="plain">
+      <li>Visual diff against the Angular 20 baseline, desktop and mobile, dev server and production bundle: 0.000%.</li>
+      <li>Old and new production builds compared on 19 routes with every panel open: same text and same pixels.</li>
+      <li>Gallery swipe passes and the console is clean.</li>
+      <li>StrykerJS 10.2.0: 413 of 509 mutants killed before and after. Not comparable with the 7.3.0 figures of earlier upgrades.</li>
+    </ul>
+  </section>
+  <section>
+    <h2>Open risks</h2>
+    <p class="note"><b>Angular 22 is the current release.</b> This step is one behind it.</p>
+    <ul class="plain">
+      <li><b>Deprecated in the app:</b> <code>@angular/animations</code>, <code>HammerModule</code>, <code>platformBrowserDynamic</code>. Lint reports 13 warnings.</li>
+      <li><b>Lint stack is ageing:</b> ESLint 8 and typescript-eslint 7.</li>
+      <li><b>TypeScript 6</b> deprecates <code>baseUrl</code>, which the tsconfigs still set.</li>
+      <li><b>Node 22 support ends in April 2027.</b></li>
+    </ul>
+  </section>
+  <footer>Verified on Node 22.24.0 / npm 10.9.9 at commit f1b8cc8. The repository is the source of truth; this page is a snapshot of the 20.3 to 21.2 step.</footer>
+</main>
+</body>
+</html>
