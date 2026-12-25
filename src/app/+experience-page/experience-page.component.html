@@ -3,66 +3,78 @@
   <div class="experience-summary">
     <p>If you're interested in my professional experiences so far, just click on any of the below for a detailed description of projects I worked on.</p>
   </div>
-  <div class="positions-list" *ngIf="positions && projectsList">
-    <span class="tag__work-experience-start"></span>
-    <div class="position-wrapper" *ngFor="let position of positions"
-         #positionCard
-         [attr.data-company-link]="position.companyLink"
-         [class.position-wrapper--highlight]="highlightedCompanyLink === position.companyLink">
-      <div class="position-header">
-        <div class="company-image">
-          <img [src]="generateImage(position.companyImage)">
-        </div>
-        <div class="position-details">
-          <div class="position">
-            <p ngPreserveWhitespaces><b>{{position.position}}</b> <span class="company-name">&#64;{{position.companyName}}</span></p>
+  @if (positions && projectsList) {
+    <div class="positions-list">
+      <span class="tag__work-experience-start"></span>
+      @for (position of positions; track position) {
+        <div class="position-wrapper"
+          #positionCard
+          [attr.data-company-link]="position.companyLink"
+          [class.position-wrapper--highlight]="highlightedCompanyLink === position.companyLink">
+          <div class="position-header">
+            <div class="company-image">
+              <img [src]="generateImage(position.companyImage)">
+            </div>
+            <div class="position-details">
+              <div class="position">
+                <p ngPreserveWhitespaces><b>{{position.position}}</b> <span class="company-name">&#64;{{position.companyName}}</span></p>
+              </div>
+              <div class="position-period" [innerHTML]="generatePeriod(position.active, position.period)">
+              </div>
+            </div>
           </div>
-          <div class="position-period" [innerHTML]="generatePeriod(position.active, position.period)">
-          </div>
+          @if (projectsList) {
+            <div class="position-description-container">
+              <mat-expansion-panel>
+                <mat-expansion-panel-header>
+                  <mat-panel-title class="questions">
+                    Read position description
+                  </mat-panel-title>
+                </mat-expansion-panel-header>
+                <div [innerHTML]="position.description" ></div>
+              </mat-expansion-panel>
+              @if (showTimeline(position.companyName)) {
+                <mat-expansion-panel>
+                  <mat-expansion-panel-header>
+                    <mat-panel-title class="questions">
+                      Career progression &#64;{{careerProgression.employer}}
+                    </mat-panel-title>
+                  </mat-expansion-panel-header>
+                  <career-timeline [roles]="careerProgression.roles"
+                    [currentCompanyLink]="position.companyLink"
+                  (engagementSelected)="scrollToPosition($event)"></career-timeline>
+                </mat-expansion-panel>
+              }
+              <position-projects [companyShortName]="position.companyLink" [projectsList]="projectsList"></position-projects>
+            </div>
+          }
         </div>
-      </div>
-      <div class="position-description-container" *ngIf="projectsList">
-        <mat-expansion-panel>
-          <mat-expansion-panel-header>
-            <mat-panel-title class="questions">
-              Read position description
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-          <div [innerHTML]="position.description" ></div>
-        </mat-expansion-panel>
-        <mat-expansion-panel *ngIf="showTimeline(position.companyName)">
-          <mat-expansion-panel-header>
-            <mat-panel-title class="questions">
-              Career progression &#64;{{careerProgression.employer}}
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-          <career-timeline [roles]="careerProgression.roles"
-                           [currentCompanyLink]="position.companyLink"
-                           (engagementSelected)="scrollToPosition($event)"></career-timeline>
-        </mat-expansion-panel>
-        <position-projects [companyShortName]="position.companyLink" [projectsList]="projectsList"></position-projects>
-      </div>
+      }
+      <span class="tag__work-experience-end"></span>
     </div>
-    <span class="tag__work-experience-end"></span>
-  </div>
-  <div class="education-list" *ngIf="education">
-    <span class="tag__education-start"></span>
-    <div class="education-wrapper" *ngFor="let edu of education">
-      <div class="education-header">
-        <div class="company-image">
-          <img [src]="generateImage(edu.image)">
-        </div>
-        <div class="education-details">
-          <div class="education">
-            <p ngPreserveWhitespaces><b>{{edu.education}}</b> <span class="company-name">&#64;{{edu.name}}</span></p>
+  }
+  @if (education) {
+    <div class="education-list">
+      <span class="tag__education-start"></span>
+      @for (edu of education; track edu) {
+        <div class="education-wrapper">
+          <div class="education-header">
+            <div class="company-image">
+              <img [src]="generateImage(edu.image)">
+            </div>
+            <div class="education-details">
+              <div class="education">
+                <p ngPreserveWhitespaces><b>{{edu.education}}</b> <span class="company-name">&#64;{{edu.name}}</span></p>
+              </div>
+              <div class="education-period">
+                <p>{{edu.date}}</p>
+              </div>
+            </div>
           </div>
-          <div class="education-period">
-            <p>{{edu.date}}</p>
-          </div>
         </div>
-      </div>
+      }
+      <span class="tag__education-end"></span>
     </div>
-    <span class="tag__education-end"></span>
-  </div>
+  }
 </div>
 <span class="tag__body-end"></span>

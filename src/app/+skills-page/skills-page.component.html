@@ -1,38 +1,40 @@
 <span class="tag__body-start"></span>
 <div class="skills-container-wrapper">
-  <div *ngIf="skillsContent" [innerHtml]="skillsContent.content"></div>
+  @if (skillsContent) {
+    <div [innerHtml]="skillsContent.content"></div>
+  }
   <span class="tag__skills-list-start"></span>
   <ul>
-    <li *ngFor="let faIcon of fontAwesomeList">
-      <div *ngIf="faIcon.activeUsage; then activeSkill else inactiveSkill"></div>
-      <ng-template #activeSkill>
-        <p class="xp" [innerHtml]="calculateExperience(faIcon.experience)"></p>
-      </ng-template>
-      <ng-template #inactiveSkill>
-        <p class="xp" [innerHtml]="convertMonths(faIcon.experience)"></p>
-      </ng-template>
-      <div class="icon-wrapper">
-        <i [class]="faIcon.icon"></i>
-      </div>
-      <div class="skill">
-        <p>{{faIcon.name}}</p>
-      </div>
-    </li>
-    <li *ngFor="let customIcon of customIconsList">
-      <div *ngIf="customIcon.activeUsage; then activeSkill else inactiveSkill"></div>
-      <ng-template #activeSkill>
-        <p class="xp" [innerHtml]="calculateExperience(customIcon.experience)"></p>
-      </ng-template>
-      <ng-template #inactiveSkill>
-        <p class="xp" [innerHtml]="convertMonths(customIcon.experience)"></p>
-      </ng-template>
-      <div class="icon-wrapper">
-        <img [src]="customIcon.icon" class="stack-icon">
-      </div>
-      <div class="skill">
-        <p>{{customIcon.name}}</p>
-      </div>
-    </li>
+    @for (faIcon of fontAwesomeList; track faIcon) {
+      <li>
+        @if (faIcon.activeUsage) {
+          <p class="xp" [innerHtml]="calculateExperience(faIcon.experience)"></p>
+        } @else {
+          <p class="xp" [innerHtml]="convertMonths(faIcon.experience)"></p>
+        }
+        <div class="icon-wrapper">
+          <i [class]="faIcon.icon"></i>
+        </div>
+        <div class="skill">
+          <p>{{faIcon.name}}</p>
+        </div>
+      </li>
+    }
+    @for (customIcon of customIconsList; track customIcon) {
+      <li>
+        @if (customIcon.activeUsage) {
+          <p class="xp" [innerHtml]="calculateExperience(customIcon.experience)"></p>
+        } @else {
+          <p class="xp" [innerHtml]="convertMonths(customIcon.experience)"></p>
+        }
+        <div class="icon-wrapper">
+          <img [src]="customIcon.icon" class="stack-icon">
+        </div>
+        <div class="skill">
+          <p>{{customIcon.name}}</p>
+        </div>
+      </li>
+    }
   </ul>
   <span class="tag__skills-list-end"></span>
 </div>

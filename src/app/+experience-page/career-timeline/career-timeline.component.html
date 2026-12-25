@@ -1,15 +1,19 @@
 <ul class="career-timeline">
-  <li class="career-timeline__role"
-      *ngFor="let role of roles"
+  @for (role of roles; track role) {
+    <li class="career-timeline__role"
       [class.career-timeline__role--here]="isCurrentCard(role)"
       [class.career-timeline__role--active]="role.active">
-    <span class="career-timeline__node"></span>
-    <div class="career-timeline__details">
-      <p class="career-timeline__title">{{role.title}}</p>
-      <p class="career-timeline__period">{{role.period}}<span *ngIf="role.active"> Present</span></p>
-      <span class="career-timeline__engagement"
-            *ngFor="let eng of role.engagements"
-            (click)="selectEngagement(eng.companyLink)">{{eng.name}}</span>
-    </div>
-  </li>
+      <span class="career-timeline__node"></span>
+      <div class="career-timeline__details">
+        <p class="career-timeline__title">{{role.title}}</p>
+        <p class="career-timeline__period">{{role.period}}@if (role.active) {
+          <span> Present</span>
+        }</p>
+        @for (eng of role.engagements; track eng) {
+          <span class="career-timeline__engagement"
+          (click)="selectEngagement(eng.companyLink)">{{eng.name}}</span>
+        }
+      </div>
+    </li>
+  }
 </ul>
