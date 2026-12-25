@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 22.24.0 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 20.3 needs `^20.19.0 || ^22.12.0 || >=24.0.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
+Node 22.24.0 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 21.2 needs `^20.19.0 || ^22.12.0 || >=24.0.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
 
 ## Commands
 
@@ -29,13 +29,15 @@ npm run lint           # ESLint (angular-eslint; .eslintrc.json, shared rules in
 
 ## Architecture
 
-Angular 20.3 portfolio SPA (Ivy renderer, Angular CLI 20.3 with the `@angular/build` application builder (esbuild; output in `dist/`), RxJS 6 without `rxjs-compat`, TypeScript 5.8, Angular Material 20 with MDC components). The app is NgModule-based: every component, directive and pipe declared in a module needs `standalone: false` (the default is standalone from Angular 19; `angular.json` makes `ng generate` add the flag). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend. HTTP is wired with `provideHttpClient()` in `AppModule`: an interceptor must be registered with `withInterceptors(...)`, because a class registered under `HTTP_INTERCEPTORS` is silently ignored.
+Angular 21.2 portfolio SPA (Ivy renderer, Angular CLI 21.2 with the `@angular/build` application builder (esbuild; output in `dist/`), RxJS 6 without `rxjs-compat`, TypeScript 5.9, Angular Material 21 with MDC components). The app is NgModule-based: every component, directive and pipe declared in a module needs `standalone: false` (the default is standalone from Angular 19; `angular.json` makes `ng generate` add the flag). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend. HTTP is wired with `provideHttpClient()` in `AppModule`: an interceptor must be registered with `withInterceptors(...)`, because a class registered under `HTTP_INTERCEPTORS` is silently ignored.
 
 ### Feature modules (`src/app/+*-page/`)
 
 Each page is a lazy-loaded feature module using the `+` prefix convention. Most page folders follow a four-file shape — `*.component.ts`, `*.module.ts`, `*.routes.ts`, `*.service.ts` — but several deviate (e.g. `+faqs-page` has no `faqs-page.component.ts`; `+portfolio-page/project-details` has no `.routes.ts` and is routed eagerly). See [feature-page-pattern.md](./docs/wiki/feature-page-pattern.md) for the full pattern and every deviation before assuming uniformity. Services fetch static JSON from `src/assets/data/`; components are presentational.
 
 Routes are registered in `app.routes.ts` via dynamic-`import()` `loadChildren` with relative paths (the string form is removed in Angular 9). Each route carries a `data: { animation: '...' }` key consumed by the router animation in `app.component.ts`.
+
+Templates use built-in control flow (`@if`, `@for`, `@switch`); `angular-eslint` fails lint on `*ngIf`/`*ngFor`/`ngSwitch`. The app stays zone-based: `main.ts` passes `provideZoneChangeDetection()` to the bootstrap.
 
 ### Shared infrastructure
 
@@ -52,7 +54,7 @@ No component-level styles. All SCSS lives in `src/assets/styles/` and is loaded 
 
 ### Testing
 
-Unit tests use Jest (`jest.config.js`, Jest 29 with `jest-preset-angular` 14), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
+Unit tests use Jest (`jest.config.js`, Jest 30 with `jest-preset-angular` 16), bootstrapped via `src/setup-jest.ts` with browser-API mocks in `src/setup-jest-global-mocks.ts`. Shared test stubs live in `src/testing/`.
 
 ### Visual regression
 

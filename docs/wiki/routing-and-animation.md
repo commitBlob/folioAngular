@@ -4,12 +4,12 @@ title: Routing and Router-Transition Animation
 description: How the root route table, app shell template, and the routerAnimation trigger cooperate to slide pages in and out on navigation.
 resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f5591808f3588a37f9ea7c/src/app/app.routes.ts
 tags: [control-flow, routing, animation, footgun]
-timestamp: 2026-12-20T00:00:00Z
+timestamp: 2026-12-25T00:00:00Z
 anchors:
   - src/app/app.routes.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
   - src/app/animations.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/app.component.ts@c6b4c2e
-  - src/app/app.component.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/app/app.component.html@f1b8cc8
   - src/app/app.module.ts@2404cec
 ---
 
@@ -35,7 +35,7 @@ The slide transition between pages is wired across 4 files with no single file s
    | `portfolio/:project` | `'project-details'` | **eager** `component: ProjectDetailsComponent` — not lazy-loaded, imported directly at `app.routes.ts:6` |
    | `**` | **none** | `component: PageNotFoundComponent`, `app.routes.ts:49-52` |
 
-2. **`src/app/app.component.html:10-11`** binds the trigger to the outlet's route data via a template reference variable:
+2. **`src/app/app.component.html:11-12`** binds the trigger to the outlet's route data via a template reference variable:
    ```html
    <div [@routerAnimation]="getRouteAnimation(route)">
      <router-outlet #route="outlet"></router-outlet>
@@ -59,7 +59,7 @@ The slide transition between pages is wired across 4 files with no single file s
    - All three `query()` calls use `{optional: true}` so a missing enter/leave element doesn't throw.
    - **Footgun:** both outgoing and incoming views are `position: fixed` simultaneously during the overlap window — any other fixed-position element sharing the viewport can visually collide during the ~600ms transition.
 
-5. **Gating before any of this runs:** `AppComponent` only renders the router-outlet branch if `browserSupported` is true (`app.component.html:1-2`, `*ngIf="!browserSupported else isChromeOrFF"`), set once in the constructor from `BrowserDetectService.chromeOrFirefoxCheck()` (`app.component.ts:18-19`). See [shared-infrastructure.md](./shared-infrastructure.md) for the browser gate itself.
+5. **Gating before any of this runs:** `AppComponent` only renders the router-outlet branch if `browserSupported` is true (`app.component.html:1-3`, `@if (!browserSupported) … @else`), set once in the constructor from `BrowserDetectService.chromeOrFirefoxCheck()` (`app.component.ts:18-19`). See [shared-infrastructure.md](./shared-infrastructure.md) for the browser gate itself.
 
 6. Root wiring: `RouterModule.forRoot(routes)` and `SharedModule.forRoot()` in `AppModule.imports` (`app.module.ts:33-34`); `PageNotFoundModule` (holding `PageNotFoundComponent`) is imported **eagerly**, unlike every lazy feature module (`app.module.ts:15,33`).
 
