@@ -157,7 +157,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | PORT-BR-002 | `src/app/+portfolio-page/portfolio-page.component.html:12-29`, `src/app/+portfolio-page/portfolio-page.component.ts:36-38` | tile behaviour |
 | PORT-BR-003 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/+portfolio-page/project-details/project-details.service.spec.ts:41-52` | matched by id |
 | PORT-BR-004 | `src/app/+portfolio-page/project-details/project-details.component.ts:35-74`, `src/app/+portfolio-page/project-details/project-details.component.ts:112-123`, `src/app/+portfolio-page/project-details/project-details.component.html:16-20` | gallery with wrap-around |
-| PORT-BR-005 | `src/app/+portfolio-page/project-details/project-details.component.ts:76-85` , `src/app/+portfolio-page/project-details/project-details.component.html:11-11`, `src/app/shared/swipe/swipe.directive.ts:30-42` | swipe direction |
+| PORT-BR-005 | `src/app/+portfolio-page/project-details/project-details.component.ts:76-85`, `src/app/+portfolio-page/project-details/project-details.component.html:11-11`, `src/app/shared/swipe/swipe.directive.ts:30-42` | swipe direction |
 | PORT-BR-006 | `src/app/+portfolio-page/project-details/project-details.component.ts:87-100` | arrow keys |
 | PORT-BR-007 | `src/app/+portfolio-page/project-details/project-details.component.html:21-27` | hint with 2 or more images |
 | PORT-BR-008 | `src/app/+portfolio-page/project-details/project-details.component.ts:102-106`, `src/app/+portfolio-page/project-details/project-details.component.html:48-63` | stack icons |
@@ -202,4 +202,4 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-013 | `.github/workflows/ci.yml:108-128`, `tools/visual-regression/gallery_swipe.py:57-66` | gallery swipe gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: d2f872b -->
+<!-- baseline: 5a1b8e7 -->
