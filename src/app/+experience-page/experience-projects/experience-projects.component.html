@@ -1,6 +1,12 @@
-<p class="position-projects-headline" *ngIf="!hideAll">Related Projects</p>
-<div *ngIf="filteredProjects">
-  <ul class="position-projects-list" *ngFor="let project of filteredProjects">
-    <li (click)="goToProject(project.projectId)">{{project.name}}</li>
-  </ul>
-</div>
+@if (!hideAll) {
+  <p class="position-projects-headline">Related Projects</p>
+}
+@if (filteredProjects) {
+  <div>
+    @for (project of filteredProjects; track project) {
+      <ul class="position-projects-list">
+        <li (click)="goToProject(project.projectId)">{{project.name}}</li>
+      </ul>
+    }
+  </div>
+}

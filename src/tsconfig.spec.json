@@ -3,9 +3,8 @@
   "compilerOptions": {
     "outDir": "../out-tsc/spec",
     "baseUrl": "./",
-    "module": "commonjs",
-    // Jest runs CommonJS, which TypeScript rejects with the app's "bundler" resolution (TS5095).
-    "moduleResolution": "node",
+    // No module/moduleResolution override: Angular 21 types resolve only through package exports.
+    // ts-jest still emits CommonJS, and jest-preset-angular keeps the "bundler" resolution for it.
     // Zone.js cannot patch native async/await, so stay below es2017.
     "target": "es2016",
     "types": [

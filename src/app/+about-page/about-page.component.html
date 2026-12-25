@@ -14,32 +14,46 @@
       <h3>{{profile.roleTitle}}</h3>
       <span class="tag__intro-end"></span>
     </div>
-    <div class="about-page-image-wrapper" *ngIf="!isLoading">
-      <span class="tag__profile-picture-start"></span>
-      <div class="images-container">
-        <div class="profile-front">
-          <img class="round-image" [src]="generateImage(profilePictures[0].image)">
+    @if (!isLoading) {
+      <div class="about-page-image-wrapper">
+        <span class="tag__profile-picture-start"></span>
+        <div class="images-container">
+          <div class="profile-front">
+            <img class="round-image" [src]="generateImage(profilePictures[0].image)">
+          </div>
+          <div class="profile-back">
+            <img class="round-image" [ngClass]="bouncer" [src]="generateImage(profilePictures[1].image)">
+          </div>
         </div>
-        <div class="profile-back">
-          <img class="round-image" [ngClass]="bouncer" [src]="generateImage(profilePictures[1].image)">
-        </div>
+        <span class="tag__profile-picture-end"></span>
       </div>
-      <span class="tag__profile-picture-end"></span>
-    </div>
+    }
   </div>
-  <div class="about-page-socials-wrapper" *ngIf="!isLoading">
-    <span class="tag__socials-start"></span>
-    <div class="icons-wrapper">
-      <ul>
-        <li class="social-icon" *ngFor="let social of socialIcons" [ngSwitch]="social.type">
-          <a *ngSwitchCase="'in'" [routerLink]="social.url" [title]="social.name" [attr.aria-label]="social.name"><i aria-hidden="true" [class]="social.icon"></i></a>
-          <a *ngSwitchCase="'ex'" [href]="social.url" target="_blank" rel="noopener noreferrer" [title]="social.name" [attr.aria-label]="social.name"><i aria-hidden="true" [class]="social.icon"></i></a>
-          <a *ngSwitchCase="'dl'" [href]="social.url" [title]="social.name" [attr.aria-label]="social.name" download><i aria-hidden="true" [class]="social.icon"></i></a>
-        </li>
-      </ul>
+  @if (!isLoading) {
+    <div class="about-page-socials-wrapper">
+      <span class="tag__socials-start"></span>
+      <div class="icons-wrapper">
+        <ul>
+          @for (social of socialIcons; track social) {
+            <li class="social-icon">
+              @switch (social.type) {
+                @case ('in') {
+                  <a [routerLink]="social.url" [title]="social.name" [attr.aria-label]="social.name"><i aria-hidden="true" [class]="social.icon"></i></a>
+                }
+                @case ('ex') {
+                  <a [href]="social.url" target="_blank" rel="noopener noreferrer" [title]="social.name" [attr.aria-label]="social.name"><i aria-hidden="true" [class]="social.icon"></i></a>
+                }
+                @case ('dl') {
+                  <a [href]="social.url" [title]="social.name" [attr.aria-label]="social.name" download><i aria-hidden="true" [class]="social.icon"></i></a>
+                }
+              }
+            </li>
+          }
+        </ul>
+      </div>
+      <span class="tag__socials-end"></span>
     </div>
-    <span class="tag__socials-end"></span>
-  </div>
+  }
   <div class="about-page-content" ngPreserveWhitespaces>
     <p>Interested in more? Check these out...</p>
     <button type="button" class="button__more" mat-button (click)="doNavigate('faqs')">FAQs <i class="fas fa-question"></i></button>
