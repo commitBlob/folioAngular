@@ -34,7 +34,6 @@ module.exports = tseslint.config(
       '@angular-eslint/contextual-lifecycle': 'error',
       '@angular-eslint/directive-class-suffix': 'error',
       '@angular-eslint/directive-selector': ['error', { type: 'attribute', prefix: 'app', style: 'camelCase' }],
-      '@angular-eslint/no-conflicting-lifecycle': 'error',
       '@angular-eslint/no-input-rename': 'error',
       '@angular-eslint/no-inputs-metadata-property': 'error',
       '@angular-eslint/no-output-native': 'error',
@@ -113,6 +112,10 @@ module.exports = tseslint.config(
         selector: 'Decorator > CallExpression[callee.name=/^(Component|Directive)$/] > ObjectExpression > '
           + 'Property:matches([key.name=\'host\'], [key.value=\'host\'])',
         message: 'Use @HostBinding or @HostListener rather than the host metadata property.'
+      }, {
+        // was @angular-eslint/no-conflicting-lifecycle, which angular-eslint 22 removed
+        selector: 'ClassBody:has(> MethodDefinition[key.name=\'ngDoCheck\']):has(> MethodDefinition[key.name=\'ngOnChanges\'])',
+        message: 'Implement either ngDoCheck or ngOnChanges, not both.'
       }],
       'no-throw-literal': 'error',
       'no-undef-init': 'error',
