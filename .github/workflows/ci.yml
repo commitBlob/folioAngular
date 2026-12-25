@@ -104,7 +104,7 @@ jobs:
       - id: deployment
         uses: actions/deploy-pages@v4
 
-  # Swipe gestures need HammerJS, which Angular Material upgrades have removed before; unit tests do not notice.
+  # Unit tests fake the pointer events, so only a real browser proves the gallery still swipes.
   gallery-swipe:
     runs-on: ubuntu-latest
     steps:

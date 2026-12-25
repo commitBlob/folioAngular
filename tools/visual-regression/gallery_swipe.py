@@ -1,9 +1,9 @@
-"""Gallery swipe check: drives HammerJS on the project-details gallery with a pointer-event sequence
+"""Gallery swipe check: drives the appSwipe directive on the project-details gallery with a pointer-event sequence
 dispatched inside the page, then reads which dot is active.
 
-Why in-page events: simulated mouse drags or CDP touch swipes do not satisfy HammerJS's swipe rules
-reliably (the same check failed on Angular 8.2 and 9.1 until the events were dispatched in the page),
-so this is the repeatable way to prove the (swipeleft)/(swiperight) wiring survives a framework upgrade.
+Why in-page events: simulated mouse drags and CDP touch swipes were unreliable for this check (the same check
+failed on Angular 8.2 and 9.1 until the events were dispatched in the page), so this is the repeatable way to
+prove the (swipeLeft)/(swipeRight) wiring survives a framework upgrade.
 
 Usage: python gallery_swipe.py <base-url>      e.g. http://localhost:4300 (dev) or http://localhost:4310 (spa_serve.py dist)
 Project 2 has 9 gallery images. Swipe right = next, swipe left = previous, wrap-around at both ends

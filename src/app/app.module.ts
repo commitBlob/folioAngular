@@ -1,6 +1,6 @@
 // Core
 import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
-import { BrowserModule, HammerModule } from '@angular/platform-browser';
+import { BrowserModule } from '@angular/platform-browser';
 import { FormsModule } from '@angular/forms';
 import { provideHttpClient } from '@angular/common/http';
 import { NgModule } from '@angular/core';
@@ -16,9 +16,6 @@ import { PageNotFoundModule } from './404-page/page-not-found.module';
 import { routes } from './app.routes';
 import { SharedModule } from './shared/shared.module';
 
-// External
-import 'hammerjs';
-
 @NgModule({
   declarations: [
     AppComponent,
@@ -31,8 +28,7 @@ import 'hammerjs';
     MaterialModule,
     PageNotFoundModule,
     RouterModule.forRoot(routes),
-    SharedModule.forRoot(),
-    HammerModule
+    SharedModule.forRoot()
   ],
   exports: [
     MaterialModule
