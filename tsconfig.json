@@ -15,10 +15,6 @@
     "types": [
       "jest"
     ],
-    "lib": [
-      "es2017",
-      "dom"
-    ],
     "module": "es2020",
     "baseUrl": "./",
     "useDefineForClassFields": false
