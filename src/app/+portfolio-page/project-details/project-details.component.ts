@@ -1,5 +1,5 @@
 // Core
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Subscription } from 'rxjs';
 import { Location } from '@angular/common';
@@ -10,6 +10,7 @@ import { ProjectDetailsService } from './project-details.service';
 @Component({
   selector: 'folio-project-details',
   templateUrl: 'project-details.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ProjectDetailsComponent implements OnInit {

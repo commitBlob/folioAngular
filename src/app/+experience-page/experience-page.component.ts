@@ -1,5 +1,5 @@
 // Core
-import { Component, ElementRef, OnInit, QueryList, ViewChildren } from '@angular/core';
+import { Component, ElementRef, OnInit, QueryList, ViewChildren, ChangeDetectionStrategy } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { forkJoin } from 'rxjs';
 
@@ -10,6 +10,7 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 @Component({
   selector: 'folio-xp',
   templateUrl: 'experience-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ExperiencePageComponent implements OnInit {

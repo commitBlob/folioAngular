@@ -1,5 +1,5 @@
 // Core
-import { Component, OnDestroy, OnInit } from '@angular/core';
+import { Component, OnDestroy, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormControl, FormGroup, NonNullableFormBuilder, Validators } from '@angular/forms';
 import { Meta, Title } from '@angular/platform-browser';
@@ -13,6 +13,7 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 @Component({
   selector: 'folio-contact',
   templateUrl: 'contact-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class ContactPageComponent implements OnInit, OnDestroy {

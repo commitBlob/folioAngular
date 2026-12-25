@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router } from '@angular/router';
 
@@ -10,6 +10,7 @@ import { PortfolioPageService } from './portfolio-page.service';
 @Component({
   selector: 'folio-portfolio',
   templateUrl: 'portfolio-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class PortfolioPageComponent implements OnInit {
