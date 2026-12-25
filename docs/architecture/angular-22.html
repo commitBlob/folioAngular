@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Folio Angular 21 Stack</title>
-<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 20.3 to 21.2 upgrade. Shows the change to how unit tests compile, the move to built-in template control flow, version and bundle tables, evidence that the site looks and behaves the same, and open risks. An engineering reference sheet with teal marking what changed.">
+<title>Folio Angular 22 Stack</title>
+<meta name="claude:search" content="Reference page for the folioAngular portfolio app after its Angular 21.2 to 22.3 upgrade. Shows how the gallery swipe moved from HammerJS to a small in-repo directive, the new flat lint config, version and bundle tables, evidence that the site looks and behaves the same, and open risks. An engineering reference sheet with teal marking what changed.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
   /* Layout concept: a reference sheet. A build-pipeline figure, then tables. Teal marks only what changed. */
@@ -129,52 +129,53 @@
 <body>
 <main>
   <header>
-    <p class="eyebrow">folioAngular · upgrade 20.3 to 21.2</p>
-    <h1>Same screens, newer test stack and templates.</h1>
-    <p class="lede">Angular 21 and Material 21, Jest 30, and every template moved to built-in control flow. The application builder, modules, routes, CI steps and Node are as before.</p>
+    <p class="eyebrow">folioAngular · upgrade 21.2 to 22.3</p>
+    <h1>Same screens, no more HammerJS.</h1>
+    <p class="lede">Angular and Material 22 on TypeScript 6. The gallery swipe is now an in-repo directive and lint runs on ESLint 10 flat config. The application builder, modules, routes, Jest stack and Node are as before.</p>
     <ul class="verdict">
-      <li><b>0.000%</b> change on 22 screens, a 28-stop walk and the contact form</li>
-      <li><b>167/167</b> unit tests</li>
-      <li><b>81.14%</b> mutation score, unchanged</li>
-      <li><b>201 → 202 kB</b> start-up transfer</li>
+      <li><b>0.000%</b> change on every screenshot, the route walk and the contact form</li>
+      <li><b>181/181</b> unit tests</li>
+      <li><b>81.14 → 82.46%</b> mutation score</li>
+      <li><b>202 → 197 kB</b> start-up transfer</li>
     </ul>
   </header>
   <section>
-    <h2>Why the test config changed</h2>
+    <h2>How a swipe reaches the gallery</h2>
     <figure>
-      <div class="diagram wide"><svg viewBox="0 0 880 236" role="img" aria-label="Before, the test config asked TypeScript for node resolution, which cannot see Angular 21 types. After, it inherits bundler resolution and the Jest preset keeps it while still emitting CommonJS."><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text class="rowlabel" x="10" y="22">Angular 21 with the old spec tsconfig</text><rect class="box old" x="10" y="34" width="240" height="68" rx="4"/><text class="t" x="130" y="58" text-anchor="middle">tsconfig.spec.json</text><text class="v " x="130" y="78" text-anchor="middle">moduleResolution: node</text><line x1="250" y1="68" x2="308" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box old" x="310" y="34" width="240" height="68" rx="4"/><text class="t" x="430" y="58" text-anchor="middle">ts-jest type-check</text><text class="v " x="430" y="78" text-anchor="middle">ignores package exports</text><line x1="550" y1="68" x2="608" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box bad" x="610" y="34" width="260" height="68" rx="4"/><text class="t" x="740" y="58" text-anchor="middle">19 of 25 suites fail</text><text class="v bad" x="740" y="78" text-anchor="middle">TS2307 on @angular/*</text><text class="rowlabel" x="10" y="142">Now</text><rect class="box chg" x="10" y="154" width="240" height="68" rx="4"/><text class="t" x="130" y="178" text-anchor="middle">tsconfig.spec.json</text><text class="v chg" x="130" y="198" text-anchor="middle">inherits bundler</text><line x1="250" y1="188" x2="308" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box chg" x="310" y="154" width="240" height="68" rx="4"/><text class="t" x="430" y="178" text-anchor="middle">jest-preset-angular 16</text><text class="v chg" x="430" y="198" text-anchor="middle">keeps bundler, emits CommonJS</text><line x1="550" y1="188" x2="608" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box chg" x="610" y="154" width="260" height="68" rx="4"/><text class="t" x="740" y="178" text-anchor="middle">25 suites pass</text><text class="v chg" x="740" y="198" text-anchor="middle">167 tests</text></svg></div>
-      <div class="legend"><span><i class="swatch"></i>what runs now</span><span><i class="swatch old"></i>replaced</span><span><i class="swatch bad"></i>the problem</span></div>
-      <figcaption>Angular 21 types resolve only through <code>package.json</code> exports. The preset patches a ts-jest internal to keep <code>bundler</code> resolution; if a later release breaks that, tests fail loudly with TS2307.</figcaption>
+      <div class="diagram wide"><svg viewBox="0 0 880 236" role="img" aria-label="Before, a touch on the gallery image went through HammerJS and Angular's HammerModule to the component. Now it goes through pointer events handled by the appSwipe directive."><defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs><text class="rowlabel" x="10" y="22">Before</text><rect class="box old" x="10" y="34" width="240" height="68" rx="4"/><text class="t" x="130" y="58" text-anchor="middle">Gallery image</text><text class="v " x="130" y="78" text-anchor="middle">(swipeleft) (swiperight)</text><line x1="250" y1="68" x2="308" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box old" x="310" y="34" width="240" height="68" rx="4"/><text class="t" x="430" y="58" text-anchor="middle">HammerModule + hammerjs</text><text class="v " x="430" y="78" text-anchor="middle">removed by Angular 22</text><line x1="550" y1="68" x2="608" y2="68" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box same" x="610" y="34" width="260" height="68" rx="4"/><text class="t" x="740" y="58" text-anchor="middle">ProjectDetailsComponent</text><text class="v " x="740" y="78" text-anchor="middle">next() / previous()</text><text class="rowlabel" x="10" y="142">Now</text><rect class="box chg" x="10" y="154" width="240" height="68" rx="4"/><text class="t" x="130" y="178" text-anchor="middle">Gallery image</text><text class="v chg" x="130" y="198" text-anchor="middle">Pointer Events</text><line x1="250" y1="188" x2="308" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box chg" x="310" y="154" width="240" height="68" rx="4"/><text class="t" x="430" y="178" text-anchor="middle">SwipeDirective</text><text class="v chg" x="430" y="198" text-anchor="middle">&gt;10px, &gt;0.3px/ms, horizontal</text><line x1="550" y1="188" x2="608" y2="188" stroke="currentColor" stroke-width="1.5" marker-end="url(#a1)"/><rect class="box same" x="610" y="154" width="260" height="68" rx="4"/><text class="t" x="740" y="178" text-anchor="middle">ProjectDetailsComponent</text><text class="v " x="740" y="198" text-anchor="middle">unchanged</text></svg></div>
+      <div class="legend"><span><i class="swatch"></i>new</span><span><i class="swatch old"></i>removed</span><span><i class="swatch same"></i>unchanged</span></div>
+      <figcaption>The directive keeps HammerJS's thresholds, direction mapping and image styles. Real mouse and touch input gave the same results on the old and new builds. It is checked in a browser by <code>gallery_swipe.py</code> in CI.</figcaption>
     </figure>
   </section>
   <section>
     <h2>What changed in the code</h2>
-    <div class="scroll"><table><thead><tr><th>Part</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Templates</td><td><code>*ngIf</code>, <code>*ngFor</code>, <code>ngSwitch</code></td><td><code>@if</code>, <code>@for</code>, <code>@switch</code> (11 files)</td></tr><tr><td>Change detection</td><td>Zone, implicit</td><td>Zone, via <code>provideZoneChangeDetection()</code> in <code>main.ts</code></td></tr><tr><td>Unit tests</td><td>Jest 29, preset 14</td><td>Jest 30, preset 16, <code>jest-environment-jsdom</code></td></tr><tr><td>Lint</td><td>angular-eslint 20</td><td>angular-eslint 21; old template syntax now fails</td></tr><tr><td>tsconfig <code>lib</code></td><td><code>es2017</code>, <code>dom</code></td><td>default for the target</td></tr></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Part</th><th>Before</th><th>After</th></tr></thead><tbody><tr><td>Swipe</td><td><code>HammerModule</code></td><td><code>appSwipe</code> directive</td></tr><tr><td>Change detection</td><td>implicit default</td><td><code>Eager</code> declared on 13 components; OnPush is now the default</td></tr><tr><td>Lint</td><td><code>.eslintrc.json</code> + copied presets</td><td><code>eslint.config.js</code>, same rules, some renamed</td></tr><tr><td>Templates</td><td>loose type checks</td><td><code>strictTemplates: true</code></td></tr><tr><td>TypeScript</td><td><code>baseUrl</code> set</td><td><code>baseUrl</code> removed, <code>strict: false</code> explicit</td></tr></tbody></table></div>
   </section>
   <section>
     <h2>Versions and size</h2>
-    <div class="scroll"><table><thead><tr><th>Item</th><th class=num>Before</th><th class=num>After</th><th>Note</th></tr></thead><tbody><tr><td>@angular/* framework</td><td>20.3.36</td><td>21.2.28</td><td>Target</td></tr><tr><td>CLI and build</td><td>20.3.43</td><td>21.2.34</td><td>Target</td></tr><tr><td>Material, CDK</td><td>20.2.14</td><td>21.2.14</td><td>Latest 21.x</td></tr><tr><td>angular-eslint</td><td>20.7.0</td><td>21.4.0</td><td>typescript-eslint stays 7</td></tr><tr><td>TypeScript</td><td>5.8.3</td><td>5.9.3</td><td>21 needs 5.9</td></tr><tr><td>Start-up bundle, raw</td><td>984.06 kB</td><td>995.85 kB</td><td>Warning at 1.05 MB</td></tr><tr><td>Start-up bundle, transfer</td><td>200.95 kB</td><td>201.71 kB</td><td>Estimated</td></tr></tbody></table></div>
+    <div class="scroll"><table><thead><tr><th>Item</th><th class=num>Before</th><th class=num>After</th><th>Note</th></tr></thead><tbody><tr><td>@angular/* framework</td><td class="num">21.2.28</td><td class="num">22.3.4</td><td>Target</td></tr><tr><td>CLI and build</td><td class="num">21.2.34</td><td class="num">22.3.2</td><td>Target</td></tr><tr><td>Material, CDK</td><td class="num">21.2.14</td><td class="num">22.3.5</td><td>Latest 22.x</td></tr><tr><td>angular-eslint</td><td class="num">21.4.0</td><td class="num">22.9.0</td><td>Needs ESLint 9 or 10</td></tr><tr><td>ESLint</td><td class="num">8.57</td><td class="num">10.17</td><td>typescript-eslint 8</td></tr><tr><td>TypeScript</td><td class="num">5.9.3</td><td class="num">6.0.3</td><td>Compiler needs 6.0</td></tr><tr><td>Start-up bundle, raw</td><td class="num">995.85 kB</td><td class="num">1.00 MB</td><td>Warning at 1.05 MB</td></tr><tr><td>Start-up bundle, transfer</td><td class="num">201.71 kB</td><td class="num">196.81 kB</td><td>Estimated</td></tr></tbody></table></div>
+    <p>Two shared chunks of about 300 kB each are now part of <code>main</code>, so the page no longer preloads them.</p>
   </section>
   <section>
     <h2>Evidence the app still behaves</h2>
     <ul class="plain">
-      <li>Visual diff against the Angular 20 baseline, desktop and mobile, dev server and production bundle: 0.000%.</li>
-      <li>Old and new production builds compared on 19 routes with every panel open: same text and same pixels.</li>
+      <li>Visual diff against the Angular 21 baseline, desktop and mobile, dev server and production bundle: 0.000%.</li>
+      <li>Old and new production builds on 19 routes with every panel open: same text and same pixels.</li>
       <li>Gallery swipe passes and the console is clean.</li>
-      <li>StrykerJS 10.2.0: 413 of 509 mutants killed before and after. Not comparable with the 7.3.0 figures of earlier upgrades.</li>
+      <li>StrykerJS 10.2.0: 413 of 509 mutants detected before, 456 of 553 after, the extra ones from new code such as the directive.</li>
     </ul>
   </section>
   <section>
     <h2>Open risks</h2>
-    <p class="note"><b>Angular 22 is the current release.</b> This step is one behind it.</p>
+    <p class="note"><b>Start-up size is close to its warning.</b> About 1.00 MB against a 1.05 MB budget.</p>
     <ul class="plain">
-      <li><b>Deprecated in the app:</b> <code>@angular/animations</code>, <code>HammerModule</code>, <code>platformBrowserDynamic</code>. Lint reports 13 warnings.</li>
-      <li><b>Lint stack is ageing:</b> ESLint 8 and typescript-eslint 7.</li>
-      <li><b>TypeScript 6</b> deprecates <code>baseUrl</code>, which the tsconfigs still set.</li>
+      <li><b>Deprecated in the app:</b> <code>@angular/animations</code> (removal planned for Angular 23) and <code>platformBrowserDynamic</code>.</li>
+      <li><b>TypeScript strict mode is off.</b></li>
+      <li><b>A page scroll cannot start on the gallery image</b> (<code>touch-action: none</code>, as before).</li>
       <li><b>Node 22 support ends in April 2027.</b></li>
     </ul>
   </section>
-  <footer>Verified on Node 22.24.0 / npm 10.9.9 at commit f1b8cc8. The repository is the source of truth; this page is a snapshot of the 20.3 to 21.2 step.</footer>
+  <footer>Verified on Node 22.24.0 at commit d2f872b. The repository is the source of truth; this page is a snapshot of the 21.2 to 22.3 step.</footer>
 </main>
 </body>
 </html>
