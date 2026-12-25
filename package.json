@@ -43,7 +43,7 @@
     "@angular/cli": "^20.3.43",
     "@angular/compiler-cli": "^20.3.36",
     "@angular/language-service": "^20.3.36",
-    "@types/jest": "^29.5.14",
+    "@types/jest": "^30.0.0",
     "@types/node": "^22.20.8",
     "@typescript-eslint/eslint-plugin": "^7.2.0",
     "@typescript-eslint/parser": "^7.2.0",
@@ -52,8 +52,10 @@
     "eslint-plugin-import": "~2.32.0",
     "eslint-plugin-jsdoc": "~39.9.1",
     "eslint-plugin-prefer-arrow": "~1.2.3",
-    "jest": "^29.7.0",
-    "jest-preset-angular": "~14.6.2",
+    "jest": "^30.5.2",
+    "jest-environment-jsdom": "^30.5.2",
+    "jest-preset-angular": "~16.2.0",
+    "jsdom": "^26.1.0",
     "ts-jest": "^29.4.15",
     "typescript": "5.8.3"
   }
