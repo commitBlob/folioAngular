@@ -153,3 +153,7 @@ Anchors re-verified and bumped to `cfe66eb` (`package.json`, `angular.json`, `br
 ## [2026-12-25] update | Angular 20.3 → 21.2 upgrade (core/CLI 21.2, Material 21.2, TypeScript 5.9.3, Jest 30; Node 22 unchanged)
 
 Anchors `package.json` and `app.component.html` re-verified and bumped to `f1b8cc8`. Changes reflected: built-in control flow in all templates; `provideZoneChangeDetection()` in `main.ts`; `jest-preset-angular` 16 on Jest 30; spec tsconfig inherits `bundler` resolution; template line citations moved. Verified: lint, 167 tests, `build:prod`, visual diff 0.000% against 20.3 (dev and prod), rendered DOM of old and new builds with all panels open (text and pixels identical), StrykerJS 10.2.0 81.14% before and after.
+
+## [2026-12-25] update | Angular 21.2 → 22.3 upgrade (core/CLI 22.3, Material 22.3, TypeScript 6.0.3, ESLint 10 flat config; Node 22.24.0 unchanged)
+
+Stale anchors re-verified and bumped to `d2f872b`. Changes reflected: `changeDetection: Eager` on every component; HammerJS replaced by `SwipeDirective`; `.eslintrc.json` and `tools/eslint/` replaced by `eslint.config.js`; `strictTemplates: true`, `strict: false`, `baseUrl` removed; line citations shifted to match. Verified: lint, 181 tests, screenshots 0.000%, mutation 82.46%.

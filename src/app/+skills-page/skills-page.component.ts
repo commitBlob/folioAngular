@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 
 // App specific
@@ -13,6 +13,7 @@ import moment from 'moment';
 @Component({
   selector: 'folio-skills',
   templateUrl: 'skills-page.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class SkillsPageComponent implements OnInit {

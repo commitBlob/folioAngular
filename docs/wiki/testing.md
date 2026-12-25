@@ -29,7 +29,7 @@ roots: ['<rootDir>/src']
 ```
 (`jest.config.js:1-4`). The preset supplies the `jsdom` environment and the transform for `.ts`, `.html` and Angular’s `.mjs` files. The `transform` block (`jest.config.js:6-11`) only repoints `ts-jest` at `src/tsconfig.spec.json`.
 
-**Coverage and the cache.** `ts-jest` compiles with types, so branch coverage measures real logic (62/62). A warm Jest cache can hold files compiled by an older TypeScript and report a different number than CI; run `npx jest --clearCache` after any TypeScript, tsconfig or Jest upgrade. Since Angular 13, `TestBed` destroys the test module after each test by default.
+**Coverage and the cache.** `ts-jest` compiles with types, so branch coverage measures real logic (77/77). A warm Jest cache can hold files compiled by an older TypeScript and report a different number than CI; run `npx jest --clearCache` after any TypeScript, tsconfig or Jest upgrade. Since Angular 13, `TestBed` destroys the test module after each test by default.
 
 Coverage (`jest.config.js:12-29`):
 - `collectCoverageFrom`: `src/app/**/*.ts` **excluding** `**/*.module.ts`, `**/*.routes.ts`, `**/*.spec.ts`, `src/testing/**`.

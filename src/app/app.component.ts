@@ -1,5 +1,5 @@
 // Core
-import { Component } from '@angular/core';
+import { Component, ChangeDetectionStrategy } from '@angular/core';
 
 // App specific
 import { BrowserDetectService } from './shared/browser-detect/browser-detect.service';
@@ -9,6 +9,7 @@ import { routerAnimation } from './animations';
   selector: 'app-root',
   templateUrl: './app.component.html',
   animations: [routerAnimation],
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class AppComponent {

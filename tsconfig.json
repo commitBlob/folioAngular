@@ -5,6 +5,8 @@
     "outDir": "./dist/out-tsc",
     "esModuleInterop": true,
     "sourceMap": true,
+    // TypeScript 6 turns strict on by default; this code base has not adopted it.
+    "strict": false,
     "declaration": false,
     "moduleResolution": "bundler",
     "experimentalDecorators": true,
@@ -16,7 +18,6 @@
       "jest"
     ],
     "module": "es2020",
-    "baseUrl": "./",
     "useDefineForClassFields": false
   }
 }

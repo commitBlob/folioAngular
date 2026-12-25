@@ -1,5 +1,5 @@
 // Core
-import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, ChangeDetectionStrategy } from '@angular/core';
 
 // App specific
 import { NavigationInteface } from './navigation.inteface';
@@ -8,6 +8,7 @@ import { NavigationService } from './navigation.service';
 @Component({
   selector: 'folio-navigation',
   templateUrl: 'navigation.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class NavigationComponent implements OnInit {

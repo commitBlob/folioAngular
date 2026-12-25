@@ -12,7 +12,7 @@ Plain-English business rules (what each page does and why, edge cases, legacy wo
 
 ## Toolchain
 
-Node 22.24.0 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 21.2 needs `^20.19.0 || ^22.12.0 || >=24.0.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
+Node 22.24.0 is the pinned toolchain version (`.nvmrc`, also read by CI); Angular CLI 22.3 needs `^22.22.3 || ^24.15.0 || >=26.0.0`. Run `nvm use` before installing. The lockfile is v2 (kept by npm 10).
 
 ## Commands
 
@@ -24,12 +24,12 @@ npm run build:gh-pages # Production build with --base-href /folioAngular/ (used 
 npm test               # Jest unit tests
 npm run test:watch     # Jest in watch mode
 npm run test:ci        # Jest with coverage (CI mode; thresholds in jest.config.js)
-npm run lint           # ESLint (angular-eslint; .eslintrc.json, shared rules in tools/eslint/)
+npm run lint           # ESLint 10 (angular-eslint; flat config in eslint.config.js)
 ```
 
 ## Architecture
 
-Angular 21.2 portfolio SPA (Ivy renderer, Angular CLI 21.2 with the `@angular/build` application builder (esbuild; output in `dist/`), RxJS 6 without `rxjs-compat`, TypeScript 5.9, Angular Material 21 with MDC components). The app is NgModule-based: every component, directive and pipe declared in a module needs `standalone: false` (the default is standalone from Angular 19; `angular.json` makes `ng generate` add the flag). Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend. HTTP is wired with `provideHttpClient()` in `AppModule`: an interceptor must be registered with `withInterceptors(...)`, because a class registered under `HTTP_INTERCEPTORS` is silently ignored.
+Angular 22.3 portfolio SPA (Ivy renderer, Angular CLI 22.3 with the `@angular/build` application builder (esbuild; output in `dist/`), RxJS 6 without `rxjs-compat`, TypeScript 6.0 (`strict: false`), Angular Material 22 with MDC components). The app is NgModule-based: every component, directive and pipe declared in a module needs `standalone: false` (the default is standalone from Angular 19; `angular.json` makes `ng generate` add the flag). Components are OnPush by default from Angular 22: every existing component declares `changeDetection: ChangeDetectionStrategy.Eager`, and a new one needs it too unless it is written for OnPush. Workspace config is `angular.json`. All data is static JSON fetched via `HttpClient` from `./assets/data/projectdissimilar/*.json` — there is no backend. HTTP is wired with `provideHttpClient()` in `AppModule`: an interceptor must be registered with `withInterceptors(...)`, because a class registered under `HTTP_INTERCEPTORS` is silently ignored.
 
 ### Feature modules (`src/app/+*-page/`)
 

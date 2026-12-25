@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ChangeDetectionStrategy } from '@angular/core';
 import { Location } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -10,6 +10,7 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 @Component({
   selector: 'faqs-block',
   templateUrl: 'faqs-block.component.html',
+  changeDetection: ChangeDetectionStrategy.Eager,
   standalone: false
 })
 export class FaqsBlockComponent implements OnInit {
