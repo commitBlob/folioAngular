@@ -11,7 +11,9 @@ import { AiCapability, CertificationGroup, SkillGroup, SkillsInterface } from '.
 import moment from 'moment';
 
 const SKILL_GROUPS: Pick<SkillGroup, 'category' | 'title'>[] = [
-  { category: 'ai', title: 'AI' },
+  { category: 'ai', title: 'Applied AI' },
+  { category: 'architecture', title: 'Architecture' },
+  { category: 'consulting', title: 'Consulting and leadership' },
   { category: 'engineering', title: 'Engineering' },
   { category: 'cloud', title: 'Cloud and delivery' },
   { category: 'earlier', title: 'Earlier in my career' }

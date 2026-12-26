@@ -2,10 +2,10 @@
 
 ## SKIL — Skills
 
-The Skills page (called "Superpowers" in the menu) has four parts: an introduction, what Maro does with AI, his certifications, and a toolkit listing each technology with how long he has used it.
+The Skills page (called "Superpowers" in the menu) has four parts: an introduction, what Maro does, his certifications, and a toolkit listing each technology with how long he has used it.
 
 > **SKIL-BR-001**
-> **Rule:** Skills appear in four groups, always in this order: AI, Engineering, Cloud and delivery, Earlier in my career. Each skill names its group in the content file and keeps its content-file order inside the group. A group with no skills is not shown, and a skill with an unknown group does not appear at all.
+> **Rule:** Skills appear in six groups, always in this order: Applied AI, Architecture, Consulting and leadership, Engineering, Cloud and delivery, Earlier in my career. Each skill names its group in the content file and keeps its content-file order inside the group. A group with no skills is not shown, and a skill with an unknown group does not appear at all.
 > **Why (inferred):** Inferred: puts current, architecture-relevant skills ahead of older ones.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
@@ -13,7 +13,7 @@ The Skills page (called "Superpowers" in the menu) has four parts: an introducti
 > **SKIL-BR-002**
 > **Rule:** A skill's experience is worked out one of two ways. A skill still in active use stores the date Maro started, and the page works out the time since then, so the figure grows by itself. A skill no longer in use stores a fixed number of months, which never changes.
 > **Why (inferred):** Inferred: past skills have a closed history ("used for 9 months") while current ones keep accumulating.
-> **Confidence:** High (explicit in the page; the content file follows this: 20 of 36 skills are in active use)
+> **Confidence:** High (explicit in the page; the content file follows this: 20 of the 36 skills with recorded experience are in active use; 30 more record none)
 > **Status:** Active
 
 > **SKIL-BR-003**
@@ -30,7 +30,7 @@ The Skills page (called "Superpowers" in the menu) has four parts: an introducti
 | **Source of the length** | Time since the stored start date | The stored month count |
 
 > **SKIL-BR-004**
-> **Rule:** The experience label is always visible next to the skill name.
+> **Rule:** The experience label is always visible next to the skill name. A skill with no recorded experience, such as line management, shows no label.
 > **Why (inferred):** Inferred: the earlier hover-only label could not be seen on touch screens.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
@@ -42,7 +42,7 @@ The Skills page (called "Superpowers" in the menu) has four parts: an introducti
 > **Status:** Active
 
 > **SKIL-BR-006**
-> **Rule:** Each AI capability shows a summary, the tools involved and one link to supporting evidence. The link opens a page on this site, or an outside address in a new tab.
+> **Rule:** Each capability (AI, architecture, consulting or leadership) shows a summary, the tools involved and one link to supporting evidence. The link opens a page on this site, or an outside address in a new tab.
 > **Why (inferred):** Inferred: claims are backed by work the visitor can check.
 > **Confidence:** High (covered by a test)
 > **Status:** Active

@@ -55,7 +55,7 @@ describe('SkillsPageComponent', () => {
     ] as any;
     component.groupSkills();
     expect(component.skillGroups.map(group => [group.title, group.skills.map(skill => skill.name)])).toEqual([
-      ['AI', ['b', 'a']],
+      ['Applied AI', ['b', 'a']],
       ['Earlier in my career', ['old']]
     ]);
   });
@@ -123,7 +123,8 @@ describe('SkillsPageComponent template', () => {
         { provide: SkillsPageService, useValue: {
           getSkillsList: () => of([
             { name: 'Python', category: 'ai', 'font-awesome': true, icon: 'fab fa-python', activeUsage: false, experience: 18 },
-            { name: 'RAG', category: 'ai', icon: 'data:image/png;base64,AA==', activeUsage: true, experience: '01-01-2000' }
+            { name: 'RAG', category: 'ai', icon: 'data:image/png;base64,AA==', activeUsage: true, experience: '01-01-2000' },
+            { name: 'Line management', category: 'consulting', 'font-awesome': true, icon: 'fas fa-users' }
           ]),
           getSkillsContent: () => of([{ title: 'Architect', content: '<p>Intro</p>' }]),
           getAiCapabilities: () => of([
@@ -158,8 +159,10 @@ describe('SkillsPageComponent template', () => {
     expect(items[1].textContent).toContain('First');
   });
 
-  it('shows the experience of every skill without hovering', () => {
+  it('shows experience without hovering, and no label for a skill without one', () => {
     const labels = Array.from(page.querySelectorAll('.toolkit__experience')).map(label => label.textContent);
+    expect(page.querySelectorAll('.toolkit li').length).toBe(3);
+    expect(labels.length).toBe(2);
     expect(labels[0]).toBe('1.5 y');
     expect(labels[1]).toMatch(/^\d+ y$/);
   });

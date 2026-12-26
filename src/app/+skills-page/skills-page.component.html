@@ -10,7 +10,7 @@
   @if (aiCapabilities.length) {
     <section aria-labelledby="ai-capabilities-title">
       <span class="tag__ai-capabilities-start"></span>
-      <h2 id="ai-capabilities-title">What I do with AI</h2>
+      <h2 id="ai-capabilities-title">What I do</h2>
       <ul class="capabilities">
         @for (capability of aiCapabilities; track capability.name) {
           <li class="capability">
@@ -80,7 +80,9 @@
                   }
                 </span>
                 <span class="toolkit__name">{{skill.name}}</span>
-                <span class="toolkit__experience">{{skill.activeUsage ? calculateExperience(skill.experience) : convertMonths(skill.experience)}}</span>
+                @if (skill.experience) {
+                  <span class="toolkit__experience">{{skill.activeUsage ? calculateExperience(skill.experience) : convertMonths(skill.experience)}}</span>
+                }
               </li>
             }
           </ul>

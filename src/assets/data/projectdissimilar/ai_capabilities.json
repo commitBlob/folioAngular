@@ -1,17 +1,31 @@
 [
   {
     "name": "Solution architecture",
-    "summary": "I turn a business problem into an AI design that can be costed, governed and delivered. I set the AI capability roadmap at Cafcass and have contributed to pre-sales on more than £12m of UK public sector AI work.",
+    "summary": "I turn a business problem into an AI design that can be costed, governed and delivered. I set the AI capability roadmap at Cafcass and carried out the technical review of a RAG system for a government department.",
     "tools": [
       "Solution design",
       "AI roadmaps",
       "Technical review",
-      "Azure",
-      "AWS"
+      "Systems integration",
+      "Cost estimation"
     ],
     "evidence": {
-      "label": "See my experience",
+      "label": "Cafcass and DSIT experience",
       "route": "/experience"
+    }
+  },
+  {
+    "name": "Consulting and pre-sales",
+    "summary": "I work in a consultancy, so the job starts with the client's problem and not the technology. I have contributed to pre-sales on more than £12m of UK public sector AI work.",
+    "tools": [
+      "Pre-sales",
+      "Bid design",
+      "Stakeholder engagement",
+      "Operating models"
+    ],
+    "evidence": {
+      "label": "The other side of ROI in AI",
+      "url": "https://www.version1.com/blog/the-other-side-of-roi-in-ai-managing-mistakes/"
     }
   },
   {
@@ -83,6 +97,21 @@
     "evidence": {
       "label": "Custom Instructions Workshop",
       "route": "/portfolio/10"
+    }
+  },
+  {
+    "name": "Leading people",
+    "summary": "I have been a line manager, and I still coach. I took five senior engineers from shadowing to leading their own department within a quarter, and wrote the job specs and interview frameworks for AI roles at Cafcass.",
+    "tools": [
+      "Line management",
+      "Coaching",
+      "Mentoring",
+      "Technical hiring",
+      "Training plans"
+    ],
+    "evidence": {
+      "label": "See my experience",
+      "route": "/experience"
     }
   }
 ]

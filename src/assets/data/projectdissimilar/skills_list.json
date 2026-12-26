@@ -286,5 +286,185 @@
       "experience":"36",
       "activeUsage":false,
       "category":"earlier"
+   },
+   {
+      "name":"Agentic patterns",
+      "icon":"fas fa-robot",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"MCP servers",
+      "icon":"fas fa-plug",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"Claude Skills",
+      "icon":"fas fa-puzzle-piece",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"LangGraph",
+      "icon":"fas fa-project-diagram",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"LLM evaluation",
+      "icon":"fas fa-vial",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"Guardrails",
+      "icon":"fas fa-shield-alt",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"Responsible AI",
+      "icon":"fas fa-balance-scale",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"Multi-modal output",
+      "icon":"fas fa-images",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"PyTorch",
+      "icon":"fas fa-fire",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"Azure AI Services",
+      "icon":"fas fa-microchip",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"Amazon Kiro",
+      "icon":"fas fa-code",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"Gemini Code Assist",
+      "icon":"fas fa-magic",
+      "font-awesome":true,
+      "category":"ai"
+   },
+   {
+      "name":"Solution design",
+      "icon":"fas fa-sitemap",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"Technical review",
+      "icon":"fas fa-clipboard-check",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"AI roadmaps",
+      "icon":"fas fa-map",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"Systems integration",
+      "icon":"fas fa-exchange-alt",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"Legacy modernisation",
+      "icon":"fas fa-cogs",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"Privacy by design",
+      "icon":"fas fa-user-shield",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"Security standards (NCSC, OWASP)",
+      "icon":"fas fa-lock",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"AI governance (ATRS, EU AI Act)",
+      "icon":"fas fa-balance-scale",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"GDS Service Standard",
+      "icon":"fas fa-tasks",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"Cost estimation",
+      "icon":"fas fa-coins",
+      "font-awesome":true,
+      "category":"architecture"
+   },
+   {
+      "name":"Pre-sales and bids",
+      "icon":"fas fa-handshake",
+      "font-awesome":true,
+      "category":"consulting"
+   },
+   {
+      "name":"Stakeholder engagement",
+      "icon":"fas fa-comments",
+      "font-awesome":true,
+      "category":"consulting"
+   },
+   {
+      "name":"Operating model design",
+      "icon":"fas fa-project-diagram",
+      "font-awesome":true,
+      "category":"consulting"
+   },
+   {
+      "name":"Adoption planning",
+      "icon":"fas fa-tasks",
+      "font-awesome":true,
+      "category":"consulting"
+   },
+   {
+      "name":"Workshops and training",
+      "icon":"fas fa-chalkboard-teacher",
+      "font-awesome":true,
+      "category":"consulting"
+   },
+   {
+      "name":"Coaching and mentoring",
+      "icon":"fas fa-user-friends",
+      "font-awesome":true,
+      "category":"consulting"
+   },
+   {
+      "name":"Line management",
+      "icon":"fas fa-users",
+      "font-awesome":true,
+      "category":"consulting"
+   },
+   {
+      "name":"Technical hiring",
+      "icon":"fas fa-user-plus",
+      "font-awesome":true,
+      "category":"consulting"
    }
 ]
