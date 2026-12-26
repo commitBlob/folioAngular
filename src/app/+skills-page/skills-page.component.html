@@ -1,41 +1,93 @@
 <span class="tag__body-start"></span>
-<div class="skills-container-wrapper">
+<div class="skills-page">
   @if (skillsContent) {
-    <div [innerHtml]="skillsContent.content"></div>
+    <header class="skills-page__intro">
+      <h1>{{skillsContent.title}}</h1>
+      <div [innerHtml]="skillsContent.content"></div>
+    </header>
   }
-  <span class="tag__skills-list-start"></span>
-  <ul>
-    @for (faIcon of fontAwesomeList; track faIcon) {
-      <li>
-        @if (faIcon.activeUsage) {
-          <p class="xp" [innerHtml]="calculateExperience(faIcon.experience)"></p>
-        } @else {
-          <p class="xp" [innerHtml]="convertMonths(faIcon.experience)"></p>
+
+  @if (aiCapabilities.length) {
+    <section aria-labelledby="ai-capabilities-title">
+      <span class="tag__ai-capabilities-start"></span>
+      <h2 id="ai-capabilities-title">What I do with AI</h2>
+      <ul class="capabilities">
+        @for (capability of aiCapabilities; track capability.name) {
+          <li class="capability">
+            <h3>{{capability.name}}</h3>
+            <p>{{capability.summary}}</p>
+            <ul class="capability__tools">
+              @for (tool of capability.tools; track tool) {
+                <li>{{tool}}</li>
+              }
+            </ul>
+            @if (capability.evidence.route) {
+              <a class="capability__evidence" [routerLink]="capability.evidence.route">{{capability.evidence.label}}</a>
+            } @else {
+              <a class="capability__evidence" [href]="capability.evidence.url" target="_blank" rel="noopener noreferrer">{{capability.evidence.label}}</a>
+            }
+          </li>
         }
-        <div class="icon-wrapper">
-          <i [class]="faIcon.icon"></i>
-        </div>
-        <div class="skill">
-          <p>{{faIcon.name}}</p>
-        </div>
-      </li>
-    }
-    @for (customIcon of customIconsList; track customIcon) {
-      <li>
-        @if (customIcon.activeUsage) {
-          <p class="xp" [innerHtml]="calculateExperience(customIcon.experience)"></p>
-        } @else {
-          <p class="xp" [innerHtml]="convertMonths(customIcon.experience)"></p>
+      </ul>
+      <span class="tag__ai-capabilities-end"></span>
+    </section>
+  }
+
+  @if (certifications.length) {
+    <section aria-labelledby="certifications-title">
+      <span class="tag__certifications-start"></span>
+      <h2 id="certifications-title">Certifications</h2>
+      <div class="certifications">
+        @for (group of certifications; track group.issuer) {
+          <div class="certifications__group">
+            <h3>{{group.issuer}}</h3>
+            <ul>
+              @for (certification of group.items; track certification.name) {
+                <li>
+                  <span class="certifications__name">
+                    @if (certification.url) {
+                      <a [href]="certification.url" target="_blank" rel="noopener noreferrer">{{certification.name}}</a>
+                    } @else {
+                      {{certification.name}}
+                    }
+                  </span>
+                  <span class="certifications__detail">{{certification.year || certification.note}}</span>
+                </li>
+              }
+            </ul>
+          </div>
         }
-        <div class="icon-wrapper">
-          <img [src]="customIcon.icon" class="stack-icon">
+      </div>
+      <span class="tag__certifications-end"></span>
+    </section>
+  }
+
+  @if (skillGroups.length) {
+    <section aria-labelledby="toolkit-title">
+      <span class="tag__skills-list-start"></span>
+      <h2 id="toolkit-title">Toolkit</h2>
+      @for (group of skillGroups; track group.category) {
+        <div class="toolkit" [class.toolkit--earlier]="group.category === 'earlier'">
+          <h3>{{group.title}}</h3>
+          <ul>
+            @for (skill of group.skills; track skill.name) {
+              <li>
+                <span class="toolkit__icon">
+                  @if (skill['font-awesome']) {
+                    <i aria-hidden="true" [class]="skill.icon"></i>
+                  } @else {
+                    <img [src]="skill.icon" alt="">
+                  }
+                </span>
+                <span class="toolkit__name">{{skill.name}}</span>
+                <span class="toolkit__experience">{{skill.activeUsage ? calculateExperience(skill.experience) : convertMonths(skill.experience)}}</span>
+              </li>
+            }
+          </ul>
         </div>
-        <div class="skill">
-          <p>{{customIcon.name}}</p>
-        </div>
-      </li>
-    }
-  </ul>
-  <span class="tag__skills-list-end"></span>
+      }
+      <span class="tag__skills-list-end"></span>
+    </section>
+  }
 </div>
 <span class="tag__body-end"></span>

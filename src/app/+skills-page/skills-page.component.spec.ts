@@ -1,6 +1,7 @@
 import { NO_ERRORS_SCHEMA } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { Meta, Title } from '@angular/platform-browser';
+import { RouterModule } from '@angular/router';
 import { of } from 'rxjs';
 import moment from 'moment';
 
@@ -20,10 +21,12 @@ describe('SkillsPageComponent', () => {
 
     const skillsService = {
       getSkillsList: () => of([
-        { name: 'a', 'font-awesome': true },
-        { name: 'b' }
+        { name: 'a', category: 'ai' },
+        { name: 'b', category: 'earlier' }
       ]),
-      getSkillsContent: () => of([{ blurb: 'hi' }])
+      getSkillsContent: () => of([{ blurb: 'hi' }]),
+      getAiCapabilities: () => of([{ name: 'MCP' }]),
+      getCertifications: () => of([{ issuer: 'Anthropic', items: [] }])
     };
 
     TestBed.configureTestingModule({
@@ -44,14 +47,17 @@ describe('SkillsPageComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('explodeSkillsList splits font-awesome from custom icons', () => {
+  it('groupSkills groups by category in display order and drops empty groups', () => {
     component.skills = [
-      { name: 'a', 'font-awesome': true },
-      { name: 'b' }
+      { name: 'old', category: 'earlier' },
+      { name: 'b', category: 'ai' },
+      { name: 'a', category: 'ai' }
     ] as any;
-    component.explodeSkillsList();
-    expect(component.fontAwesomeList.length).toBe(1);
-    expect(component.customIconsList.length).toBe(1);
+    component.groupSkills();
+    expect(component.skillGroups.map(group => [group.title, group.skills.map(skill => skill.name)])).toEqual([
+      ['AI', ['b', 'a']],
+      ['Earlier in my career', ['old']]
+    ]);
   });
 
   it('convertMonths returns months under a year and rounded years above', () => {
@@ -90,11 +96,12 @@ describe('SkillsPageComponent', () => {
     expect(component.calculateExperience('01-01-2000')).toMatch(/ y$/);
   });
 
-  it('ngOnInit loads skills and skills content', () => {
+  it('ngOnInit loads skills, skills content, AI capabilities and certifications', () => {
     component.ngOnInit();
     expect(component.skills.length).toBe(2);
-    expect(component.fontAwesomeList.length).toBe(1);
-    expect(component.customIconsList.length).toBe(1);
+    expect(component.skillGroups.length).toBe(2);
+    expect(component.aiCapabilities).toEqual([{ name: 'MCP' }]);
+    expect(component.certifications).toEqual([{ issuer: 'Anthropic', items: [] }]);
     expect(component.skillsContent).toEqual({ blurb: 'hi' });
   });
 
@@ -102,5 +109,58 @@ describe('SkillsPageComponent', () => {
     component.setMetaData();
     expect(title.setTitle).toHaveBeenCalledWith('TITLE | Skills');
     expect(meta.addTag).toHaveBeenCalledWith({ name: 'description', content: 'Skills Page' });
+  });
+});
+
+describe('SkillsPageComponent template', () => {
+  let page: HTMLElement;
+
+  beforeEach(() => {
+    TestBed.configureTestingModule({
+      imports: [RouterModule.forRoot([])],
+      declarations: [SkillsPageComponent],
+      providers: [
+        { provide: SkillsPageService, useValue: {
+          getSkillsList: () => of([
+            { name: 'Python', category: 'ai', 'font-awesome': true, icon: 'fab fa-python', activeUsage: false, experience: 18 },
+            { name: 'RAG', category: 'ai', icon: 'data:image/png;base64,AA==', activeUsage: true, experience: '01-01-2000' }
+          ]),
+          getSkillsContent: () => of([{ title: 'Architect', content: '<p>Intro</p>' }]),
+          getAiCapabilities: () => of([
+            { name: 'Agents', summary: 's', tools: ['Claude Code'], evidence: { label: 'Quiz', route: '/portfolio/12' } },
+            { name: 'MCP', summary: 's', tools: [], evidence: { label: 'Repo', url: 'https://example.com/repo' } }
+          ]),
+          getCertifications: () => of([{ issuer: 'Anthropic', items: [
+            { name: 'Linked', year: '2026', url: 'https://example.com/badge' },
+            { name: 'Plain', note: 'First' }
+          ] }])
+        } },
+        { provide: Meta, useValue: metaSpy() },
+        { provide: Title, useValue: titleSpy() },
+        { provide: MetaTagsService, useValue: metaTagsServiceStub() }
+      ]
+    });
+    const fixture = TestBed.createComponent(SkillsPageComponent);
+    fixture.detectChanges();
+    page = fixture.nativeElement;
+  });
+
+  it('links each AI capability to its evidence, on this site or outside it', () => {
+    const links = Array.from(page.querySelectorAll('.capability__evidence')).map(link => link.getAttribute('href'));
+    expect(links).toEqual(['/portfolio/12', 'https://example.com/repo']);
+  });
+
+  it('links a certification only when it has a credential url', () => {
+    const items = page.querySelectorAll('.certifications li');
+    expect(items[0].querySelector('a').getAttribute('href')).toBe('https://example.com/badge');
+    expect(items[0].textContent).toContain('2026');
+    expect(items[1].querySelector('a')).toBeNull();
+    expect(items[1].textContent).toContain('First');
+  });
+
+  it('shows the experience of every skill without hovering', () => {
+    const labels = Array.from(page.querySelectorAll('.toolkit__experience')).map(label => label.textContent);
+    expect(labels[0]).toBe('1.5 y');
+    expect(labels[1]).toMatch(/^\d+ y$/);
   });
 });

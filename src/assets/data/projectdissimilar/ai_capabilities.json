@@ -1,0 +1,88 @@
+[
+  {
+    "name": "Solution architecture",
+    "summary": "I turn a business problem into an AI design that can be costed, governed and delivered. I set the AI capability roadmap at Cafcass and have contributed to pre-sales on more than £12m of UK public sector AI work.",
+    "tools": [
+      "Solution design",
+      "AI roadmaps",
+      "Technical review",
+      "Azure",
+      "AWS"
+    ],
+    "evidence": {
+      "label": "See my experience",
+      "route": "/experience"
+    }
+  },
+  {
+    "name": "Agentic engineering",
+    "summary": "I build reusable Claude Skills that read call transcripts and questionnaires and draft tailored deliverables, which has saved around 180 hours of manual analysis. I also ship software with multi-model agent workflows.",
+    "tools": [
+      "Claude Code",
+      "Claude Skills",
+      "Claude API",
+      "Agent workflows"
+    ],
+    "evidence": {
+      "label": "CCA Foundations Practice Quiz",
+      "route": "/portfolio/12"
+    }
+  },
+  {
+    "name": "Model Context Protocol",
+    "summary": "I connect models to the systems and standards they need. GDS-MCP is my prototype server that gives an assistant accessible, GOV.UK-style component patterns.",
+    "tools": [
+      "MCP servers",
+      "Tool design",
+      "GOV.UK Design System"
+    ],
+    "evidence": {
+      "label": "GDS-MCP on GitHub",
+      "url": "https://github.com/commitBlob/playground"
+    }
+  },
+  {
+    "name": "Retrieval and knowledge systems",
+    "summary": "I design search and RAG pipelines that ground answers in an organisation's own content. The first, a semantic search portal with Teams integration, reached more than 8,000 employees.",
+    "tools": [
+      "RAG",
+      "LangChain",
+      "LangGraph",
+      "Azure AI Services"
+    ],
+    "evidence": {
+      "label": "Knowledge Discovery Portal",
+      "route": "/portfolio/11"
+    }
+  },
+  {
+    "name": "Evaluation and responsible AI",
+    "summary": "I measure model output before anyone relies on it, for accuracy and for readability. Audit trails, access controls, privacy by design and UK data residency are part of the build.",
+    "tools": [
+      "ROUGE",
+      "Cosine similarity",
+      "Flesch-Kincaid",
+      "Guardrails",
+      "ATRS",
+      "EU AI Act"
+    ],
+    "evidence": {
+      "label": "Cafcass AI Scribe",
+      "route": "/portfolio/8"
+    }
+  },
+  {
+    "name": "AI adoption at scale",
+    "summary": "I help departments get real use out of AI coding assistants, in a programme covering more than 1,000 engineers. That means readiness assessments, adoption plans, workshops and coaching.",
+    "tools": [
+      "Claude Code",
+      "GitHub Copilot",
+      "Amazon Kiro",
+      "Gemini Code Assist"
+    ],
+    "evidence": {
+      "label": "Custom Instructions Workshop",
+      "route": "/portfolio/10"
+    }
+  }
+]

@@ -5,10 +5,17 @@ import { Meta, Title } from '@angular/platform-browser';
 // App specific
 import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 import { SkillsPageService } from './skills-page.service';
-import { SkillsInterface } from './skills.interface';
+import { AiCapability, CertificationGroup, SkillGroup, SkillsInterface } from './skills.interface';
 
 // Moment
 import moment from 'moment';
+
+const SKILL_GROUPS: Pick<SkillGroup, 'category' | 'title'>[] = [
+  { category: 'ai', title: 'AI' },
+  { category: 'engineering', title: 'Engineering' },
+  { category: 'cloud', title: 'Cloud and delivery' },
+  { category: 'earlier', title: 'Earlier in my career' }
+];
 
 @Component({
   selector: 'folio-skills',
@@ -19,8 +26,9 @@ import moment from 'moment';
 export class SkillsPageComponent implements OnInit {
 
   skills: SkillsInterface[] = [];
-  fontAwesomeList: SkillsInterface[] = [];
-  customIconsList: SkillsInterface[] = [];
+  skillGroups: SkillGroup[] = [];
+  aiCapabilities: AiCapability[] = [];
+  certifications: CertificationGroup[] = [];
   skillsContent: any;
   pageName = 'Skills';
 
@@ -30,10 +38,10 @@ export class SkillsPageComponent implements OnInit {
               private meta: Meta) {
   }
 
-  explodeSkillsList() {
-    this.skills.forEach((value) => {
-      value['font-awesome'] ? this.fontAwesomeList.push(value) : this.customIconsList.push(value);
-    });
+  groupSkills(): void {
+    this.skillGroups = SKILL_GROUPS
+      .map(group => ({ ...group, skills: this.skills.filter(skill => skill.category === group.category) }))
+      .filter(group => group.skills.length > 0);
   }
 
   convertMonths(months) {
@@ -67,10 +75,16 @@ export class SkillsPageComponent implements OnInit {
     this.setMetaData();
     this.skillsService.getSkillsList().subscribe((res) => {
       this.skills = res;
-      this.explodeSkillsList();
+      this.groupSkills();
     });
     this.skillsService.getSkillsContent().subscribe((res) => {
       this.skillsContent = res[0];
+    });
+    this.skillsService.getAiCapabilities().subscribe((res) => {
+      this.aiCapabilities = res;
+    });
+    this.skillsService.getCertifications().subscribe((res) => {
+      this.certifications = res;
     });
   }
 

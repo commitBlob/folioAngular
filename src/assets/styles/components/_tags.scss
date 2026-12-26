@@ -342,4 +342,44 @@
       content: '</education>';
     }
   }
+
+  &__ai-capabilities-start {
+    color: $tags;
+    font-family: $font-family-secondary;
+    font-size: .8em;
+
+    &:after {
+      content: '<ai-capabilities>';
+    }
+  }
+
+  &__ai-capabilities-end {
+    color: $tags;
+    font-family: $font-family-secondary;
+    font-size: .8em;
+
+    &:after {
+      content: '</ai-capabilities>';
+    }
+  }
+
+  &__certifications-start {
+    color: $tags;
+    font-family: $font-family-secondary;
+    font-size: .8em;
+
+    &:after {
+      content: '<certifications>';
+    }
+  }
+
+  &__certifications-end {
+    color: $tags;
+    font-family: $font-family-secondary;
+    font-size: .8em;
+
+    &:after {
+      content: '</certifications>';
+    }
+  }
 }
