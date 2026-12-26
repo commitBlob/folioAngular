@@ -161,3 +161,7 @@ Stale anchors re-verified and bumped to `d2f872b`. Changes reflected: `changeDet
 ## [2026-12-26] update | Skills page redesign
 
 Anchor `skills-page.service.ts` re-verified and bumped to `0cd9903`. Changes reflected: two new fixtures (`ai_capabilities.json`, `certifications.json`), typed service returns, skills grouped by `category`. Verified: lint, 186 tests, `build:prod`, desktop and mobile screenshots.
+
+## [2026-12-26] update | Claude Skills section, early-career tools removed
+
+Anchor `skills-page.service.ts` re-verified and bumped to `190eaba`. New fixture `claude_skills.json`; the `earlier` skill category is gone. Verified: lint, 188 tests, `build:prod`, desktop and mobile screenshots.

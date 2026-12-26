@@ -2,18 +2,18 @@
 
 ## SKIL — Skills
 
-The Skills page (called "Superpowers" in the menu) has four parts: an introduction, what Maro does, his certifications, and a toolkit listing each technology with how long he has used it.
+The Skills page (called "Superpowers" in the menu) has five parts: an introduction, what Maro does, the Claude Skills he has built, his certifications, and a toolkit listing each technology with how long he has used it.
 
 > **SKIL-BR-001**
-> **Rule:** Skills appear in six groups, always in this order: Applied AI, Architecture, Consulting and leadership, Engineering, Cloud and delivery, Earlier in my career. Each skill names its group in the content file and keeps its content-file order inside the group. A group with no skills is not shown, and a skill with an unknown group does not appear at all.
-> **Why (inferred):** Inferred: puts current, architecture-relevant skills ahead of older ones.
+> **Rule:** Skills appear in five groups, always in this order: Applied AI, Architecture, Consulting and leadership, Engineering, Cloud and delivery. Each skill names its group in the content file and keeps its content-file order inside the group. A group with no skills is not shown, and a skill with an unknown group does not appear at all.
+> **Why (inferred):** Inferred: puts AI and architecture ahead of hands-on tools.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
 
 > **SKIL-BR-002**
 > **Rule:** A skill's experience is worked out one of two ways. A skill still in active use stores the date Maro started, and the page works out the time since then, so the figure grows by itself. A skill no longer in use stores a fixed number of months, which never changes.
 > **Why (inferred):** Inferred: past skills have a closed history ("used for 9 months") while current ones keep accumulating.
-> **Confidence:** High (explicit in the page; the content file follows this: 20 of the 36 skills with recorded experience are in active use; 30 more record none)
+> **Confidence:** High (explicit in the page; the content file follows this: 20 of the 23 skills with recorded experience are in active use; 30 more record none)
 > **Status:** Active
 
 > **SKIL-BR-003**
@@ -50,6 +50,12 @@ The Skills page (called "Superpowers" in the menu) has four parts: an introducti
 > **SKIL-BR-007**
 > **Rule:** Certifications are grouped by issuer in content-file order. Each shows its year or, when no year is recorded, a short note if there is one. The name becomes a link only when a public credential address is recorded; none is recorded today.
 > **Why (inferred):** Inferred: lets credential links be added later without touching the page.
+> **Confidence:** High (covered by a test)
+> **Status:** Active
+
+> **SKIL-BR-008**
+> **Rule:** Each Claude Skill Maro has built shows a short description and how he uses it. The skill itself is never shown or linked.
+> **Why (inferred):** Maro asked for descriptions only, because the skills are not published.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
 
