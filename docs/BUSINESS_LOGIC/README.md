@@ -65,7 +65,7 @@ The thirteen content files that feed the pages (about 11 MB, mostly pictures and
 | OQ-2 | Which LinkedIn address is correct, `…/in/maro-398715a1/` (About page icon) or `…/in/maro-radovic/` (Contact page text)? | PROF, CONT | High |
 | OQ-3 | Should inactive projects be visible from the Experience page and by direct address, or hidden everywhere? | PORT, EXPR | High |
 | OQ-4 | Why do projects 9, 10 and 11 say "active" in the project details file but "inactive" in the project list? Which file is meant to be the source of truth? | PORT | Medium |
-| OQ-5 | What were the FAQ `active` and `position` fields for (hiding and ordering)? All twelve are active and in order today. | FAQS | Medium |
+| OQ-5 | What were the FAQ `active` and `position` fields for (hiding and ordering)? All thirteen are active and in order today. | FAQS | Medium |
 | OQ-6 | Is it intentional that skills still in use show whole years but retired skills show one decimal (7 y versus 6.5 y for the same 78 months)? | SKIL | Medium |
 | OQ-7 | Why are only Chrome and Firefox allowed? Should Edge (also Chromium-based) be admitted? | SITE | Medium |
 | OQ-8 | What was the "highlight" on the Experience card meant to look like, and should it be built or removed? | EXPR | Low |

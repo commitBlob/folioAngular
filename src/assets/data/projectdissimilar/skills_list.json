@@ -323,7 +323,7 @@
    },
    {
       "name":"Stakeholder engagement",
-      "icon":"fas fa-comments",
+      "icon":"fas fa-bullhorn",
       "font-awesome":true,
       "category":"consulting"
    },
@@ -360,6 +360,12 @@
    {
       "name":"Technical hiring",
       "icon":"fas fa-user-plus",
+      "font-awesome":true,
+      "category":"consulting"
+   },
+   {
+      "name":"AI advisory",
+      "icon":"fas fa-comments",
       "font-awesome":true,
       "category":"consulting"
    }

@@ -13,7 +13,7 @@ The Skills page (called "Superpowers" in the menu) has five parts: an introducti
 > **SKIL-BR-002**
 > **Rule:** A skill's experience is worked out one of two ways. A skill still in active use stores the date Maro started, and the page works out the time since then, so the figure grows by itself. A skill no longer in use stores a fixed number of months, which never changes.
 > **Why (inferred):** Inferred: past skills have a closed history ("used for 9 months") while current ones keep accumulating.
-> **Confidence:** High (explicit in the page; the content file follows this: 20 of the 23 skills with recorded experience are in active use; 30 more record none)
+> **Confidence:** High (explicit in the page; the content file follows this: 20 of the 23 skills with recorded experience are in active use; 31 more record none)
 > **Status:** Active
 
 > **SKIL-BR-003**

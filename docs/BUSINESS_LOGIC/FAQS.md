@@ -2,7 +2,7 @@
 
 ## FAQS — FAQs
 
-A list of twelve questions, each expanding to show an answer.
+A list of thirteen questions, each expanding to show an answer.
 
 > **FAQS-BR-001**
 > **Rule:** Questions are listed in the order of the content file, numbered from 1, each as a collapsed panel that expands to show the answer. Opening one panel closes the one that was open, so only one answer is open at a time.
@@ -29,7 +29,7 @@ A list of twelve questions, each expanding to show an answer.
 > **Status:** Active
 
 > **FAQS-EC-002**
-> **Rule:** Each question in the content file carries an "active" flag and a "position" number, but the page ignores both. Every question is shown, in file order. All twelve are currently active and numbered 1 to 12, so there is no visible effect today.
+> **Rule:** Each question in the content file carries an "active" flag and a "position" number, but the page ignores both. Every question is shown, in file order. All thirteen are currently active and numbered 1 to 13, so there is no visible effect today.
 > **Why (inferred):** Inferred: the fields were meant for hiding and reordering questions, but the page never uses them.
 > **Confidence:** High (the data holds the fields; the code never reads them)
 > **Status:** Active

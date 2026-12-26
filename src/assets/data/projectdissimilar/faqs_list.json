@@ -25,7 +25,7 @@
   },
   {
     "question": "What's in your toolbox these days?",
-    "answer": "<p>Day-to-day it's Python and TypeScript, with Claude and Claude Code never far from reach. For the AI plumbing: LangChain and LangGraph, RAG, and agentic patterns; for the infrastructure: Azure and AWS.</p>",
+    "answer": "<p>Mostly agents. Agentic development is how I build now: I plan the work and set the checks, and Claude Code does much of the building, usually in Python or TypeScript. Around that sit MCP, RAG, LangChain and LangGraph, on Azure and AWS.</p> <p>I also build my own Claude Skills. MARC argues with my architecture, CLARO digs the business rules out of legacy code, and MaroBot reviews my documents before anyone else has to. There's more about them on the <a href='./skills'>Skills page</a>.</p>",
     "active": true,
     "position": 5
   },
@@ -54,21 +54,27 @@
     "position": 9
   },
   {
+    "question": "Do you manage people?",
+    "answer": "<p>I have, in two ways. I've been the direct line manager for around ten people spread across different projects, so the job was about them and their careers, not my delivery plan.</p> <p>On projects I'm more of a \"soft manager\": nobody reports to me on paper, but I set direction, unblock people and coach them. Colleagues across the company also come to me for advice on AI.</p>",
+    "active": true,
+    "position": 10
+  },
+  {
     "question": "What are your strengths?",
     "answer": "<p>A stubborn bias for simplicity. As Plato put it, \"beauty of style and harmony and grace and good rhythm depend on Simplicity.\" Add a critical eye and a cross-cultural lens from having lived and worked in more than one country.</p> <p>My newest superpower is translation: moving fluently between deeply technical engineers and non-technical stakeholders so both feel understood. It's the heart of the Forward Deployed job.</p>",
     "active": true,
-    "position": 10
+    "position": 11
   },
   {
     "question": "What's something that isn't on the CV?",
     "answer": "<p>The fun stuff. Dubrovnik really is King's Landing. There's the chilli-Scoville obsession, and the steady reading habit.</p> <p>And, per the old version of this FAQ, if I were an animal I'd be a bull: patient, dependable, and far more interested in doing a job right than doing it fastest.</p>",
     "active": true,
-    "position": 11
+    "position": 12
   },
   {
     "question": "How do you stay current when the field moves this fast?",
     "answer": "<p>Two engines. First, the reading habit. It keeps the mental models fresh. Second, relentless hands-on learning: I became the first Claude Certified Architect at Version 1, worked through the full Anthropic Academy track (AI Fluency, Claude Code, MCP, Agent Skills and more), earned a Transformative Leadership level 5 qualification, and completed an MSc. All while working full time.</p><p>The old maxim from my coding days still holds: every day you can learn something new. I just try to treat it as a game rather than a grind.</p>",
     "active": true,
-    "position": 12
+    "position": 13
   }
 ]
