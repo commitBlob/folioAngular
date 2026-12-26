@@ -1,5 +1,19 @@
 [
   {
+    "name": "Agentic engineering",
+    "summary": "Agentic development is how I build most things today. I plan the work, split it between models, and put review gates between stages. My Claude Skills have saved around 180 hours of manual analysis.",
+    "tools": [
+      "Claude Code",
+      "Claude Skills",
+      "Claude API",
+      "Agent workflows"
+    ],
+    "evidence": {
+      "label": "CCA Foundations Practice Quiz",
+      "route": "/portfolio/12"
+    }
+  },
+  {
     "name": "Solution architecture",
     "summary": "I turn a business problem into an AI design that can be costed, governed and delivered. I set the AI capability roadmap at Cafcass and carried out the technical review of a RAG system for a government department.",
     "tools": [
@@ -26,20 +40,6 @@
     "evidence": {
       "label": "The other side of ROI in AI",
       "url": "https://www.version1.com/blog/the-other-side-of-roi-in-ai-managing-mistakes/"
-    }
-  },
-  {
-    "name": "Agentic engineering",
-    "summary": "I build reusable Claude Skills that read call transcripts and questionnaires and draft tailored deliverables, which has saved around 180 hours of manual analysis. I also ship software with multi-model agent workflows.",
-    "tools": [
-      "Claude Code",
-      "Claude Skills",
-      "Claude API",
-      "Agent workflows"
-    ],
-    "evidence": {
-      "label": "CCA Foundations Practice Quiz",
-      "route": "/portfolio/12"
     }
   },
   {

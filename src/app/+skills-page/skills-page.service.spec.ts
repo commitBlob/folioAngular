@@ -46,6 +46,14 @@ describe('SkillsPageService', () => {
     req.flush(data);
   });
 
+  it('getClaudeSkills GETs ./assets/data/projectdissimilar/claude_skills.json', () => {
+    const data = [{ name: 'MARC' }];
+    service.getClaudeSkills().subscribe(res => expect(res).toEqual(data as any));
+    const req = httpMock.expectOne('./assets/data/projectdissimilar/claude_skills.json');
+    expect(req.request.method).toBe('GET');
+    req.flush(data);
+  });
+
   it('getCertifications GETs ./assets/data/projectdissimilar/certifications.json', () => {
     const data = [{ issuer: 'Anthropic', items: [] }];
     service.getCertifications().subscribe(res => expect(res).toEqual(data as any));

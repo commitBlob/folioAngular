@@ -1,0 +1,32 @@
+[
+  {
+    "name": "Agentic development pipeline",
+    "summary": "Takes an idea to working code in stages, each with an output that has to pass review before the next one starts.",
+    "usage": "I use it to start new builds. The agent works on its own and stops to question me only when the answer isn't in the code or earlier decisions."
+  },
+  {
+    "name": "MARC",
+    "summary": "An architecture reviewer that challenges designs, offers alternatives and looks for the simplest option that would work.",
+    "usage": "I use it to stress-test my own designs and proposals before anyone else sees them."
+  },
+  {
+    "name": "CLARO",
+    "summary": "Reads a legacy codebase and writes its business rules in plain English, with each rule traced back to the code.",
+    "usage": "I use it ahead of modernisation work, so non-technical owners can check what a system really does. The rules behind this site were documented with it."
+  },
+  {
+    "name": "MaroBot",
+    "summary": "Reviews documents to my own standards for clarity, accuracy and fit with the reader.",
+    "usage": "I use it as the first reviewer on reports and adoption plans, and as the gate between stages in my pipeline."
+  },
+  {
+    "name": "Adoption Assessment and Adoption Plan",
+    "summary": "Turn call transcripts and questionnaire answers into a readiness assessment and a tailored plan.",
+    "usage": "I use them when a new department joins the programme, so every engineer delivers to the same structure and standard."
+  },
+  {
+    "name": "MaroReader",
+    "summary": "Recommends books by scoring new titles against what I have liked and disliked.",
+    "usage": "I use it to choose what to read next, and to talk me out of books that repeat what I already know."
+  }
+]

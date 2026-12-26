@@ -22,10 +22,11 @@ describe('SkillsPageComponent', () => {
     const skillsService = {
       getSkillsList: () => of([
         { name: 'a', category: 'ai' },
-        { name: 'b', category: 'earlier' }
+        { name: 'b', category: 'cloud' }
       ]),
       getSkillsContent: () => of([{ blurb: 'hi' }]),
       getAiCapabilities: () => of([{ name: 'MCP' }]),
+      getClaudeSkills: () => of([{ name: 'MARC' }]),
       getCertifications: () => of([{ issuer: 'Anthropic', items: [] }])
     };
 
@@ -49,14 +50,14 @@ describe('SkillsPageComponent', () => {
 
   it('groupSkills groups by category in display order and drops empty groups', () => {
     component.skills = [
-      { name: 'old', category: 'earlier' },
+      { name: 'c', category: 'cloud' },
       { name: 'b', category: 'ai' },
       { name: 'a', category: 'ai' }
     ] as any;
     component.groupSkills();
     expect(component.skillGroups.map(group => [group.title, group.skills.map(skill => skill.name)])).toEqual([
       ['Applied AI', ['b', 'a']],
-      ['Earlier in my career', ['old']]
+      ['Cloud and delivery', ['c']]
     ]);
   });
 
@@ -96,11 +97,12 @@ describe('SkillsPageComponent', () => {
     expect(component.calculateExperience('01-01-2000')).toMatch(/ y$/);
   });
 
-  it('ngOnInit loads skills, skills content, AI capabilities and certifications', () => {
+  it('ngOnInit loads skills, skills content, AI capabilities, Claude Skills and certifications', () => {
     component.ngOnInit();
     expect(component.skills.length).toBe(2);
     expect(component.skillGroups.length).toBe(2);
     expect(component.aiCapabilities).toEqual([{ name: 'MCP' }]);
+    expect(component.claudeSkills).toEqual([{ name: 'MARC' }]);
     expect(component.certifications).toEqual([{ issuer: 'Anthropic', items: [] }]);
     expect(component.skillsContent).toEqual({ blurb: 'hi' });
   });
@@ -131,6 +133,7 @@ describe('SkillsPageComponent template', () => {
             { name: 'Agents', summary: 's', tools: ['Claude Code'], evidence: { label: 'Quiz', route: '/portfolio/12' } },
             { name: 'MCP', summary: 's', tools: [], evidence: { label: 'Repo', url: 'https://example.com/repo' } }
           ]),
+          getClaudeSkills: () => of([{ name: 'MARC', summary: 'Reviews designs', usage: 'Before proposals' }]),
           getCertifications: () => of([{ issuer: 'Anthropic', items: [
             { name: 'Linked', year: '2026', url: 'https://example.com/badge' },
             { name: 'Plain', note: 'First' }
@@ -149,6 +152,13 @@ describe('SkillsPageComponent template', () => {
   it('links each AI capability to its evidence, on this site or outside it', () => {
     const links = Array.from(page.querySelectorAll('.capability__evidence')).map(link => link.getAttribute('href'));
     expect(links).toEqual(['/portfolio/12', 'https://example.com/repo']);
+  });
+
+  it('describes each Claude Skill and how it is used, without linking to it', () => {
+    const section = page.querySelector('.claude-skills');
+    expect(section.textContent).toContain('Reviews designs');
+    expect(section.textContent).toContain('Before proposals');
+    expect(section.querySelector('a')).toBeNull();
   });
 
   it('links a certification only when it has a credential url', () => {

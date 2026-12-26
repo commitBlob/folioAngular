@@ -1,4 +1,4 @@
-export type SkillCategory = 'ai' | 'architecture' | 'consulting' | 'engineering' | 'cloud' | 'earlier';
+export type SkillCategory = 'ai' | 'architecture' | 'consulting' | 'engineering' | 'cloud';
 
 export interface SkillsInterface {
   activeUsage?: boolean;
@@ -22,6 +22,13 @@ export interface AiCapability {
   tools: string[];
   // Proof of the capability: a page on this site (route) or an external link (url).
   evidence: { label: string; route?: string; url?: string };
+}
+
+// Public description only: the skill files themselves are not published.
+export interface ClaudeSkill {
+  name: string;
+  summary: string;
+  usage: string;
 }
 
 export interface Certification {

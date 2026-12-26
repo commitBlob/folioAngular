@@ -6,7 +6,7 @@ import { catchError } from 'rxjs/operators';
 import { handleHttpError } from '../shared/http/handle-http-error';
 
 // App specific
-import { AiCapability, CertificationGroup, SkillsInterface } from './skills.interface';
+import { AiCapability, CertificationGroup, ClaudeSkill, SkillsInterface } from './skills.interface';
 
 @Injectable()
 export class SkillsPageService {
@@ -24,6 +24,10 @@ export class SkillsPageService {
 
   getAiCapabilities(): Observable<AiCapability[]> {
     return this.http.get<AiCapability[]>('./assets/data/projectdissimilar/ai_capabilities.json').pipe(catchError(this.handleError));
+  }
+
+  getClaudeSkills(): Observable<ClaudeSkill[]> {
+    return this.http.get<ClaudeSkill[]>('./assets/data/projectdissimilar/claude_skills.json').pipe(catchError(this.handleError));
   }
 
   getCertifications(): Observable<CertificationGroup[]> {

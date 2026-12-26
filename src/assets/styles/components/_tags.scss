@@ -382,4 +382,24 @@
       content: '</certifications>';
     }
   }
+
+  &__claude-skills-start {
+    color: $tags;
+    font-family: $font-family-secondary;
+    font-size: .8em;
+
+    &:after {
+      content: '<claude-skills>';
+    }
+  }
+
+  &__claude-skills-end {
+    color: $tags;
+    font-family: $font-family-secondary;
+    font-size: .8em;
+
+    &:after {
+      content: '</claude-skills>';
+    }
+  }
 }

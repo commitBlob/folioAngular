@@ -5,7 +5,7 @@ import { Meta, Title } from '@angular/platform-browser';
 // App specific
 import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 import { SkillsPageService } from './skills-page.service';
-import { AiCapability, CertificationGroup, SkillGroup, SkillsInterface } from './skills.interface';
+import { AiCapability, CertificationGroup, ClaudeSkill, SkillGroup, SkillsInterface } from './skills.interface';
 
 // Moment
 import moment from 'moment';
@@ -15,8 +15,7 @@ const SKILL_GROUPS: Pick<SkillGroup, 'category' | 'title'>[] = [
   { category: 'architecture', title: 'Architecture' },
   { category: 'consulting', title: 'Consulting and leadership' },
   { category: 'engineering', title: 'Engineering' },
-  { category: 'cloud', title: 'Cloud and delivery' },
-  { category: 'earlier', title: 'Earlier in my career' }
+  { category: 'cloud', title: 'Cloud and delivery' }
 ];
 
 @Component({
@@ -30,6 +29,7 @@ export class SkillsPageComponent implements OnInit {
   skills: SkillsInterface[] = [];
   skillGroups: SkillGroup[] = [];
   aiCapabilities: AiCapability[] = [];
+  claudeSkills: ClaudeSkill[] = [];
   certifications: CertificationGroup[] = [];
   skillsContent: any;
   pageName = 'Skills';
@@ -84,6 +84,9 @@ export class SkillsPageComponent implements OnInit {
     });
     this.skillsService.getAiCapabilities().subscribe((res) => {
       this.aiCapabilities = res;
+    });
+    this.skillsService.getClaudeSkills().subscribe((res) => {
+      this.claudeSkills = res;
     });
     this.skillsService.getCertifications().subscribe((res) => {
       this.certifications = res;

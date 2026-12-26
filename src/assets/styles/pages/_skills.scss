@@ -47,6 +47,19 @@
     margin-top: 1em;
     color: $clouds;
   }
+
+  // Heading on the left, detail on the right; stacked on small screens.
+  &__row {
+    display: grid;
+    grid-template-columns: 12em minmax(0, 1fr);
+    gap: .5em 2em;
+    padding: 1em 0;
+    border-top: 1px solid $tags;
+
+    @include respond((max: 699px)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
 }
 
 .capabilities {
@@ -103,26 +116,28 @@
   }
 }
 
+.claude-skills {
+  margin-bottom: 1em;
+
+  p {
+    max-width: 65ch;
+    color: $clouds;
+  }
+
+  .claude-skills__usage {
+    margin-top: .4em;
+    color: $silver;
+  }
+}
+
 .certifications {
   margin-bottom: 1em;
 
-  &__group {
-    display: grid;
-    grid-template-columns: 12em minmax(0, 1fr);
-    gap: .5em 2em;
-    padding: 1em 0;
-    border-top: 1px solid $tags;
-
-    @include respond((max: 699px)) {
-      grid-template-columns: minmax(0, 1fr);
-    }
-
-    li {
-      display: flex;
-      justify-content: space-between;
-      gap: 1em;
-      line-height: 1.8;
-    }
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    line-height: 1.8;
   }
 
   &__name {
@@ -174,17 +189,5 @@
     color: $silver;
     font-size: .85em;
     font-variant-numeric: tabular-nums;
-  }
-
-  // Older tools stay on record without competing with current work.
-  &--earlier {
-    .toolkit__icon {
-      font-size: 1.1em;
-      opacity: .6;
-    }
-
-    .toolkit__name {
-      color: $silver;
-    }
   }
 }
