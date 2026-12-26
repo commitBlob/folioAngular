@@ -48,7 +48,7 @@ The Portfolio page shows a grid of projects. Selecting one opens a detail page w
 
 > **PORT-BR-008**
 > **Rule:** The technologies used are shown as icons with names: those with a built-in symbol first, then those with their own picture.
-> **Why (inferred):** Inferred: groups icons by how they are drawn, not by importance; the same grouping is used on the Skills page.
+> **Why (inferred):** Inferred: groups icons by how they are drawn, not by importance.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
 

@@ -2,11 +2,11 @@
 
 ## SKIL — Skills
 
-The Skills page (called "Superpowers" in the menu) shows each technology as an icon tile with its name and, on hover, how long Maro has used it.
+The Skills page (called "Superpowers" in the menu) has four parts: an introduction, what Maro does with AI, his certifications, and a toolkit listing each technology with how long he has used it.
 
 > **SKIL-BR-001**
-> **Rule:** Skills appear as tiles: first all those with a built-in symbol, then all those with their own picture, each group in the order of the content file. Each tile shows the icon and the skill name.
-> **Why (inferred):** Inferred: the page builds two lists by icon type, then shows one after the other.
+> **Rule:** Skills appear in four groups, always in this order: AI, Engineering, Cloud and delivery, Earlier in my career. Each skill names its group in the content file and keeps its content-file order inside the group. A group with no skills is not shown, and a skill with an unknown group does not appear at all.
+> **Why (inferred):** Inferred: puts current, architecture-relevant skills ahead of older ones.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
 
@@ -30,15 +30,27 @@ The Skills page (called "Superpowers" in the menu) shows each technology as an i
 | **Source of the length** | Time since the stored start date | The stored month count |
 
 > **SKIL-BR-004**
-> **Rule:** The experience label is hidden until the visitor hovers over a tile, when it fades in at the corner.
-> **Why (inferred):** Inferred: keeps the grid clean; the introduction tells visitors to hover.
-> **Confidence:** High (explicit in the styles, which hide the label and reveal it on hover)
+> **Rule:** The experience label is always visible next to the skill name.
+> **Why (inferred):** Inferred: the earlier hover-only label could not be seen on touch screens.
+> **Confidence:** High (covered by a test)
 > **Status:** Active
 
 > **SKIL-BR-005**
-> **Rule:** An introduction above the tiles is read from a content file and displayed with its formatting. It currently explains that the icons are tools used daily and tells visitors to hover for how long each has been used.
+> **Rule:** The page heading (job title) and the introduction under it are read from a content file; the introduction is displayed with its formatting.
 > **Why (inferred):** Inferred: lets the wording change without touching the page.
 > **Confidence:** High (explicit in the page and the content file)
+> **Status:** Active
+
+> **SKIL-BR-006**
+> **Rule:** Each AI capability shows a summary, the tools involved and one link to supporting evidence. The link opens a page on this site, or an outside address in a new tab.
+> **Why (inferred):** Inferred: claims are backed by work the visitor can check.
+> **Confidence:** High (covered by a test)
+> **Status:** Active
+
+> **SKIL-BR-007**
+> **Rule:** Certifications are grouped by issuer in content-file order. Each shows its year or, when no year is recorded, a short note if there is one. The name becomes a link only when a public credential address is recorded; none is recorded today.
+> **Why (inferred):** Inferred: lets credential links be added later without touching the page.
+> **Confidence:** High (covered by a test)
 > **Status:** Active
 
 > **SKIL-EC-001**

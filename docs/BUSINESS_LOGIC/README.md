@@ -37,13 +37,13 @@ A personal portfolio website for Maro Radovic, a senior AI engineer. Visitors re
 | `EXPR` | Experience (employers, career timeline, education) | 9 files, ~270 lines | 15 |
 | `FAQS` | FAQs (question list) | 5 files, ~110 lines | 7 |
 | `PORT` | Portfolio and Project Details (project grid, gallery) | 9 files, ~340 lines | 13 |
-| `SKIL` | Skills (icon tiles and experience labels) | 6 files, ~170 lines | 7 |
+| `SKIL` | Skills (AI capabilities, certifications and toolkit) | 6 files, ~260 lines | 9 |
 | `SITE` | Site-wide Behaviour (browser check, menu, page transitions, 404, page titles, error handling) | ~20 files, ~410 lines | 14 |
 | `REL` | Delivery Rules (quality gates, publishing, version numbers) | 4 files plus pipeline, ~130 lines | 14 |
 
-Total: 94 rules (94 Active, 0 Retired). Because there are eight domains, this document uses the split layout and will stay split on future runs.
+Total: 96 rules (96 Active, 0 Retired). Because there are eight domains, this document uses the split layout and will stay split on future runs.
 
-The ten content files that feed the pages (about 11 MB, mostly pictures and long text) are data, not logic. Their structure and flags were checked; where a rule depends on a flag in that data it is stated in the relevant domain.
+The twelve content files that feed the pages (about 11 MB, mostly pictures and long text) are data, not logic. Their structure and flags were checked; where a rule depends on a flag in that data it is stated in the relevant domain.
 
 ## Cross-Domain Findings
 
@@ -83,7 +83,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | `src/app/` (pages, shared services, routing) | Full | Every non-test source file read |
 | `src/app/**/*.spec.ts` (test files) | Sampled | All test titles read; assertions read for Experience, Contact and About where intent was unclear |
 | `src/assets/data/projectdissimilar/` | Sampled | Structure, flags, counts and cross-references checked by script. Long free text and embedded pictures were not read |
-| `src/assets/styles/` | Sampled | Searched only for rules that change behaviour (hover reveal of skill experience, highlight style, send animation). Visual styling not reviewed |
+| `src/assets/styles/` | Sampled | Searched only for rules that change behaviour (highlight style, send animation). Visual styling not reviewed |
 | `src/index.html` | Full | Short page shell |
 | `.github/workflows/ci.yml`, `.releaserc.json`, `scripts/`, `jest.config.js` | Full | |
 | `CLAUDE.md`, `docs/wiki/` | Sampled | Read for context and for documented release rules; not treated as the source of truth where code differs |
@@ -99,7 +99,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | EXPR | Mined | Not applicable | Mined | Mined (content flags) |
 | FAQS | Mined | Not applicable | Mined | Mined (content flags) |
 | PORT | Mined | Not applicable | Mined | Mined (content flags) |
-| SKIL | Mined | Not applicable | Mined | Mined (content flags, hover style) |
+| SKIL | Mined | Not applicable | Mined | Mined (content flags) |
 | SITE | Mined | Not applicable | Mined | Mined |
 | REL | None present (the pipeline itself is not tested) | Not applicable | Mined (version script) | Mined (pipeline, release and coverage settings) |
 
@@ -166,13 +166,15 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | PORT-EC-001 | `src/app/+portfolio-page/project-details/project-details.component.ts:112-123`, `src/app/+portfolio-page/project-details/project-details.component.html:6-7` | unknown id shows empty page |
 | PORT-EC-002 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/app.routes.ts:44-48` | no active check |
 | PORT-EC-003 | `src/assets/data/projectdissimilar/projects.json`, `src/assets/data/projectdissimilar/project_details.json` | flags disagree for 9, 10, 11 |
-| SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:33-37`, `src/app/+skills-page/skills-page.component.html:8-37` | icon type grouping and order |
-| SKIL-BR-002 | `src/app/+skills-page/skills-page.component.html:10-14`, `src/app/+skills-page/skills-page.component.html:25-29`, `src/assets/data/projectdissimilar/skills_list.json` | live date versus stored months |
-| SKIL-BR-003 | `src/app/+skills-page/skills-page.component.ts:39-64`, `src/app/+skills-page/skills-page.component.spec.ts` | label wording (convertMonths, calculateExperience) |
-| SKIL-BR-004 | `src/assets/styles/pages/_skills.scss:40-46`, `src/assets/styles/pages/_skills.scss:69-76` | shown on hover only |
-| SKIL-BR-005 | `src/app/+skills-page/skills-page.component.html:3-5`, `src/assets/data/projectdissimilar/skills_content.json` | intro text |
-| SKIL-EC-001 | `src/app/+skills-page/skills-page.component.ts:47-47`, `src/app/+skills-page/skills-page.component.ts:61-61` | decimal versus whole years |
-| SKIL-EC-002 | `src/assets/data/projectdissimilar/skills_list.json`, `src/app/+skills-page/skills-page.component.html:12-14` | retired figure is stored |
+| SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:13-18`, `src/app/+skills-page/skills-page.component.ts:41-45`, `src/app/+skills-page/skills-page.component.html:69-90` | group order and membership |
+| SKIL-BR-002 | `src/app/+skills-page/skills-page.component.html:83-83`, `src/assets/data/projectdissimilar/skills_list.json` | live date versus stored months |
+| SKIL-BR-003 | `src/app/+skills-page/skills-page.component.ts:47-72`, `src/app/+skills-page/skills-page.component.spec.ts` | label wording (convertMonths, calculateExperience) |
+| SKIL-BR-004 | `src/app/+skills-page/skills-page.component.html:83-83` | always shown |
+| SKIL-BR-005 | `src/app/+skills-page/skills-page.component.html:3-8`, `src/assets/data/projectdissimilar/skills_content.json` | heading and intro text |
+| SKIL-BR-006 | `src/app/+skills-page/skills-page.component.html:10-34`, `src/assets/data/projectdissimilar/ai_capabilities.json` | evidence links |
+| SKIL-BR-007 | `src/app/+skills-page/skills-page.component.html:36-63`, `src/assets/data/projectdissimilar/certifications.json` | certifications by issuer |
+| SKIL-EC-001 | `src/app/+skills-page/skills-page.component.ts:55-55`, `src/app/+skills-page/skills-page.component.ts:69-69` | decimal versus whole years |
+| SKIL-EC-002 | `src/assets/data/projectdissimilar/skills_list.json`, `src/app/+skills-page/skills-page.component.html:83-83` | retired figure is stored |
 | SITE-BR-001 | `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/app/app.component.html:1-3`, `src/app/shared/browser-unsupported/browser-unsupported.component.html:1-9` | allowlist |
 | SITE-BR-002 | `src/app/app.routes.ts:9-14` | root to About |
 | SITE-BR-003 | `src/app/shared/navigation/navigation-items.ts:3-30`, `src/app/shared/navigation/navigation.component.html:3-13` | menu items |
@@ -180,9 +182,9 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | SITE-BR-005 | `src/app/animations.ts:9-41`, `src/app/app.component.html:11-12`, `src/app/app.component.ts:31-33` | page transitions |
 | SITE-BR-006 | `src/app/app.routes.ts:49-52`, `src/app/404-page/page-not-found.component.html:1-3`, `src/app/404-page/page-not-found.component.ts:14-16` | 404 page |
 | SITE-BR-007 | `src/app/shared/meta-tags/meta-tags.service.ts:14-16`, `src/app/shared/profile/profile.ts:1-7` | title format |
-| SITE-BR-008 | `src/app/shared/meta-tags/meta-tags.service.ts:18-22`, `src/app/+contact-page/contact-page.component.ts:120-124`, `src/app/+skills-page/skills-page.component.ts:77-81` | descriptions |
+| SITE-BR-008 | `src/app/shared/meta-tags/meta-tags.service.ts:18-22`, `src/app/+contact-page/contact-page.component.ts:120-124`, `src/app/+skills-page/skills-page.component.ts:91-95` | descriptions |
 | SITE-BR-009 | `src/app/shared/profile/profile.ts:1-7`, `src/app/shared/meta-tags/meta-tags.service.ts:10-12` | one shared source |
-| SITE-BR-010 | `src/app/+about-page/about-page.service.ts:15-21`, `src/app/+skills-page/skills-page.service.ts:17-23` | static files only |
+| SITE-BR-010 | `src/app/+about-page/about-page.service.ts:15-21`, `src/app/+skills-page/skills-page.service.ts:17-31` | static files only |
 | SITE-EC-001 | `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `tools/visual-regression/README.md:5-5` | Edge blocked |
 | SITE-EC-002 | `src/app/shared/meta-tags/meta-tags.service.ts:28-30` | wrong tag field |
 | SITE-EC-003 | `src/app/shared/http/handle-http-error.ts:8-13` | logged only |
