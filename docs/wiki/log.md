@@ -169,3 +169,7 @@ Anchor `skills-page.service.ts` re-verified and bumped to `190eaba`. New fixture
 ## [2026-12-27] update | Length of experience removed from the Skills page
 
 `+skills-page` no longer imports `moment`; only `+about-page` does. Skills carry a name, icon and category only. Verified: lint, 182 tests, `build:prod`, toolkit screenshots.
+
+## [2026-12-27] update | Job title changed
+
+Anchors `profile.ts`, `meta-tags.service.ts` and `index.html` re-verified and bumped to `bee1f55`: `roleTitle` is now "Applied / AI Solution Architect".
