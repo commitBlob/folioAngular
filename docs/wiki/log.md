@@ -181,3 +181,7 @@ Anchors `ci.yml` (b14f311) and `package.json` (73f05ac, version bump only) re-ve
 ## [2026-12-27] update | Lint script
 
 Anchor `package.json` re-verified and bumped to `dd58568`: `lint` is `ng lint` only.
+
+## [2026-12-27] update | Dependency overrides
+
+Anchor `package.json` re-verified and bumped to `ca8e2a5`: `overrides` pins `glob` (three Jest packages) and `parse5` to patched versions. Remove each once its parent package asks for a patched version.
