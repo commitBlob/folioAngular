@@ -6,7 +6,7 @@
     "position": 1
   },
   {
-    "question": "What on earth is a \"Forward Deployed Engineer\"?",
+    "question": "What on earth is an FDE?",
     "answer": "<p>Fair question, it's not a job title you see every day. A Forward Deployed Engineer is the one who sits <i>with</i> the customer and ships the actual thing, rather than writing slideware about the thing. <span class=\"resize-icon fas fa-robot\"></span></p> <p>Right now I'm the Applied AI Architect on agentic development for Foundation Risk Partners. Before that I was embedded in DSIT's AI Engineering Lab, helping scale AI coding assistants, Claude Code, GitHub Copilot, Amazon Kiro and Gemini, across 3,000+ engineers in 46 UK Government departments. Part engineer, part translator, part coach.</p>",
     "active": true,
     "position": 2
