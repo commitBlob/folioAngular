@@ -36,7 +36,7 @@ A personal portfolio website for Maro Radovic, a senior AI engineer. Visitors re
 | `CONT` | Contact (switched-off form and its validation) | 5 files, ~210 lines | 12 |
 | `EXPR` | Experience (employers, career timeline, education) | 9 files, ~270 lines | 15 |
 | `FAQS` | FAQs (question list) | 5 files, ~110 lines | 7 |
-| `PORT` | Portfolio and Project Details (project grid, gallery) | 9 files, ~340 lines | 13 |
+| `PORT` | Portfolio and Project Details (project grid, gallery) | 9 files, ~340 lines | 14 |
 | `SKIL` | Skills (capabilities, Claude Skills, certifications and toolkit) | 6 files, ~270 lines | 11 |
 | `SITE` | Site-wide Behaviour (browser check, menu, page transitions, 404, page titles, error handling) | ~20 files, ~410 lines | 14 |
 | `REL` | Delivery Rules (quality gates, publishing, version numbers) | 4 files plus pipeline, ~130 lines | 14 |
@@ -156,14 +156,15 @@ The thirteen content files that feed the pages (about 11 MB, mostly pictures and
 | PORT-BR-001 | `src/app/+portfolio-page/portfolio-page.component.ts:21-23`, `src/app/+portfolio-page/portfolio-page.component.spec.ts` | active only (activeProjects, "does not render inactive") |
 | PORT-BR-002 | `src/app/+portfolio-page/portfolio-page.component.html:12-29`, `src/app/+portfolio-page/portfolio-page.component.ts:36-38` | tile behaviour |
 | PORT-BR-003 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/+portfolio-page/project-details/project-details.service.spec.ts:41-52` | matched by id |
-| PORT-BR-004 | `src/app/+portfolio-page/project-details/project-details.component.ts:35-74`, `src/app/+portfolio-page/project-details/project-details.component.ts:112-123`, `src/app/+portfolio-page/project-details/project-details.component.html:16-20` | gallery with wrap-around |
-| PORT-BR-005 | `src/app/+portfolio-page/project-details/project-details.component.ts:76-85`, `src/app/+portfolio-page/project-details/project-details.component.html:11-11`, `src/app/shared/swipe/swipe.directive.ts:30-42` | swipe direction |
+| PORT-BR-004 | `src/app/+portfolio-page/project-details/project-details.component.ts:35-74`, `src/app/+portfolio-page/project-details/project-details.component.ts:112-125`, `src/app/+portfolio-page/project-details/project-details.component.html:17-21` | gallery with wrap-around |
+| PORT-BR-005 | `src/app/+portfolio-page/project-details/project-details.component.ts:76-85`, `src/app/+portfolio-page/project-details/project-details.component.html:12-12`, `src/app/shared/swipe/swipe.directive.ts:30-42` | swipe direction |
 | PORT-BR-006 | `src/app/+portfolio-page/project-details/project-details.component.ts:87-100` | arrow keys |
-| PORT-BR-007 | `src/app/+portfolio-page/project-details/project-details.component.html:21-27` | hint with 2 or more images |
-| PORT-BR-008 | `src/app/+portfolio-page/project-details/project-details.component.ts:102-106`, `src/app/+portfolio-page/project-details/project-details.component.html:48-63` | stack icons |
-| PORT-BR-009 | `src/app/+portfolio-page/project-details/project-details.component.html:68-75`, `src/assets/data/projectdissimilar/project_details.json` | link only if present |
+| PORT-BR-007 | `src/app/+portfolio-page/project-details/project-details.component.html:22-28` | hint with 2 or more images |
+| PORT-BR-008 | `src/app/+portfolio-page/project-details/project-details.component.ts:102-106`, `src/app/+portfolio-page/project-details/project-details.component.html:50-65` | stack icons |
+| PORT-BR-009 | `src/app/+portfolio-page/project-details/project-details.component.html:70-77`, `src/assets/data/projectdissimilar/project_details.json` | link only if present |
 | PORT-BR-010 | `src/app/+portfolio-page/project-details/project-details.component.ts:108-110` | back in history |
-| PORT-EC-001 | `src/app/+portfolio-page/project-details/project-details.component.ts:112-123`, `src/app/+portfolio-page/project-details/project-details.component.html:6-7` | unknown id shows empty page |
+| PORT-BR-011 | `src/app/+portfolio-page/project-details/project-details.component.html:8-32`, `src/app/+portfolio-page/project-details/project-details.component.ts:118-121`, `src/testing/content-images.spec.ts` | no gallery without pictures |
+| PORT-EC-001 | `src/app/+portfolio-page/project-details/project-details.component.ts:112-125`, `src/app/+portfolio-page/project-details/project-details.component.html:6-7` | unknown id shows empty page |
 | PORT-EC-002 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/app.routes.ts:44-48` | no active check |
 | PORT-EC-003 | `src/assets/data/projectdissimilar/projects.json`, `src/assets/data/projectdissimilar/project_details.json` | flags disagree for 9, 10, 11 |
 | SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:10-16`, `src/app/+skills-page/skills-page.component.ts:41-45`, `src/app/+skills-page/skills-page.component.html:103-133` | group order and membership |
@@ -204,6 +205,7 @@ The thirteen content files that feed the pages (about 11 MB, mostly pictures and
 | REL-BR-011 | `.github/workflows/ci.yml:18-21`, `.github/workflows/ci.yml:80-82`, `.nvmrc` | Node versions |
 | REL-BR-012 | `.browserslistrc:8-12`, `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/polyfills.ts:21-30` | build targets match the browser allowlist; no compatibility shims |
 | REL-BR-013 | `.github/workflows/ci.yml:108-128`, `tools/visual-regression/gallery_swipe.py:57-66` | gallery swipe gate |
+| REL-BR-014 | `.github/workflows/ci.yml:129-131`, `src/testing/content-images.spec.ts`, `tools/visual-regression/image_check.py` | broken picture gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
 <!-- baseline: d7130a6 -->

@@ -5,29 +5,31 @@
 </div>
 @if (projectDetails) {
   <div class="project-details-page-wrapper">
-    <div class="project-details-images-wrapper">
-      <div class="project-details-active-image">
-        <span class="tag__project-gallery-start"></span>
-        <img [src]="activeImage" appSwipe (swipeLeft)="swipe('swipeleft')" [title]="activeImageTitle" (swipeRight)="swipe('swiperight')">
-        <span class="gallery_chevron_left fas fa-caret-left" (click)="previous()"></span>
-        <span class="gallery_chevron_right fas fa-caret-right" (click)="next()"></span>
-      </div>
-      <div class="project-details-images-list">
-        <ul class="dot_list" ngPreserveWhitespaces>
-          @for (image of galleryList; track image; let i = $index) {
-            <li class="dot" (click)="imageSelected(i)" [ngClass]="{'active': activeImageIndex === i}"></li>
+    @if (galleryList.length > 0) {
+      <div class="project-details-images-wrapper">
+        <div class="project-details-active-image">
+          <span class="tag__project-gallery-start"></span>
+          <img [src]="activeImage" appSwipe (swipeLeft)="swipe('swipeleft')" [title]="activeImageTitle" (swipeRight)="swipe('swiperight')">
+          <span class="gallery_chevron_left fas fa-caret-left" (click)="previous()"></span>
+          <span class="gallery_chevron_right fas fa-caret-right" (click)="next()"></span>
+        </div>
+        <div class="project-details-images-list">
+          <ul class="dot_list" ngPreserveWhitespaces>
+            @for (image of galleryList; track image; let i = $index) {
+              <li class="dot" (click)="imageSelected(i)" [ngClass]="{'active': activeImageIndex === i}"></li>
+            }
+          </ul>
+          @if (galleryList.length > 1) {
+            <div class="gallery-hint" ngPreserveWhitespaces>
+              <span class="fas fa-caret-left"></span>
+              <span class="gallery-hint__text">swipe or use arrow keys</span>
+              <span class="fas fa-caret-right"></span>
+            </div>
           }
-        </ul>
-        @if (galleryList.length > 1) {
-          <div class="gallery-hint" ngPreserveWhitespaces>
-            <span class="fas fa-caret-left"></span>
-            <span class="gallery-hint__text">swipe or use arrow keys</span>
-            <span class="fas fa-caret-right"></span>
-          </div>
-        }
+        </div>
+        <span class="tag__project-gallery-end"></span>
       </div>
-      <span class="tag__project-gallery-end"></span>
-    </div>
+    }
     <div class="project-details-content-wrapper">
       <div class="project-details-description">
         <div class="project-name-wrapper">

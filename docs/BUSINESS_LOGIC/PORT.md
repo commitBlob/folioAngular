@@ -64,6 +64,12 @@ The Portfolio page shows a grid of projects. Selecting one opens a detail page w
 > **Confidence:** High (covered by a test)
 > **Status:** Active
 
+> **PORT-BR-011**
+> **Rule:** A project with no pictures shows no gallery at all: no picture area, arrows or dots, and the text takes the full width. Today that is four hidden projects (Cafcass AI Scribe, .NET Legacy Modernisation Workshop, Claude & Copilot Custom Instructions Workshop, Knowledge Discovery Portal). A project shown in the grid must have a main picture and at least one gallery picture.
+> **Why (inferred):** Those four carried a blank placeholder that browsers showed as a broken picture.
+> **Confidence:** High (covered by tests)
+> **Status:** Active
+
 > **PORT-EC-001**
 > **Rule:** If the address names a project that does not exist, the page shows only the "Return" link, with no message and no redirect to the "not found" page.
 > **Why (inferred):** Inferred: only the normal case was designed; the page ignores an empty result.

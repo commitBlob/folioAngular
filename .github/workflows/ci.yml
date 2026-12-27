@@ -126,3 +126,6 @@ jobs:
           python tools/visual-regression/spa_serve.py dist 4310 &
           curl --retry 30 --retry-delay 1 --retry-connrefused --silent --output /dev/null http://127.0.0.1:4310/
           python tools/visual-regression/gallery_swipe.py http://127.0.0.1:4310
+      # The server from the previous step is still running.
+      - name: Check that no picture is broken
+        run: python tools/visual-regression/image_check.py http://127.0.0.1:4310

@@ -46,6 +46,7 @@ Anchor SHA for this wiki build: `c4391ece5b07a47b84f5591808f3588a37f9ea7c` (bran
 | `src/assets/fonts/` | Self-hosted FontAwesome webfonts. |
 | `src/environments/` | `environment.ts` (`{production:false}`) / `environment.prod.ts` — only `production` flag, nothing else is read from it. |
 | `src/testing/meta-stubs.ts` | Shared Jest stubs for `Meta`/`Title`/`MetaTagsService`, excluded from coverage. See [testing.md](./testing.md). |
+| `src/testing/content-images.spec.ts` | Checks every picture embedded in the content JSON (prefix, complete, not a placeholder, size); uses `embedded-image.ts`. |
 | `.github/workflows/ci.yml` | Single pipeline: lint + test + gallery-swipe → build → deploy (Pages) / release (semantic-release). |
 | `docs/wiki/` | This wiki. `docs/sass_structure.txt` is a pre-existing, unrelated note — leave as is. |
 
@@ -65,7 +66,7 @@ Pinned to **Node 22.24.0** (`.nvmrc:1`, also read by CI); Angular CLI 22.3 needs
 | Tests, CI mode + coverage | `npm run test:ci` → `jest --ci --coverage --runInBand` | `package.json:14` |
 | Lint | `npm run lint` → `ng lint` | `package.json:15` |
 
-CI job graph (`.github/workflows/ci.yml`): `lint` and `test` run in parallel on Node 22 (`node-version-file: .nvmrc`); alongside them `gallery-swipe` serves `build:prod` with `spa_serve.py` and runs `gallery_swipe.py` (Python Playwright 1.66.1, the runner’s Edge) → `build` (`needs: [lint, test, gallery-swipe]`, Node 22, runs `build:gh-pages`, then copies `dist/` to `site/`, adds `site/404.html` = copy of `index.html` and `site/.nojekyll`) → `deploy` (`needs: build`, push-to-master only, `actions/deploy-pages@v4`). `release` (`needs: [lint, test, gallery-swipe]`, push-to-master only) runs on **Node 22** (pinned, not `.nvmrc`) via `npx --yes -p semantic-release@24.2.9 -p @semantic-release/exec@6.0.3 -p @semantic-release/git@10.0.1 semantic-release` — semantic-release is deliberately absent from `devDependencies` to keep release tooling out of the lockfile. The job runs in the `release` environment (branch-restricted to `master`) and checks out and pushes with the `RELEASE_PAT` secret because `master` is protected (`.github/workflows/ci.yml:63-87`).
+CI job graph (`.github/workflows/ci.yml`): `lint` and `test` run in parallel on Node 22 (`node-version-file: .nvmrc`); alongside them `gallery-swipe` serves `build:prod` with `spa_serve.py` and runs `gallery_swipe.py` and `image_check.py` (Python Playwright 1.66.1, the runner’s Edge) → `build` (`needs: [lint, test, gallery-swipe]`, Node 22, runs `build:gh-pages`, then copies `dist/` to `site/`, adds `site/404.html` = copy of `index.html` and `site/.nojekyll`) → `deploy` (`needs: build`, push-to-master only, `actions/deploy-pages@v4`). `release` (`needs: [lint, test, gallery-swipe]`, push-to-master only) runs on **Node 22** (pinned, not `.nvmrc`) via `npx --yes -p semantic-release@24.2.9 -p @semantic-release/exec@6.0.3 -p @semantic-release/git@10.0.1 semantic-release` — semantic-release is deliberately absent from `devDependencies` to keep release tooling out of the lockfile. The job runs in the `release` environment (branch-restricted to `master`) and checks out and pushes with the `RELEASE_PAT` secret because `master` is protected (`.github/workflows/ci.yml:63-87`).
 
 ## Convention / rule registry
 

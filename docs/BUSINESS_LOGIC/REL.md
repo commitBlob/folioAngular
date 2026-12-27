@@ -89,3 +89,9 @@ How a change reaches the live site: the checks it must pass, when it is publishe
 > **Why (inferred):** Inferred: upgrades have repeatedly removed the library that recognises swipes, and no other automated check notices.
 > **Confidence:** High (explicit in the pipeline)
 > **Status:** Active
+
+> **REL-BR-014**
+> **Rule:** The site cannot be published or released while any picture or icon is broken. The unit tests read the content files and reject a missing, incomplete, blank or too-small picture. A real browser then opens every page and every project, hidden ones included, and steps through every gallery picture.
+> **Why (inferred):** Four projects reached the live site with broken pictures and no check noticed.
+> **Confidence:** High (explicit in the pipeline and tests)
+> **Status:** Active

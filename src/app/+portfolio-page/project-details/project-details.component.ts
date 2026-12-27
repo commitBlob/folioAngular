@@ -115,8 +115,10 @@ export class ProjectDetailsComponent implements OnInit {
         this.projectDetails = res[0];
         this.skillsList = res[0].skills;
         this.galleryList = res[0].gallery;
-        this.setActiveImage(res[0].gallery, 0);
-        this.activeImageIndex = 0;
+        // Some client projects have no pictures that can be shown.
+        if (this.galleryList.length > 0) {
+          this.imageSelected(0);
+        }
         this.explodeSkillsList();
       }
     });

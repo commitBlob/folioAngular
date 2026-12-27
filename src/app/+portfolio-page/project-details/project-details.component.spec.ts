@@ -172,6 +172,15 @@ describe('ProjectDetailsComponent', () => {
     expect(component.fontAwesomeList.length).toBe(1);
   });
 
+  it('ngOnInit shows a project that has no pictures', () => {
+    const project = { ...details[0], gallery: [] };
+    projectsService.getProjectDetails.mockReturnValue(of([project]));
+    component.ngOnInit();
+    expect(component.projectDetails).toBe(project);
+    expect(component.activeImage).toBeUndefined();
+    expect(component.customIconsList.length).toBe(1);
+  });
+
   it('ngOnInit does nothing when no data is returned', () => {
     projectsService.getProjectDetails.mockReturnValue(of(null));
     component.ngOnInit();
