@@ -1,7 +1,7 @@
 [
   {
     "question": "Tell me about yourself.",
-    "answer": "<p>I'm an AI Solution Architect and Lead Forward Deployed Engineer with 11+ years in software. These days I spend my time turning generative AI from an interesting demo into something that actually runs in production. <span class=\"resize-icon fas fa-smile\"></span></p> <p>I grew up in Dubrovnik (King's Landing, for the Game of Thrones fans <span class=\"resize-icon fas fa-globe\"></span>) and earned a double degree in Information Technology at RIT Croatia. I've since put down roots in Swindon and become a British citizen.</p> <p>The short version: I went from building websites to embedding AI inside UK Government, and I still get a kick out of shipping things people actually use.</p>",
+    "answer": "<p>I'm an Applied / AI Solution Architect with 11+ years in software. These days I spend my time turning generative AI from an interesting demo into something that actually runs in production. <span class=\"resize-icon fas fa-smile\"></span></p> <p>I grew up in Dubrovnik (King's Landing, for the Game of Thrones fans <span class=\"resize-icon fas fa-globe\"></span>) and earned a double degree in Information Technology at RIT Croatia. I've since put down roots in Swindon and become a British citizen.</p> <p>The short version: I went from building websites to embedding AI inside UK Government, and I still get a kick out of shipping things people actually use.</p>",
     "active": true,
     "position": 1
   },

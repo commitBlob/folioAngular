@@ -47,13 +47,13 @@ Rules that apply to every page: which browsers are allowed, the menu, how pages 
 > **Status:** Active
 
 > **SITE-BR-007**
-> **Rule:** Every page title follows the pattern "Maro Radovic - AI Solution Architect & Lead Forward Deployed Engineer | <page name>". The page names are About, Contact Me, Experience, FAQs, Projects List and Skills.
+> **Rule:** Every page title follows the pattern "Maro Radovic - Applied / AI Solution Architect | <page name>". The page names are About, Contact Me, Experience, FAQs, Projects List and Skills.
 > **Why (inferred):** Inferred: consistent titles for browser tabs and search results.
 > **Confidence:** High (covered by tests)
 > **Status:** Active
 
 > **SITE-BR-008**
-> **Rule:** The About page's description is a longer sentence ("Hello, and welcome. I'm Maro Radovic. Currently I work in Version 1 as a …. This website is an extension of my CV"). Every other page's description is just its page name followed by "Page" (for example "Skills Page").
+> **Rule:** The About page's description is a longer sentence ("Hello, and welcome. I'm Maro Radovic. Currently I work in Version 1 as an …. This website is an extension of my CV"). Every other page's description is just its page name followed by "Page" (for example "Skills Page").
 > **Why (inferred):** Inferred: only the About page got a hand-written description.
 > **Confidence:** High (explicit in the code)
 > **Status:** Active
