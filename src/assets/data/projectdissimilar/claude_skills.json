@@ -34,6 +34,11 @@
     "usage": "I use it on tester reports, one at a time or a whole results spreadsheet. It gives a first verdict and a person confirms it."
   },
   {
+    "name": "Angular upgrade",
+    "summary": "Upgrades an Angular app one major version at a time, and does not move on until tests, visual comparisons and reviews pass.",
+    "usage": "I took this portfolio from Angular 6 to 22 with it, and I am using it now to bring my family's apartments website from Angular 12 to 22."
+  },
+  {
     "name": "Adoption Assessment and Adoption Plan",
     "summary": "Turn call transcripts and questionnaire answers into a readiness assessment and a tailored plan.",
     "usage": "I use them when a new department joins the programme, so every engineer delivers to the same structure and standard."
