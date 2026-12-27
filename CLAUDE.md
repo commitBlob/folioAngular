@@ -74,6 +74,10 @@ Use Conventional Commit messages (`fix:` and `perf:` → patch, `feat:` → mino
 
 - **Docker**: no `Dockerfile` or nginx config exists in this repo as of the current wiki anchor SHA — a prior version of this file described an nginx-based deployment that is not present in the tracked tree. Verify before relying on it; GitHub Pages (above) is the only deployment path currently wired in CI.
 
+## Learning from feedback
+
+Load the `folio-work` skill before changing anything here: it holds what earlier feedback taught. When the owner corrects you, or has to ask for something you should have done unprompted, record the lesson in the same change by following "Record a lesson" in the `folio-improve` skill. That skill also describes the scheduled review of pull request feedback. `npm run lint` checks that every recorded lesson is really in place.
+
 ## Definition of Done
 
 - `npm run lint` exits 0.

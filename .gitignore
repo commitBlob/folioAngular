@@ -16,7 +16,12 @@
 *.launch
 .settings/
 *.sublime-workspace
-/.claude
+# personal, except the shared project skills
+/.claude/*
+!/.claude/skills/
+/.claude/skills/*
+!/.claude/skills/folio-work/
+!/.claude/skills/folio-improve/
 
 # IDE - VSCode
 .vscode/*

@@ -12,7 +12,7 @@
     "test": "jest",
     "test:watch": "jest --watch",
     "test:ci": "jest --ci --coverage --runInBand",
-    "lint": "ng lint"
+    "lint": "ng lint && node .claude/skills/folio-improve/scripts/check.js"
   },
   "private": true,
   "dependencies": {
