@@ -166,15 +166,15 @@ The thirteen content files that feed the pages (about 11 MB, mostly pictures and
 | PORT-EC-001 | `src/app/+portfolio-page/project-details/project-details.component.ts:112-123`, `src/app/+portfolio-page/project-details/project-details.component.html:6-7` | unknown id shows empty page |
 | PORT-EC-002 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/app.routes.ts:44-48` | no active check |
 | PORT-EC-003 | `src/assets/data/projectdissimilar/projects.json`, `src/assets/data/projectdissimilar/project_details.json` | flags disagree for 9, 10, 11 |
-| SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:10-16`, `src/app/+skills-page/skills-page.component.ts:41-45`, `src/app/+skills-page/skills-page.component.html:94-124` | group order and membership |
+| SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:10-16`, `src/app/+skills-page/skills-page.component.ts:41-45`, `src/app/+skills-page/skills-page.component.html:97-127` | group order and membership |
 | SKIL-BR-002 | (none, code removed) | retired 2026-12-27 |
 | SKIL-BR-003 | (none, code removed) | retired 2026-12-27 |
 | SKIL-BR-004 | (none, code removed) | retired 2026-12-27 |
 | SKIL-BR-005 | `src/app/+skills-page/skills-page.component.html:3-8`, `src/assets/data/projectdissimilar/skills_content.json` | heading and intro text |
 | SKIL-BR-006 | `src/app/+skills-page/skills-page.component.html:10-34`, `src/assets/data/projectdissimilar/ai_capabilities.json` | evidence links |
-| SKIL-BR-007 | `src/app/+skills-page/skills-page.component.html:60-92`, `src/assets/data/projectdissimilar/certifications.json` | certifications by issuer |
-| SKIL-BR-008 | `src/app/+skills-page/skills-page.component.html:36-58`, `src/assets/data/projectdissimilar/claude_skills.json` | description and usage only |
-| SKIL-BR-009 | `src/app/+skills-page/skills-page.component.html:36-124`, `src/app/+skills-page/skills-page.component.spec.ts` | closed by default, with counts |
+| SKIL-BR-007 | `src/app/+skills-page/skills-page.component.html:63-95`, `src/assets/data/projectdissimilar/certifications.json` | certifications by issuer |
+| SKIL-BR-008 | `src/app/+skills-page/skills-page.component.html:36-61`, `src/assets/data/projectdissimilar/claude_skills.json` | description and usage only |
+| SKIL-BR-009 | `src/app/+skills-page/skills-page.component.html:36-127`, `src/app/+skills-page/skills-page.component.spec.ts` | closed by default, with counts |
 | SKIL-EC-001 | (none, code removed) | retired 2026-12-27 |
 | SKIL-EC-002 | (none, code removed) | retired 2026-12-27 |
 | SITE-BR-001 | `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/app/app.component.html:1-3`, `src/app/shared/browser-unsupported/browser-unsupported.component.html:1-9` | allowlist |

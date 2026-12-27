@@ -48,6 +48,9 @@
               <div>
                 <p>{{claudeSkill.summary}}</p>
                 <p class="claude-skills__usage">{{claudeSkill.usage}}</p>
+                @if (claudeSkill.article) {
+                  <a class="claude-skills__article" [href]="claudeSkill.article.url" target="_blank" rel="noopener noreferrer">{{claudeSkill.article.title}}</a>
+                }
               </div>
             </div>
           }
@@ -79,7 +82,7 @@
                         {{certification.name}}
                       }
                     </span>
-                    <span class="certifications__detail">{{certification.year || certification.note}}</span>
+                    <span class="certifications__detail">{{certification.date}}</span>
                   </li>
                 }
               </ul>

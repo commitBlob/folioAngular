@@ -26,12 +26,13 @@ export interface ClaudeSkill {
   name: string;
   summary: string;
   usage: string;
+  article?: { title: string; url: string };
 }
 
 export interface Certification {
   name: string;
-  year?: string;
-  note?: string;
+  // Shown as written: a year, or a month and year.
+  date: string;
   // Public credential page; the name becomes a link when present.
   url?: string;
 }

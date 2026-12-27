@@ -96,10 +96,13 @@ describe('SkillsPageComponent template', () => {
             { name: 'Agents', summary: 's', tools: ['Claude Code'], evidence: { label: 'Quiz', route: '/portfolio/12' } },
             { name: 'MCP', summary: 's', tools: [], evidence: { label: 'Repo', url: 'https://example.com/repo' } }
           ]),
-          getClaudeSkills: () => of([{ name: 'MARC', summary: 'Reviews designs', usage: 'Before proposals' }]),
+          getClaudeSkills: () => of([
+            { name: 'MARC', summary: 'Reviews designs', usage: 'Before proposals' },
+            { name: 'Evals', summary: 's', usage: 'u', article: { title: 'Write-up', url: 'https://example.com/post' } }
+          ]),
           getCertifications: () => of([{ issuer: 'Anthropic', items: [
-            { name: 'Linked', year: '2026', url: 'https://example.com/badge' },
-            { name: 'Plain', note: 'First' }
+            { name: 'Linked', date: '2026', url: 'https://example.com/badge' },
+            { name: 'Plain', date: 'Nov 2025' }
           ] }])
         } },
         { provide: Meta, useValue: metaSpy() },
@@ -117,17 +120,18 @@ describe('SkillsPageComponent template', () => {
     expect(links).toEqual(['/portfolio/12', 'https://example.com/repo']);
   });
 
-  it('describes each Claude Skill and how it is used, without linking to it', () => {
+  it('describes each Claude Skill and how it is used, linking only to a published article', () => {
     const section = page.querySelector('.claude-skills');
     expect(section.textContent).toContain('Reviews designs');
     expect(section.textContent).toContain('Before proposals');
-    expect(section.querySelector('a')).toBeNull();
+    const links = Array.from(section.querySelectorAll('a')).map(link => [link.textContent, link.getAttribute('href')]);
+    expect(links).toEqual([['Write-up', 'https://example.com/post']]);
   });
 
   it('keeps Claude Skills, certifications and toolkit closed until opened, showing how many each holds', () => {
     const sections = Array.from(page.querySelectorAll('details'));
     expect(sections.map(section => section.open)).toEqual([false, false, false]);
-    expect(sections.map(section => section.querySelector('.skills-page__count').textContent)).toEqual(['1', '2', '3']);
+    expect(sections.map(section => section.querySelector('.skills-page__count').textContent)).toEqual(['2', '2', '3']);
   });
 
   it('links a certification only when it has a credential url', () => {
@@ -135,7 +139,7 @@ describe('SkillsPageComponent template', () => {
     expect(items[0].querySelector('a').getAttribute('href')).toBe('https://example.com/badge');
     expect(items[0].textContent).toContain('2026');
     expect(items[1].querySelector('a')).toBeNull();
-    expect(items[1].textContent).toContain('First');
+    expect(items[1].textContent).toContain('Nov 2025');
   });
 
   it('lists each skill by name only, with no length of experience', () => {

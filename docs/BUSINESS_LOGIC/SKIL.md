@@ -48,13 +48,13 @@ The Skills page (called "Superpowers" in the menu) has five parts: an introducti
 > **Status:** Active
 
 > **SKIL-BR-007**
-> **Rule:** Certifications are grouped by issuer in content-file order. Each shows its year or, when no year is recorded, a short note if there is one. The name becomes a link only when a public credential address is recorded; none is recorded today.
+> **Rule:** Certifications are grouped by issuer in content-file order. Each shows its date as written in the content file (a year, or a month and year). The name becomes a link only when a public credential address is recorded; none is recorded today.
 > **Why (inferred):** Inferred: lets credential links be added later without touching the page.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
 
 > **SKIL-BR-008**
-> **Rule:** Each Claude Skill Maro has built shows a short description and how he uses it. The skill itself is never shown or linked.
+> **Rule:** Each Claude Skill Maro has built shows a short description and how he uses it. The skill itself is never shown or linked, but an article Maro has published about it can be.
 > **Why (inferred):** Maro asked for descriptions only, because the skills are not published.
 > **Confidence:** High (covered by a test)
 > **Status:** Active

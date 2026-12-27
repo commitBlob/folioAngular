@@ -3,8 +3,12 @@
     "issuer": "Anthropic",
     "items": [
       {
-        "name": "Claude Certified Architect",
-        "note": "First at Version 1"
+        "name": "Claude Certified Architect – Professional",
+        "date": "Nov 2026"
+      },
+      {
+        "name": "Claude Certified Architect – Foundations",
+        "date": "Jun 2026"
       }
     ]
   },
@@ -13,31 +17,31 @@
     "items": [
       {
         "name": "Building with the Claude API",
-        "year": "2026"
+        "date": "2026"
       },
       {
         "name": "Model Context Protocol",
-        "year": "2026"
+        "date": "2026"
       },
       {
         "name": "Agent Skills",
-        "year": "2026"
+        "date": "2026"
       },
       {
         "name": "Claude Code in Action",
-        "year": "2026"
+        "date": "2026"
       },
       {
         "name": "Claude Cowork",
-        "year": "2026"
+        "date": "2026"
       },
       {
         "name": "AI Fluency",
-        "year": "2026"
+        "date": "2026"
       },
       {
         "name": "Claude 101",
-        "year": "2026"
+        "date": "2026"
       }
     ]
   },
@@ -46,7 +50,7 @@
     "items": [
       {
         "name": "GitHub Copilot (GH-300)",
-        "year": "2026"
+        "date": "2026"
       }
     ]
   },
@@ -54,10 +58,12 @@
     "issuer": "Microsoft",
     "items": [
       {
-        "name": "Azure AI Fundamentals (AI-900)"
+        "name": "Azure AI Fundamentals (AI-900)",
+        "date": "Dec 2023"
       },
       {
-        "name": "Azure Fundamentals (AZ-900)"
+        "name": "Azure Fundamentals (AZ-900)",
+        "date": "Jul 2022"
       }
     ]
   },
@@ -66,7 +72,7 @@
     "items": [
       {
         "name": "AI Ready Architect",
-        "year": "2025"
+        "date": "2025"
       }
     ]
   },
@@ -75,11 +81,11 @@
     "items": [
       {
         "name": "LangChain & LangGraph for AI Agents",
-        "year": "2025"
+        "date": "2025"
       },
       {
         "name": "PyTorch Ultimate",
-        "year": "2024"
+        "date": "2024"
       }
     ]
   }

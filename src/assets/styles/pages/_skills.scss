@@ -2,6 +2,19 @@
 @use '../base/typography' as *;
 @use '../utils/respond' as *;
 
+@mixin text-link {
+  color: $neon-green;
+  text-underline-offset: .25em;
+
+  &:visited {
+    color: $neon-green;
+  }
+
+  &:hover, &:focus-visible {
+    color: $neon-blue;
+  }
+}
+
 .skills-page {
   margin: 1em 2em;
 
@@ -155,17 +168,8 @@
 
   // Pinned to the bottom so links line up across a row.
   &__evidence {
+    @include text-link;
     margin-top: auto;
-    color: $neon-green;
-    text-underline-offset: .25em;
-
-    &:visited {
-      color: $neon-green;
-    }
-
-    &:hover, &:focus-visible {
-      color: $neon-blue;
-    }
   }
 }
 
@@ -180,6 +184,13 @@
   .claude-skills__usage {
     margin-top: .4em;
     color: $silver;
+  }
+
+  .claude-skills__article {
+    @include text-link;
+    display: inline-block;
+    margin-top: .4em;
+    line-height: 1.6;
   }
 }
 

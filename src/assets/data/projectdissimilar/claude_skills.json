@@ -5,6 +5,15 @@
     "usage": "I use it to start new builds. The agent works on its own and stops to question me only when the answer isn't in the code or earlier decisions."
   },
   {
+    "name": "Skills evaluation framework",
+    "summary": "Checks whether an agent skill still pulls its weight.",
+    "usage": "I use it to evaluate skills, and I have written about how I judge them.",
+    "article": {
+      "title": "Not slop: a field guide to skills that still pull their weight",
+      "url": "https://medium.com/@maro.radovic/not-slop-a-field-guide-to-skills-that-still-pull-their-weight-dcee32e57e39"
+    }
+  },
+  {
     "name": "MARC",
     "summary": "An architecture reviewer that challenges designs, offers alternatives and looks for the simplest option that would work.",
     "usage": "I use it to stress-test my own designs and proposals before anyone else sees them."
