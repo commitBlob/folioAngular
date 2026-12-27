@@ -33,6 +33,7 @@ export interface Certification {
   name: string;
   // Shown as written: a year, or a month and year.
   date: string;
+  note?: string;
   // Public credential page; the name becomes a link when present.
   url?: string;
 }

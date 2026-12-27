@@ -61,6 +61,11 @@
     color: $clouds;
   }
 
+  &__intro &__credential {
+    margin-top: .5em;
+    color: $neon-blue;
+  }
+
   // Closed by default to keep the page short; the count says what is inside.
   &__collapsible {
     margin: .25em 0;
@@ -206,6 +211,13 @@
 
   &__name {
     color: $clouds;
+  }
+
+  &__note {
+    display: block;
+    color: $neon-green;
+    font-size: .9em;
+    line-height: 1.4;
   }
 
   &__detail {

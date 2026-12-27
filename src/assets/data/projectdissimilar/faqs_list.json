@@ -25,7 +25,7 @@
   },
   {
     "question": "What's in your toolbox these days?",
-    "answer": "<p>Mostly agents. Agentic development is how I build now: I plan the work and set the checks, and Claude Code does much of the building, usually in Python or TypeScript. Around that sit MCP, RAG, LangChain and LangGraph, on Azure and AWS.</p> <p>I also build my own Claude Skills. MARC argues with my architecture, CLARO digs the business rules out of legacy code, and MaroBot reviews the code my agents write. There's more about them on the <a href='./skills'>Skills page</a>.</p>",
+    "answer": "<p>Mostly agents. Agentic development is how I build now: I plan the work and set the checks, and Claude Code does much of the building, usually in Python or TypeScript. Around that sit MCP, RAG, LangChain and LangGraph, on Azure and AWS.</p> <p>I also build my own Claude Skills. MARC argues with my architecture, CLARO digs the business rules out of legacy code, and MaroBot reviews the code my agents write. Skill Evals then tells me which of my skills still earn their place. There's more about them on the <a href='./skills'>Skills page</a>.</p>",
     "active": true,
     "position": 5
   },
@@ -73,7 +73,7 @@
   },
   {
     "question": "How do you stay current when the field moves this fast?",
-    "answer": "<p>Two engines. First, the reading habit. It keeps the mental models fresh. Second, relentless hands-on learning: I became the first Claude Certified Architect at Version 1, worked through the full Anthropic Academy track (AI Fluency, Claude Code, MCP, Agent Skills and more), earned a Transformative Leadership level 5 qualification, and completed an MSc. All while working full time.</p><p>The old maxim from my coding days still holds: every day you can learn something new. I just try to treat it as a game rather than a grind.</p>",
+    "answer": "<p>Two engines. First, the reading habit. It keeps the mental models fresh. Second, relentless hands-on learning: I became the first Claude Certified Architect at Version 1 (Foundations), then passed Professional, worked through the full Anthropic Academy track (AI Fluency, Claude Code, MCP, Agent Skills and more), earned a Transformative Leadership level 5 qualification, and completed an MSc. All while working full time.</p><p>The old maxim from my coding days still holds: every day you can learn something new. I just try to treat it as a game rather than a grind.</p>",
     "active": true,
     "position": 13
   }

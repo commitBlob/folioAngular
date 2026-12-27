@@ -3,6 +3,9 @@
   @if (skillsContent) {
     <header class="skills-page__intro">
       <h1>{{skillsContent.title}}</h1>
+      @if (skillsContent.credential) {
+        <p class="skills-page__credential">{{skillsContent.credential}}</p>
+      }
       <div [innerHtml]="skillsContent.content"></div>
     </header>
   }
@@ -38,7 +41,7 @@
       <span class="tag__claude-skills-start"></span>
       <details class="skills-page__collapsible">
         <summary>
-          <h2 id="claude-skills-title">Claude Skills I have built</h2>
+          <h2 id="claude-skills-title">Claude Skills and tools</h2>
           <span class="skills-page__count">{{claudeSkills.length}}</span>
         </summary>
         <div class="claude-skills">
@@ -80,6 +83,9 @@
                         <a [href]="certification.url" target="_blank" rel="noopener noreferrer">{{certification.name}}</a>
                       } @else {
                         {{certification.name}}
+                      }
+                      @if (certification.note) {
+                        <span class="certifications__note">{{certification.note}}</span>
                       }
                     </span>
                     <span class="certifications__detail">{{certification.date}}</span>

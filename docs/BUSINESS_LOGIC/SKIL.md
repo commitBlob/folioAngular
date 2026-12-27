@@ -36,7 +36,7 @@ The Skills page (called "Superpowers" in the menu) has five parts: an introducti
 > **Status:** Retired (2026-12-27: length of experience was removed from the page)
 
 > **SKIL-BR-005**
-> **Rule:** The page heading (job title) and the introduction under it are read from a content file; the introduction is displayed with its formatting.
+> **Rule:** The page heading (job title), an optional headline credential and the introduction under it are read from a content file; the introduction is displayed with its formatting.
 > **Why (inferred):** Inferred: lets the wording change without touching the page.
 > **Confidence:** High (explicit in the page and the content file)
 > **Status:** Active
@@ -48,13 +48,13 @@ The Skills page (called "Superpowers" in the menu) has five parts: an introducti
 > **Status:** Active
 
 > **SKIL-BR-007**
-> **Rule:** Certifications are grouped by issuer in content-file order. Each shows its date as written in the content file (a year, or a month and year). The name becomes a link only when a public credential address is recorded; none is recorded today.
+> **Rule:** Certifications are grouped by issuer in content-file order. Each shows its date as written in the content file (a year, or a month and year), and a short note under the name when there is one. The name becomes a link only when a public credential address is recorded; none is recorded today.
 > **Why (inferred):** Inferred: lets credential links be added later without touching the page.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
 
 > **SKIL-BR-008**
-> **Rule:** Each Claude Skill Maro has built shows a short description and how he uses it. The skill itself is never shown or linked, but an article Maro has published about it can be.
+> **Rule:** Each Claude Skill or tool Maro has built shows a short description and how he uses it. The skill itself is never shown or linked, but an article Maro has published about it can be.
 > **Why (inferred):** Maro asked for descriptions only, because the skills are not published.
 > **Confidence:** High (covered by a test)
 > **Status:** Active

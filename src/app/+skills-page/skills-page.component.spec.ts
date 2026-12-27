@@ -91,7 +91,7 @@ describe('SkillsPageComponent template', () => {
             { name: 'RAG', category: 'ai', icon: 'data:image/png;base64,AA==' },
             { name: 'Line management', category: 'consulting', 'font-awesome': true, icon: 'fas fa-users' }
           ]),
-          getSkillsContent: () => of([{ title: 'Architect', content: '<p>Intro</p>' }]),
+          getSkillsContent: () => of([{ title: 'Architect', credential: 'Certified', content: '<p>Intro</p>' }]),
           getAiCapabilities: () => of([
             { name: 'Agents', summary: 's', tools: ['Claude Code'], evidence: { label: 'Quiz', route: '/portfolio/12' } },
             { name: 'MCP', summary: 's', tools: [], evidence: { label: 'Repo', url: 'https://example.com/repo' } }
@@ -102,7 +102,7 @@ describe('SkillsPageComponent template', () => {
           ]),
           getCertifications: () => of([{ issuer: 'Anthropic', items: [
             { name: 'Linked', date: '2026', url: 'https://example.com/badge' },
-            { name: 'Plain', date: 'Nov 2025' }
+            { name: 'Plain', date: 'Nov 2025', note: 'First here' }
           ] }])
         } },
         { provide: Meta, useValue: metaSpy() },
@@ -118,6 +118,10 @@ describe('SkillsPageComponent template', () => {
   it('links each AI capability to its evidence, on this site or outside it', () => {
     const links = Array.from(page.querySelectorAll('.capability__evidence')).map(link => link.getAttribute('href'));
     expect(links).toEqual(['/portfolio/12', 'https://example.com/repo']);
+  });
+
+  it('shows the headline credential in the intro, outside the closed sections', () => {
+    expect(page.querySelector('.skills-page__intro .skills-page__credential').textContent).toBe('Certified');
   });
 
   it('describes each Claude Skill and how it is used, linking only to a published article', () => {
@@ -140,6 +144,8 @@ describe('SkillsPageComponent template', () => {
     expect(items[0].textContent).toContain('2026');
     expect(items[1].querySelector('a')).toBeNull();
     expect(items[1].textContent).toContain('Nov 2025');
+    expect(items[1].querySelector('.certifications__note').textContent).toBe('First here');
+    expect(items[0].querySelector('.certifications__note')).toBeNull();
   });
 
   it('lists each skill by name only, with no length of experience', () => {

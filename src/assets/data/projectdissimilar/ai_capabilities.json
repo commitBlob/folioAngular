@@ -71,8 +71,9 @@
   },
   {
     "name": "Evaluation and responsible AI",
-    "summary": "I measure model output before anyone relies on it, for accuracy and for readability. Audit trails, access controls, privacy by design and UK data residency are part of the build.",
+    "summary": "I measure model output for accuracy and readability before anyone relies on it, and I built Skill Evals to test agent skills too. Audit trails, access controls, privacy by design and UK data residency are part of the build.",
     "tools": [
+      "LLM-as-judge",
       "ROUGE",
       "Cosine similarity",
       "Flesch-Kincaid",
