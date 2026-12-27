@@ -165,3 +165,7 @@ Anchor `skills-page.service.ts` re-verified and bumped to `0cd9903`. Changes ref
 ## [2026-12-26] update | Claude Skills section, early-career tools removed
 
 Anchor `skills-page.service.ts` re-verified and bumped to `190eaba`. New fixture `claude_skills.json`; the `earlier` skill category is gone. Verified: lint, 188 tests, `build:prod`, desktop and mobile screenshots.
+
+## [2026-12-27] update | Length of experience removed from the Skills page
+
+`+skills-page` no longer imports `moment`; only `+about-page` does. Skills carry a name, icon and category only. Verified: lint, 182 tests, `build:prod`, toolkit screenshots.

@@ -216,7 +216,7 @@
 
   li {
     display: grid;
-    grid-template-columns: 2em minmax(0, 1fr) auto;
+    grid-template-columns: 2em minmax(0, 1fr);
     align-items: center;
     gap: .75em;
   }
@@ -236,11 +236,5 @@
 
   &__name {
     color: $clouds;
-  }
-
-  &__experience {
-    color: $silver;
-    font-size: .85em;
-    font-variant-numeric: tabular-nums;
   }
 }

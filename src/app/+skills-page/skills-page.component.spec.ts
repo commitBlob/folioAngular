@@ -3,7 +3,6 @@ import { TestBed } from '@angular/core/testing';
 import { Meta, Title } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
 import { of } from 'rxjs';
-import moment from 'moment';
 
 import { SkillsPageComponent } from './skills-page.component';
 import { SkillsPageService } from './skills-page.service';
@@ -61,42 +60,6 @@ describe('SkillsPageComponent', () => {
     ]);
   });
 
-  it('convertMonths returns months under a year and rounded years above', () => {
-    expect(component.convertMonths(6)).toBe('6 m');
-    expect(component.convertMonths(18)).toBe('1.5 y');
-  });
-
-  it('convertMonths returns raw months just below the 1-year rounding range', () => {
-    expect(component.convertMonths(9)).toBe('9 m');
-  });
-
-  it('convertMonths rounds 10-12 months up to 1 year', () => {
-    expect(component.convertMonths(10)).toBe('1 y');
-    expect(component.convertMonths(11)).toBe('1 y');
-    expect(component.convertMonths(12)).toBe('1 y');
-  });
-
-  it('calculateExperience reports months for recent dates', () => {
-    const recent = moment().subtract(2, 'months').format('DD-MM-YYYY');
-    expect(component.calculateExperience(recent)).toMatch(/ m$/);
-  });
-
-  it('calculateExperience reports raw months just below the 1-year rounding range', () => {
-    const nineMonthsAgo = moment().subtract(9, 'months').format('DD-MM-YYYY');
-    expect(component.calculateExperience(nineMonthsAgo)).toMatch(/ m$/);
-  });
-
-  it('calculateExperience rounds 10-11 months up to 1 year', () => {
-    const tenMonthsAgo = moment().subtract(10, 'months').format('DD-MM-YYYY');
-    const elevenMonthsAgo = moment().subtract(11, 'months').format('DD-MM-YYYY');
-    expect(component.calculateExperience(tenMonthsAgo)).toBe('1 y');
-    expect(component.calculateExperience(elevenMonthsAgo)).toBe('1 y');
-  });
-
-  it('calculateExperience reports years for old dates', () => {
-    expect(component.calculateExperience('01-01-2000')).toMatch(/ y$/);
-  });
-
   it('ngOnInit loads skills, skills content, AI capabilities, Claude Skills and certifications', () => {
     component.ngOnInit();
     expect(component.skills.length).toBe(2);
@@ -124,8 +87,8 @@ describe('SkillsPageComponent template', () => {
       providers: [
         { provide: SkillsPageService, useValue: {
           getSkillsList: () => of([
-            { name: 'Python', category: 'ai', 'font-awesome': true, icon: 'fab fa-python', activeUsage: false, experience: 18 },
-            { name: 'RAG', category: 'ai', icon: 'data:image/png;base64,AA==', activeUsage: true, experience: '01-01-2000' },
+            { name: 'Python', category: 'ai', 'font-awesome': true, icon: 'fab fa-python' },
+            { name: 'RAG', category: 'ai', icon: 'data:image/png;base64,AA==' },
             { name: 'Line management', category: 'consulting', 'font-awesome': true, icon: 'fas fa-users' }
           ]),
           getSkillsContent: () => of([{ title: 'Architect', content: '<p>Intro</p>' }]),
@@ -175,11 +138,8 @@ describe('SkillsPageComponent template', () => {
     expect(items[1].textContent).toContain('First');
   });
 
-  it('shows experience without hovering, and no label for a skill without one', () => {
-    const labels = Array.from(page.querySelectorAll('.toolkit__experience')).map(label => label.textContent);
-    expect(page.querySelectorAll('.toolkit li').length).toBe(3);
-    expect(labels.length).toBe(2);
-    expect(labels[0]).toBe('1.5 y');
-    expect(labels[1]).toMatch(/^\d+ y$/);
+  it('lists each skill by name only, with no length of experience', () => {
+    const names = Array.from(page.querySelectorAll('.toolkit li')).map(item => item.textContent.trim());
+    expect(names).toEqual(['Python', 'RAG', 'Line management']);
   });
 });

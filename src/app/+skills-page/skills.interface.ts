@@ -1,10 +1,7 @@
 export type SkillCategory = 'ai' | 'architecture' | 'consulting' | 'engineering' | 'cloud';
 
 export interface SkillsInterface {
-  activeUsage?: boolean;
   category: SkillCategory;
-  // Left out for practices that are not measured in years; no label is shown.
-  experience?: string;
   'font-awesome': boolean;
   icon: string;
   name: string;

@@ -2,7 +2,7 @@
 
 ## SKIL — Skills
 
-The Skills page (called "Superpowers" in the menu) has five parts: an introduction, what Maro does, the Claude Skills he has built, his certifications, and a toolkit listing each technology with how long he has used it.
+The Skills page (called "Superpowers" in the menu) has five parts: an introduction, what Maro does, the Claude Skills he has built, his certifications, and a toolkit listing the technologies and practices he uses, by name and icon only.
 
 > **SKIL-BR-001**
 > **Rule:** Skills appear in five groups, always in this order: Applied AI, Architecture, Consulting and leadership, Engineering, Cloud and delivery. Each skill names its group in the content file and keeps its content-file order inside the group. A group with no skills is not shown, and a skill with an unknown group does not appear at all.
@@ -14,13 +14,13 @@ The Skills page (called "Superpowers" in the menu) has five parts: an introducti
 > **Rule:** A skill's experience is worked out one of two ways. A skill still in active use stores the date Maro started, and the page works out the time since then, so the figure grows by itself. A skill no longer in use stores a fixed number of months, which never changes.
 > **Why (inferred):** Inferred: past skills have a closed history ("used for 9 months") while current ones keep accumulating.
 > **Confidence:** High (explicit in the page; the content file follows this: 20 of the 23 skills with recorded experience are in active use; 31 more record none)
-> **Status:** Active
+> **Status:** Retired (2026-12-27: length of experience was removed from the page)
 
 > **SKIL-BR-003**
 > **Rule:** The experience label is worded by length of time, as in the table.
 > **Why (inferred):** Inferred: keeps short labels, and avoids "11 m" or "0.9 y".
 > **Confidence:** High (covered by tests for both ways of working it out)
-> **Status:** Active
+> **Status:** Retired (2026-12-27: length of experience was removed from the page)
 
 | Condition | Skill in active use | Skill no longer in use |
 |---|---|---|
@@ -33,7 +33,7 @@ The Skills page (called "Superpowers" in the menu) has five parts: an introducti
 > **Rule:** The experience label is visible next to the skill name whenever the toolkit is open. A skill with no recorded experience, such as line management, shows no label.
 > **Why (inferred):** Inferred: the earlier hover-only label could not be seen on touch screens.
 > **Confidence:** High (covered by a test)
-> **Status:** Active
+> **Status:** Retired (2026-12-27: length of experience was removed from the page)
 
 > **SKIL-BR-005**
 > **Rule:** The page heading (job title) and the introduction under it are read from a content file; the introduction is displayed with its formatting.
@@ -69,10 +69,10 @@ The Skills page (called "Superpowers" in the menu) has five parts: an introducti
 > **Rule:** The two ways of rounding years give different answers for the same duration (78 months is "7 y" for an active skill and "6.5 y" for a retired one).
 > **Why (inferred):** Inferred: two separate pieces of working were written at different times; no business reason is visible.
 > **Confidence:** Medium (the difference is certain; whether it is intended is not known)
-> **Status:** Active
+> **Status:** Retired (2026-12-27: length of experience was removed from the page)
 
 > **SKIL-EC-002**
 > **Rule:** For a retired skill the month count is typed into the content file and never updated, so its label does not change as time passes.
 > **Why (inferred):** Inferred: it records how long the skill was used, a closed period, so it should not grow.
 > **Confidence:** High (follows from the page and the content file)
-> **Status:** Active
+> **Status:** Retired (2026-12-27: length of experience was removed from the page)

@@ -113,9 +113,6 @@
                     }
                   </span>
                   <span class="toolkit__name">{{skill.name}}</span>
-                  @if (skill.experience) {
-                    <span class="toolkit__experience">{{skill.activeUsage ? calculateExperience(skill.experience) : convertMonths(skill.experience)}}</span>
-                  }
                 </li>
               }
             </ul>

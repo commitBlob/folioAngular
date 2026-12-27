@@ -7,9 +7,6 @@ import { MetaTagsService } from '../shared/meta-tags/meta-tags.service';
 import { SkillsPageService } from './skills-page.service';
 import { AiCapability, CertificationGroup, ClaudeSkill, SkillGroup, SkillsInterface } from './skills.interface';
 
-// Moment
-import moment from 'moment';
-
 const SKILL_GROUPS: Pick<SkillGroup, 'category' | 'title'>[] = [
   { category: 'ai', title: 'Applied AI' },
   { category: 'architecture', title: 'Architecture' },
@@ -45,33 +42,6 @@ export class SkillsPageComponent implements OnInit {
     this.skillGroups = SKILL_GROUPS
       .map(group => ({ ...group, skills: this.skills.filter(skill => skill.category === group.category) }))
       .filter(group => group.skills.length > 0);
-  }
-
-  convertMonths(months) {
-    switch (true) {
-      case months < 10:
-        return months + ' m';
-      case months < 12:
-        return '1 y';
-      default:
-        // round to one decimal
-        let years = Math.round((months / 12) * 10) / 10;
-        return years + ' y';
-    }
-  }
-
-  calculateExperience(startDate) {
-    let momentObj = moment(startDate, 'DD-MM-YYYY');
-    let duration = moment().diff(momentObj, 'months');
-    switch (true) {
-      case duration < 10:
-        return duration + ' m';
-      case duration < 12:
-        return '1 y';
-      default:
-        let years = Math.round(duration / 12);
-        return years + ' y';
-    }
   }
 
   ngOnInit(): void {
