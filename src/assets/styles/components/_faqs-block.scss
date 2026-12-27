@@ -9,8 +9,25 @@ mat-expansion-panel {
     background-color: $back-vari-2 !important;
   }
 
+  // Material fixes the header height, so a title that wraps on a narrow screen
+  // overlaps its neighbours. Let the header grow with its text instead.
+  mat-expansion-panel-header.mat-expansion-panel-header {
+    box-sizing: border-box;
+    height: auto;
+    min-height: var(--mat-expansion-header-collapsed-state-height, 48px);
+    padding-top: .5em;
+    padding-bottom: .5em;
+
+    &.mat-expanded {
+      min-height: var(--mat-expansion-header-expanded-state-height, 64px);
+    }
+  }
+
   mat-panel-title {
     color: $neon-pink !important;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    line-height: 1.3;
   }
 
   .mat-expansion-panel-content {
