@@ -177,3 +177,7 @@ Anchors `profile.ts`, `meta-tags.service.ts` and `index.html` re-verified and bu
 ## [2026-12-27] update | Broken picture checks
 
 Anchors `ci.yml` (b14f311) and `package.json` (73f05ac, version bump only) re-verified. Four projects held a placeholder picture without the `data:` prefix. `content-images.spec.ts` checks the content files; `image_check.py` runs in the `gallery-swipe` job. Both failed on the old data and pass now. Verified: lint, 191 tests, `build:prod`, swipe 7/7, 89 views with no broken picture.
+
+## [2026-12-27] update | Lint script
+
+Anchor `package.json` re-verified and bumped to `dd58568`: `lint` is `ng lint` only.
