@@ -1,13 +1,13 @@
 [
   {
     "question": "Tell me about yourself.",
-    "answer": "<p>I'm an Applied / AI Solution Architect with 11+ years in software. These days I spend my time turning generative AI from an interesting demo into something that actually runs in production. <span class=\"resize-icon fas fa-smile\"></span></p> <p>I grew up in Dubrovnik (King's Landing, for the Game of Thrones fans <span class=\"resize-icon fas fa-globe\"></span>) and earned a double degree in Information Technology at RIT Croatia. I've since put down roots in Swindon and become a British citizen.</p> <p>The short version: I went from building websites to embedding AI inside UK Government, and I still get a kick out of shipping things people actually use.</p>",
+    "answer": "<p>I'm an Applied / AI Solution Architect with 11+ years in software. These days I spend my time turning generative AI from an interesting demo into something that actually runs in production. <span class=\"resize-icon fas fa-smile\"></span></p> <p>I grew up in Dubrovnik (King's Landing, for the Game of Thrones fans <span class=\"resize-icon fas fa-globe\"></span>) and earned a double degree in Information Technology at RIT Croatia. I've since put down roots in Swindon and become a British citizen.</p> <p>The short version: I went from building websites to embedding AI for government and commercial clients, and I still get a kick out of shipping things people actually use.</p>",
     "active": true,
     "position": 1
   },
   {
     "question": "What on earth is a \"Forward Deployed Engineer\"?",
-    "answer": "<p>Fair question, it's not a job title you see every day. A Forward Deployed Engineer is the one who sits <i>with</i> the customer and ships the actual thing, rather than writing slideware about the thing. <span class=\"resize-icon fas fa-robot\"></span></p> <p>Right now I'm embedded in DSIT's AI Engineering Lab, helping scale AI coding assistants, Claude Code, GitHub Copilot, Amazon Kiro and Gemini, across 1,000+ engineers in UK Government departments. Part engineer, part translator, part coach.</p>",
+    "answer": "<p>Fair question, it's not a job title you see every day. A Forward Deployed Engineer is the one who sits <i>with</i> the customer and ships the actual thing, rather than writing slideware about the thing. <span class=\"resize-icon fas fa-robot\"></span></p> <p>Right now I'm the Applied AI Architect on agentic development for Foundation Risk Partners. Before that I was embedded in DSIT's AI Engineering Lab, helping scale AI coding assistants, Claude Code, GitHub Copilot, Amazon Kiro and Gemini, across 3,000+ engineers in 46 UK Government departments. Part engineer, part translator, part coach.</p>",
     "active": true,
     "position": 2
   },
@@ -31,7 +31,7 @@
   },
   {
     "question": "Where do you see yourself 5 years from now?",
-    "answer": "<p><i>(This was my answer back in 2018. I've left it exactly as it was.)</i></p> <p>\"The future is approaching with an enormous speed driven by technology, and I want to keep up with it, hence my interest lately lies in AI. I would like to complete a Master degree in Artificial Intelligence, and be part of changing our future. Staying in the UK whilst I become eligible for nationality.\"</p> <p><b>Update, 2026:</b> Turns out past me set the bar and present me cleared it. MSc in Artificial Intelligence at the University of Bath, done. British citizenship, done. \"Part of changing our future\" with AI, that's literally the day job now, inside UK Government. <span class=\"resize-icon fas fa-smile\"></span></p>",
+    "answer": "<p><i>(This was my answer back in 2018. I've left it exactly as it was.)</i></p> <p>\"The future is approaching with an enormous speed driven by technology, and I want to keep up with it, hence my interest lately lies in AI. I would like to complete a Master degree in Artificial Intelligence, and be part of changing our future. Staying in the UK whilst I become eligible for nationality.\"</p> <p><b>Update, 2026:</b> Turns out past me set the bar and present me cleared it. MSc in Artificial Intelligence at the University of Bath, done. British citizenship, done. \"Part of changing our future\" with AI, that's literally the day job now. <span class=\"resize-icon fas fa-smile\"></span></p>",
     "active": true,
     "position": 6
   },
