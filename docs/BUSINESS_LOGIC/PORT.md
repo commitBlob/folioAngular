@@ -5,7 +5,7 @@
 The Portfolio page shows a grid of projects. Selecting one opens a detail page with a picture gallery, a description, the technologies used and, where one exists, a link.
 
 > **PORT-BR-001**
-> **Rule:** The project grid shows only projects marked active. Today that is 8 of the 13 in the project list; five are hidden (Employee Platform, Cafcass AI Scribe, .NET Legacy Modernisation Workshop, Claude & Copilot Custom Instructions Workshop, Knowledge Discovery Portal).
+> **Rule:** The project grid shows only projects marked active. Today that is 9 of the 14 in the project list; five are hidden (Employee Platform, Cafcass AI Scribe, .NET Legacy Modernisation Workshop, Claude & Copilot Custom Instructions Workshop, Knowledge Discovery Portal).
 > **Why (inferred):** Inferred: a way to retire or hold back a project from the showcase without deleting its details.
 > **Confidence:** High (covered by tests, including one that checks inactive projects are not drawn)
 > **Status:** Active
@@ -53,7 +53,7 @@ The Portfolio page shows a grid of projects. Selecting one opens a detail page w
 > **Status:** Active
 
 > **PORT-BR-009**
-> **Rule:** A link to the live project, titled with the project name, appears only when the project has one. Seven of the thirteen have no link.
+> **Rule:** A link to the live project, titled with the project name, appears only when the project has one. Seven of the fourteen have no link.
 > **Why (inferred):** Inferred: many projects are private client work with nothing public to link to.
 > **Confidence:** High (explicit in the page; the count comes from the content file)
 > **Status:** Active
