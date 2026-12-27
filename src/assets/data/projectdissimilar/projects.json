@@ -3,28 +3,24 @@
       "projectId":8,
       "name":"Cafcass AI Scribe",
       "active":false,
-      "mainImage":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJ0lEQVR42u3NMQ0AAAwDoPpXU4lVsWMJGCA9FoFAIBAIBAKBQPAlGPp6QHkBIDyeAAAAAElFTkSuQmCC",
       "companyLink":"cafcass"
    },
    {
       "projectId":9,
       "name":".NET Legacy Modernisation Workshop",
       "active":false,
-      "mainImage":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJ0lEQVR42u3NMQ0AAAwDoPpXU4lVsWMJGCA9FoFAIBAIBAKBQPAlGPp6QHkBIDyeAAAAAElFTkSuQmCC",
       "companyLink":"dsit"
    },
    {
       "projectId":10,
       "name":"Claude & Copilot Custom Instructions Workshop",
       "active":false,
-      "mainImage":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJ0lEQVR42u3NMQ0AAAwDoPpXU4lVsWMJGCA9FoFAIBAIBAKBQPAlGPp6QHkBIDyeAAAAAElFTkSuQmCC",
       "companyLink":"dsit"
    },
    {
       "projectId":11,
       "name":"Knowledge Discovery Portal (Wavemaker)",
       "active":false,
-      "mainImage":"iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJ0lEQVR42u3NMQ0AAAwDoPpXU4lVsWMJGCA9FoFAIBAIBAKBQPAlGPp6QHkBIDyeAAAAAElFTkSuQmCC",
       "companyLink":"ntegra"
    },
    {
