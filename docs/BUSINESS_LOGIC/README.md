@@ -206,4 +206,4 @@ The thirteen content files that feed the pages (about 11 MB, mostly pictures and
 | REL-BR-013 | `.github/workflows/ci.yml:108-128`, `tools/visual-regression/gallery_swipe.py:57-66` | gallery swipe gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: bee1f55 -->
+<!-- baseline: cab0e21 -->
