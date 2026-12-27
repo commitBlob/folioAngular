@@ -208,4 +208,4 @@ The thirteen content files that feed the pages (about 11 MB, mostly pictures and
 | REL-BR-014 | `.github/workflows/ci.yml:129-131`, `src/testing/content-images.spec.ts`, `tools/visual-regression/image_check.py` | broken picture gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 8a49f1f -->
+<!-- baseline: e6725cd -->
