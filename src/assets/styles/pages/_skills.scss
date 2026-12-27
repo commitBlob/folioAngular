@@ -1,86 +1,263 @@
 @use '../base/color' as *;
+@use '../base/typography' as *;
+@use '../utils/respond' as *;
 
-$full-width: 100%;
+@mixin text-link {
+  color: $neon-green;
+  text-underline-offset: .25em;
 
-.skills-container-wrapper {
-  margin: 1em;
+  &:visited {
+    color: $neon-green;
+  }
+
+  &:hover, &:focus-visible {
+    color: $neon-blue;
+  }
+}
+
+.skills-page {
+  margin: 1em 2em;
+
+  @include respond((max: 699px)) {
+    margin: 1em;
+  }
 
   ul {
-    margin: 1em;
-    display: flex;
-    flex-wrap: wrap;
-    position: relative;
-    opacity: 1;
-    animation-name: zoom-in;
-    animation-iteration-count: 1;
-    animation-timing-function: ease-in;
-    animation-duration: .5s;
-    animation-fill-mode: both;
-    animation-delay: 2s;
+    list-style: none;
+  }
 
-    li {
+  p {
+    line-height: 1.6;
+  }
+
+  h1, h2 {
+    font-family: $font-family-secondary;
+    font-weight: normal;
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: 2em;
+    line-height: 1.25;
+  }
+
+  h2 {
+    margin: .4em 0 1em;
+    font-size: 1.4em;
+  }
+
+  h3 {
+    color: $neon-blue;
+    font-size: 1.1em;
+  }
+
+  section {
+    margin-top: 3.5em;
+  }
+
+  &__intro p {
+    max-width: 65ch;
+    margin-top: 1em;
+    color: $clouds;
+  }
+
+  &__intro &__credential {
+    margin-top: .5em;
+    color: $neon-blue;
+  }
+
+  // Closed by default to keep the page short; the count says what is inside.
+  &__collapsible {
+    margin: .25em 0;
+
+    summary {
+      display: flex;
+      align-items: center;
+      gap: .75em;
+      padding: .75em 0;
+      cursor: pointer;
       list-style: none;
-      text-align: center;
-      border-radius: .5em;
-      transition: all 0.5s cubic-bezier(0.165, 0.84, 0.44, 1);
-      width: 8em;
 
-      .icon-wrapper {
-        width: 50px;
-        height: 50px;
-        margin: 5px auto;
-        font-size: calc(50px * 0.8);
-        color: $neon-pink;
+      &::-webkit-details-marker {
+        display: none;
       }
 
-      .skill {
-        opacity: 0;
+      &::after {
+        content: '';
+        width: .5em;
+        height: .5em;
+        margin: 0 .4em 0 auto;
+        border: solid $neon-pink;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
       }
 
-      .xp {
-        opacity: 0;
-        padding: .2em;
-        float: right;
-        margin: .2em .2em 0 0;
-        font-size: .9em;
-      }
-
-      &:hover {
-        background-color: $back-vari-4;
-        animation-name: pulse;
-        animation-duration: .5s;
-        box-shadow: 1px -1px 1px 0px $neon-pink;
-
-        .skill {
-          opacity: 1;
-          background-color: $clouds;
-          color: $back-vari-1;
-
-          p {
-            animation-name: fade-in-down;
-            animation-duration: .3s;
-          }
-        }
-
-        .skill {
-          border-radius: 0 0 .5em .5em;
-        }
-
-        .xp {
-          opacity: 1;
-          background-color: $clouds;
-          color: $back-vari-1;
-          border-radius: .5em;
-          animation-name: fade-in-down;
-          animation-duration: .3s;
+      // Touch screens keep :hover after a tap, which would leave the heading blue.
+      @media (hover: hover) {
+        &:hover h2 {
+          color: $neon-blue;
         }
       }
 
-      .stack-icon {
-        height: 100%;
-        width: 100%;
+      &:focus-visible {
+        outline: 2px solid $neon-blue;
+        outline-offset: 2px;
       }
     }
 
+    &[open] summary::after {
+      transform: rotate(-135deg);
+    }
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  &__count {
+    color: $silver;
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Heading on the left, detail on the right; stacked on small screens.
+  &__row {
+    display: grid;
+    grid-template-columns: 12em minmax(0, 1fr);
+    gap: .5em 2em;
+    padding: 1em 0;
+    border-top: 1px solid $tags;
+
+    @include respond((max: 699px)) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.capabilities {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5em;
+  margin-bottom: 1em;
+
+  @include respond((max: 699px)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.capability {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: .9em;
+  padding: 1.25em;
+  background-color: $back-vari-4;
+  box-shadow: 2px 2px 5px 0 $neon-pink;
+
+  p {
+    color: $clouds;
+  }
+
+  &__tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4em;
+
+    li {
+      padding: .15em .7em;
+      border-radius: .5em;
+      background-color: $back-vari-2;
+      color: $silver;
+      font-size: .85em;
+    }
+  }
+
+  // Pinned to the bottom so links line up across a row.
+  &__evidence {
+    @include text-link;
+    margin-top: auto;
+  }
+}
+
+.claude-skills {
+  margin-bottom: 1em;
+
+  p {
+    max-width: 65ch;
+    color: $clouds;
+  }
+
+  .claude-skills__usage {
+    margin-top: .4em;
+    color: $silver;
+  }
+
+  .claude-skills__article {
+    @include text-link;
+    display: inline-block;
+    margin-top: .4em;
+    line-height: 1.6;
+  }
+}
+
+.certifications {
+  margin-bottom: 1em;
+
+  li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1em;
+    line-height: 1.8;
+  }
+
+  &__name {
+    color: $clouds;
+  }
+
+  &__note {
+    display: block;
+    color: $neon-green;
+    font-size: .9em;
+    line-height: 1.4;
+  }
+
+  &__detail {
+    flex-shrink: 0;
+    color: $silver;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.toolkit {
+  margin-bottom: 2em;
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(13em, 1fr));
+    gap: .75em 1.5em;
+    margin-top: .75em;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr);
+    align-items: center;
+    gap: .75em;
+  }
+
+  &__icon {
+    color: $neon-pink;
+    font-size: 1.6em;
+    line-height: 1;
+    text-align: center;
+
+    img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+  }
+
+  &__name {
+    color: $clouds;
   }
 }

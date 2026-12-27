@@ -157,3 +157,19 @@ Anchors `package.json` and `app.component.html` re-verified and bumped to `f1b8c
 ## [2026-12-25] update | Angular 21.2 → 22.3 upgrade (core/CLI 22.3, Material 22.3, TypeScript 6.0.3, ESLint 10 flat config; Node 22.24.0 unchanged)
 
 Stale anchors re-verified and bumped to `d2f872b`. Changes reflected: `changeDetection: Eager` on every component; HammerJS replaced by `SwipeDirective`; `.eslintrc.json` and `tools/eslint/` replaced by `eslint.config.js`; `strictTemplates: true`, `strict: false`, `baseUrl` removed; line citations shifted to match. Verified: lint, 181 tests, screenshots 0.000%, mutation 82.46%.
+
+## [2026-12-26] update | Skills page redesign
+
+Anchor `skills-page.service.ts` re-verified and bumped to `0cd9903`. Changes reflected: two new fixtures (`ai_capabilities.json`, `certifications.json`), typed service returns, skills grouped by `category`. Verified: lint, 186 tests, `build:prod`, desktop and mobile screenshots.
+
+## [2026-12-26] update | Claude Skills section, early-career tools removed
+
+Anchor `skills-page.service.ts` re-verified and bumped to `190eaba`. New fixture `claude_skills.json`; the `earlier` skill category is gone. Verified: lint, 188 tests, `build:prod`, desktop and mobile screenshots.
+
+## [2026-12-27] update | Length of experience removed from the Skills page
+
+`+skills-page` no longer imports `moment`; only `+about-page` does. Skills carry a name, icon and category only. Verified: lint, 182 tests, `build:prod`, toolkit screenshots.
+
+## [2026-12-27] update | Job title changed
+
+Anchors `profile.ts`, `meta-tags.service.ts` and `index.html` re-verified and bumped to `bee1f55`: `roleTitle` is now "Applied / AI Solution Architect".

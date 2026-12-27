@@ -1,0 +1,118 @@
+[
+  {
+    "name": "Agentic engineering",
+    "summary": "Agentic development is how I build most things today. I plan the work, split it between models, and put review gates between stages. My Claude Skills have saved around 180 hours of manual analysis.",
+    "tools": [
+      "Claude Code",
+      "Claude Skills",
+      "Claude API",
+      "Agent workflows"
+    ],
+    "evidence": {
+      "label": "CCA Foundations Practice Quiz",
+      "route": "/portfolio/12"
+    }
+  },
+  {
+    "name": "Solution architecture",
+    "summary": "I turn a business problem into an AI design that can be costed, governed and delivered. I set the AI capability roadmap at Cafcass and carried out the technical review of a RAG system for a government department.",
+    "tools": [
+      "Solution design",
+      "AI roadmaps",
+      "Technical review",
+      "Systems integration",
+      "Cost estimation"
+    ],
+    "evidence": {
+      "label": "Cafcass and DSIT experience",
+      "route": "/experience"
+    }
+  },
+  {
+    "name": "Consulting and pre-sales",
+    "summary": "I work in a consultancy, so the job starts with the client's problem and not the technology. I have contributed to pre-sales on more than £12m of UK public sector AI work, and colleagues across the company come to me for AI advice.",
+    "tools": [
+      "Pre-sales",
+      "Bid design",
+      "Stakeholder engagement",
+      "Operating models"
+    ],
+    "evidence": {
+      "label": "The other side of ROI in AI",
+      "url": "https://www.version1.com/blog/the-other-side-of-roi-in-ai-managing-mistakes/"
+    }
+  },
+  {
+    "name": "Model Context Protocol",
+    "summary": "I connect models to the systems and standards they need. GDS-MCP is my prototype server that gives an assistant accessible, GOV.UK-style component patterns.",
+    "tools": [
+      "MCP servers",
+      "Tool design",
+      "GOV.UK Design System"
+    ],
+    "evidence": {
+      "label": "GDS-MCP on GitHub",
+      "url": "https://github.com/commitBlob/playground"
+    }
+  },
+  {
+    "name": "Retrieval and knowledge systems",
+    "summary": "I design search and RAG pipelines that ground answers in an organisation's own content. The first, a semantic search portal with Teams integration, reached more than 8,000 employees.",
+    "tools": [
+      "RAG",
+      "LangChain",
+      "LangGraph",
+      "Azure AI Services"
+    ],
+    "evidence": {
+      "label": "Knowledge Discovery Portal",
+      "route": "/portfolio/11"
+    }
+  },
+  {
+    "name": "Evaluation and responsible AI",
+    "summary": "I measure model output for accuracy and readability before anyone relies on it, and I built Skill Evals to test agent skills too. Audit trails, access controls, privacy by design and UK data residency are part of the build.",
+    "tools": [
+      "LLM-as-judge",
+      "ROUGE",
+      "Cosine similarity",
+      "Flesch-Kincaid",
+      "Guardrails",
+      "ATRS",
+      "EU AI Act"
+    ],
+    "evidence": {
+      "label": "Cafcass AI Scribe",
+      "route": "/portfolio/8"
+    }
+  },
+  {
+    "name": "AI adoption at scale",
+    "summary": "I help departments get real use out of AI coding assistants, in a programme covering more than 1,000 engineers. That means readiness assessments, adoption plans, workshops and coaching.",
+    "tools": [
+      "Claude Code",
+      "GitHub Copilot",
+      "Amazon Kiro",
+      "Gemini Code Assist"
+    ],
+    "evidence": {
+      "label": "Custom Instructions Workshop",
+      "route": "/portfolio/10"
+    }
+  },
+  {
+    "name": "Leading people",
+    "summary": "I have line-managed around ten people across different projects, and I lead informally on the projects I join. I coached five senior engineers from shadowing to leading their own department within a quarter.",
+    "tools": [
+      "Line management",
+      "Coaching",
+      "Mentoring",
+      "Technical hiring",
+      "Training plans"
+    ],
+    "evidence": {
+      "label": "See my experience",
+      "route": "/experience"
+    }
+  }
+]

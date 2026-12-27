@@ -1,41 +1,135 @@
 <span class="tag__body-start"></span>
-<div class="skills-container-wrapper">
+<div class="skills-page">
   @if (skillsContent) {
-    <div [innerHtml]="skillsContent.content"></div>
+    <header class="skills-page__intro">
+      <h1>{{skillsContent.title}}</h1>
+      @if (skillsContent.credential) {
+        <p class="skills-page__credential">{{skillsContent.credential}}</p>
+      }
+      <div [innerHtml]="skillsContent.content"></div>
+    </header>
   }
-  <span class="tag__skills-list-start"></span>
-  <ul>
-    @for (faIcon of fontAwesomeList; track faIcon) {
-      <li>
-        @if (faIcon.activeUsage) {
-          <p class="xp" [innerHtml]="calculateExperience(faIcon.experience)"></p>
-        } @else {
-          <p class="xp" [innerHtml]="convertMonths(faIcon.experience)"></p>
+
+  @if (aiCapabilities.length) {
+    <section aria-labelledby="ai-capabilities-title">
+      <span class="tag__ai-capabilities-start"></span>
+      <h2 id="ai-capabilities-title">What I do</h2>
+      <ul class="capabilities">
+        @for (capability of aiCapabilities; track capability.name) {
+          <li class="capability">
+            <h3>{{capability.name}}</h3>
+            <p>{{capability.summary}}</p>
+            <ul class="capability__tools">
+              @for (tool of capability.tools; track tool) {
+                <li>{{tool}}</li>
+              }
+            </ul>
+            @if (capability.evidence.route) {
+              <a class="capability__evidence" [routerLink]="capability.evidence.route">{{capability.evidence.label}}</a>
+            } @else {
+              <a class="capability__evidence" [href]="capability.evidence.url" target="_blank" rel="noopener noreferrer">{{capability.evidence.label}}</a>
+            }
+          </li>
         }
-        <div class="icon-wrapper">
-          <i [class]="faIcon.icon"></i>
+      </ul>
+      <span class="tag__ai-capabilities-end"></span>
+    </section>
+  }
+
+  @if (claudeSkills.length) {
+    <section aria-labelledby="claude-skills-title">
+      <span class="tag__claude-skills-start"></span>
+      <details class="skills-page__collapsible">
+        <summary>
+          <h2 id="claude-skills-title">Claude Skills and tools</h2>
+          <span class="skills-page__count">{{claudeSkills.length}}</span>
+        </summary>
+        <div class="claude-skills">
+          @for (claudeSkill of claudeSkills; track claudeSkill.name) {
+            <div class="skills-page__row">
+              <h3>{{claudeSkill.name}}</h3>
+              <div>
+                <p>{{claudeSkill.summary}}</p>
+                <p class="claude-skills__usage">{{claudeSkill.usage}}</p>
+                @if (claudeSkill.article) {
+                  <a class="claude-skills__article" [href]="claudeSkill.article.url" target="_blank" rel="noopener noreferrer">{{claudeSkill.article.title}}</a>
+                }
+              </div>
+            </div>
+          }
         </div>
-        <div class="skill">
-          <p>{{faIcon.name}}</p>
+      </details>
+      <span class="tag__claude-skills-end"></span>
+    </section>
+  }
+
+  @if (certifications.length) {
+    <section aria-labelledby="certifications-title">
+      <span class="tag__certifications-start"></span>
+      <details class="skills-page__collapsible">
+        <summary>
+          <h2 id="certifications-title">Certifications</h2>
+          <span class="skills-page__count">{{certificationCount}}</span>
+        </summary>
+        <div class="certifications">
+          @for (group of certifications; track group.issuer) {
+            <div class="skills-page__row">
+              <h3>{{group.issuer}}</h3>
+              <ul>
+                @for (certification of group.items; track certification.name) {
+                  <li>
+                    <span class="certifications__name">
+                      @if (certification.url) {
+                        <a [href]="certification.url" target="_blank" rel="noopener noreferrer">{{certification.name}}</a>
+                      } @else {
+                        {{certification.name}}
+                      }
+                      @if (certification.note) {
+                        <span class="certifications__note">{{certification.note}}</span>
+                      }
+                    </span>
+                    <span class="certifications__detail">{{certification.date}}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
         </div>
-      </li>
-    }
-    @for (customIcon of customIconsList; track customIcon) {
-      <li>
-        @if (customIcon.activeUsage) {
-          <p class="xp" [innerHtml]="calculateExperience(customIcon.experience)"></p>
-        } @else {
-          <p class="xp" [innerHtml]="convertMonths(customIcon.experience)"></p>
+      </details>
+      <span class="tag__certifications-end"></span>
+    </section>
+  }
+
+  @if (skillGroups.length) {
+    <section aria-labelledby="toolkit-title">
+      <span class="tag__skills-list-start"></span>
+      <details class="skills-page__collapsible">
+        <summary>
+          <h2 id="toolkit-title">Toolkit</h2>
+          <span class="skills-page__count">{{skills.length}}</span>
+        </summary>
+        @for (group of skillGroups; track group.category) {
+          <div class="toolkit">
+            <h3>{{group.title}}</h3>
+            <ul>
+              @for (skill of group.skills; track skill.name) {
+                <li>
+                  <span class="toolkit__icon">
+                    @if (skill['font-awesome']) {
+                      <i aria-hidden="true" [class]="skill.icon"></i>
+                    } @else {
+                      <img [src]="skill.icon" alt="">
+                    }
+                  </span>
+                  <span class="toolkit__name">{{skill.name}}</span>
+                </li>
+              }
+            </ul>
+          </div>
         }
-        <div class="icon-wrapper">
-          <img [src]="customIcon.icon" class="stack-icon">
-        </div>
-        <div class="skill">
-          <p>{{customIcon.name}}</p>
-        </div>
-      </li>
-    }
-  </ul>
-  <span class="tag__skills-list-end"></span>
+      </details>
+      <span class="tag__skills-list-end"></span>
+    </section>
+  }
 </div>
 <span class="tag__body-end"></span>

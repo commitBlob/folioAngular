@@ -1,0 +1,93 @@
+[
+  {
+    "issuer": "Anthropic",
+    "items": [
+      {
+        "name": "Claude Certified Architect – Professional",
+        "date": "Nov 2026"
+      },
+      {
+        "name": "Claude Certified Architect – Foundations",
+        "date": "Jun 2026",
+        "note": "First at Version 1"
+      }
+    ]
+  },
+  {
+    "issuer": "Anthropic Academy",
+    "items": [
+      {
+        "name": "Building with the Claude API",
+        "date": "2026"
+      },
+      {
+        "name": "Model Context Protocol",
+        "date": "2026"
+      },
+      {
+        "name": "Agent Skills",
+        "date": "2026"
+      },
+      {
+        "name": "Claude Code in Action",
+        "date": "2026"
+      },
+      {
+        "name": "Claude Cowork",
+        "date": "2026"
+      },
+      {
+        "name": "AI Fluency",
+        "date": "2026"
+      },
+      {
+        "name": "Claude 101",
+        "date": "2026"
+      }
+    ]
+  },
+  {
+    "issuer": "GitHub",
+    "items": [
+      {
+        "name": "GitHub Copilot (GH-300)",
+        "date": "2026"
+      }
+    ]
+  },
+  {
+    "issuer": "Microsoft",
+    "items": [
+      {
+        "name": "Azure AI Fundamentals (AI-900)",
+        "date": "Dec 2023"
+      },
+      {
+        "name": "Azure Fundamentals (AZ-900)",
+        "date": "Jul 2022"
+      }
+    ]
+  },
+  {
+    "issuer": "Version 1",
+    "items": [
+      {
+        "name": "AI Ready Architect",
+        "date": "2025"
+      }
+    ]
+  },
+  {
+    "issuer": "Further courses",
+    "items": [
+      {
+        "name": "LangChain & LangGraph for AI Agents",
+        "date": "2025"
+      },
+      {
+        "name": "PyTorch Ultimate",
+        "date": "2024"
+      }
+    ]
+  }
+]

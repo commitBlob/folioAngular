@@ -13,7 +13,7 @@ describe('MetaTagsService', () => {
 
   it('setPageTitle composes name, role and page', () => {
     expect(service.setPageTitle('About'))
-      .toBe('Maro Radovic - AI Solution Architect & Lead Forward Deployed Engineer | About');
+      .toBe('Maro Radovic - Applied / AI Solution Architect | About');
   });
 
   it('setDescriptionMetaTag returns a description tag', () => {

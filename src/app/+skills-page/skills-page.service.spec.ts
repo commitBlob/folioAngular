@@ -38,6 +38,30 @@ describe('SkillsPageService', () => {
     req.flush(data);
   });
 
+  it('getAiCapabilities GETs ./assets/data/projectdissimilar/ai_capabilities.json', () => {
+    const data = [{ name: 'MCP' }];
+    service.getAiCapabilities().subscribe(res => expect(res).toEqual(data as any));
+    const req = httpMock.expectOne('./assets/data/projectdissimilar/ai_capabilities.json');
+    expect(req.request.method).toBe('GET');
+    req.flush(data);
+  });
+
+  it('getClaudeSkills GETs ./assets/data/projectdissimilar/claude_skills.json', () => {
+    const data = [{ name: 'MARC' }];
+    service.getClaudeSkills().subscribe(res => expect(res).toEqual(data as any));
+    const req = httpMock.expectOne('./assets/data/projectdissimilar/claude_skills.json');
+    expect(req.request.method).toBe('GET');
+    req.flush(data);
+  });
+
+  it('getCertifications GETs ./assets/data/projectdissimilar/certifications.json', () => {
+    const data = [{ issuer: 'Anthropic', items: [] }];
+    service.getCertifications().subscribe(res => expect(res).toEqual(data as any));
+    const req = httpMock.expectOne('./assets/data/projectdissimilar/certifications.json');
+    expect(req.request.method).toBe('GET');
+    req.flush(data);
+  });
+
   it('getSkillsList surfaces errors through the catch handler', () => {
     let didError = false;
     service.getSkillsList().subscribe({ error: () => didError = true });

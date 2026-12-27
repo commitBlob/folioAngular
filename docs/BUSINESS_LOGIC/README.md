@@ -37,13 +37,13 @@ A personal portfolio website for Maro Radovic, a senior AI engineer. Visitors re
 | `EXPR` | Experience (employers, career timeline, education) | 9 files, ~270 lines | 15 |
 | `FAQS` | FAQs (question list) | 5 files, ~110 lines | 7 |
 | `PORT` | Portfolio and Project Details (project grid, gallery) | 9 files, ~340 lines | 13 |
-| `SKIL` | Skills (icon tiles and experience labels) | 6 files, ~170 lines | 7 |
+| `SKIL` | Skills (capabilities, Claude Skills, certifications and toolkit) | 6 files, ~270 lines | 11 |
 | `SITE` | Site-wide Behaviour (browser check, menu, page transitions, 404, page titles, error handling) | ~20 files, ~410 lines | 14 |
 | `REL` | Delivery Rules (quality gates, publishing, version numbers) | 4 files plus pipeline, ~130 lines | 14 |
 
-Total: 94 rules (94 Active, 0 Retired). Because there are eight domains, this document uses the split layout and will stay split on future runs.
+Total: 98 rules (93 Active, 5 Retired). Because there are eight domains, this document uses the split layout and will stay split on future runs.
 
-The ten content files that feed the pages (about 11 MB, mostly pictures and long text) are data, not logic. Their structure and flags were checked; where a rule depends on a flag in that data it is stated in the relevant domain.
+The thirteen content files that feed the pages (about 11 MB, mostly pictures and long text) are data, not logic. Their structure and flags were checked; where a rule depends on a flag in that data it is stated in the relevant domain.
 
 ## Cross-Domain Findings
 
@@ -53,7 +53,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | XD-2 | **Two different LinkedIn profile addresses are in use.** The About page icon links to one profile; the Contact page's "unavailable" message links to another. At most one can be right. | PROF, CONT | Confirm the correct address and use one shared source. |
 | XD-3 | **Visitors never see an error when content fails to load.** A failed load is logged for developers only. The About page then stays on its loading state with no photos or icons; the Experience page stays empty; other pages show nothing. | SITE, PROF, EXPR, FAQS, PORT, SKIL | Decide on a visible "could not load" message, or accept as a risk (the content ships with the site, so failure is unlikely). |
 | XD-4 | **Two entry points lead to a dead end.** The menu item "Contact" and the About-page contact icon both open a page that says the form is unavailable. | SITE, PROF, CONT | Decide whether to keep a Contact page, or point both straight at the LinkedIn/email options. |
-| XD-5 | **Dates and durations depend on the visitor's device clock.** Age, skill experience and "years" labels are worked out in the visitor's browser, so a wrong device date shows wrong figures. | PROF, SKIL | Accept as a low risk, or compute at publish time. |
+| XD-5 | **Dates and durations depend on the visitor's device clock.** The age on the About page is worked out in the visitor's browser, so a wrong device date shows a wrong figure. | PROF | Accept as a low risk, or compute at publish time. |
 | XD-6 | **The same identity facts are kept in several places that must agree by hand.** Name and job title live in one shared place used by page titles and the About page, but the static page title in the site shell is a separate copy; the employer name "Version 1" is repeated in the shared profile, in the career-progression data and in the rule that decides when the timeline shows. | SITE, EXPR, PROF | Treat as a drift risk; list them in a checklist when the job title or employer changes. |
 | XD-7 | **Unfinished or dead features remain in the code.** The contact form (switched off, with a send step that does nothing), the "highlight after jump" on the Experience page (never turned on, no style), and two FAQ fields (`active`, `position`) that nothing reads. | CONT, EXPR, FAQS | Decide to finish, or remove, each. Dead code makes the tests describe behaviour that does not exist. |
 
@@ -65,8 +65,8 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | OQ-2 | Which LinkedIn address is correct, `…/in/maro-398715a1/` (About page icon) or `…/in/maro-radovic/` (Contact page text)? | PROF, CONT | High |
 | OQ-3 | Should inactive projects be visible from the Experience page and by direct address, or hidden everywhere? | PORT, EXPR | High |
 | OQ-4 | Why do projects 9, 10 and 11 say "active" in the project details file but "inactive" in the project list? Which file is meant to be the source of truth? | PORT | Medium |
-| OQ-5 | What were the FAQ `active` and `position` fields for (hiding and ordering)? All twelve are active and in order today. | FAQS | Medium |
-| OQ-6 | Is it intentional that skills still in use show whole years but retired skills show one decimal (7 y versus 6.5 y for the same 78 months)? | SKIL | Medium |
+| OQ-5 | What were the FAQ `active` and `position` fields for (hiding and ordering)? All thirteen are active and in order today. | FAQS | Medium |
+| OQ-6 | Resolved 2026-12-27: length of experience was removed from the Skills page, so the rounding question no longer applies. | SKIL | Closed |
 | OQ-7 | Why are only Chrome and Firefox allowed? Should Edge (also Chromium-based) be admitted? | SITE | Medium |
 | OQ-8 | What was the "highlight" on the Experience card meant to look like, and should it be built or removed? | EXPR | Low |
 | OQ-9 | Is it intended that clicking a menu item flips the menu state even when the menu is always visible on wide screens? | SITE | Low |
@@ -83,7 +83,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | `src/app/` (pages, shared services, routing) | Full | Every non-test source file read |
 | `src/app/**/*.spec.ts` (test files) | Sampled | All test titles read; assertions read for Experience, Contact and About where intent was unclear |
 | `src/assets/data/projectdissimilar/` | Sampled | Structure, flags, counts and cross-references checked by script. Long free text and embedded pictures were not read |
-| `src/assets/styles/` | Sampled | Searched only for rules that change behaviour (hover reveal of skill experience, highlight style, send animation). Visual styling not reviewed |
+| `src/assets/styles/` | Sampled | Searched only for rules that change behaviour (highlight style, send animation). Visual styling not reviewed |
 | `src/index.html` | Full | Short page shell |
 | `.github/workflows/ci.yml`, `.releaserc.json`, `scripts/`, `jest.config.js` | Full | |
 | `CLAUDE.md`, `docs/wiki/` | Sampled | Read for context and for documented release rules; not treated as the source of truth where code differs |
@@ -99,7 +99,7 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | EXPR | Mined | Not applicable | Mined | Mined (content flags) |
 | FAQS | Mined | Not applicable | Mined | Mined (content flags) |
 | PORT | Mined | Not applicable | Mined | Mined (content flags) |
-| SKIL | Mined | Not applicable | Mined | Mined (content flags, hover style) |
+| SKIL | Mined | Not applicable | Mined | Mined (content flags) |
 | SITE | Mined | Not applicable | Mined | Mined |
 | REL | None present (the pipeline itself is not tested) | Not applicable | Mined (version script) | Mined (pipeline, release and coverage settings) |
 
@@ -166,13 +166,17 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | PORT-EC-001 | `src/app/+portfolio-page/project-details/project-details.component.ts:112-123`, `src/app/+portfolio-page/project-details/project-details.component.html:6-7` | unknown id shows empty page |
 | PORT-EC-002 | `src/app/+portfolio-page/project-details/project-details.service.ts:14-19`, `src/app/app.routes.ts:44-48` | no active check |
 | PORT-EC-003 | `src/assets/data/projectdissimilar/projects.json`, `src/assets/data/projectdissimilar/project_details.json` | flags disagree for 9, 10, 11 |
-| SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:33-37`, `src/app/+skills-page/skills-page.component.html:8-37` | icon type grouping and order |
-| SKIL-BR-002 | `src/app/+skills-page/skills-page.component.html:10-14`, `src/app/+skills-page/skills-page.component.html:25-29`, `src/assets/data/projectdissimilar/skills_list.json` | live date versus stored months |
-| SKIL-BR-003 | `src/app/+skills-page/skills-page.component.ts:39-64`, `src/app/+skills-page/skills-page.component.spec.ts` | label wording (convertMonths, calculateExperience) |
-| SKIL-BR-004 | `src/assets/styles/pages/_skills.scss:40-46`, `src/assets/styles/pages/_skills.scss:69-76` | shown on hover only |
-| SKIL-BR-005 | `src/app/+skills-page/skills-page.component.html:3-5`, `src/assets/data/projectdissimilar/skills_content.json` | intro text |
-| SKIL-EC-001 | `src/app/+skills-page/skills-page.component.ts:47-47`, `src/app/+skills-page/skills-page.component.ts:61-61` | decimal versus whole years |
-| SKIL-EC-002 | `src/assets/data/projectdissimilar/skills_list.json`, `src/app/+skills-page/skills-page.component.html:12-14` | retired figure is stored |
+| SKIL-BR-001 | `src/app/+skills-page/skills-page.component.ts:10-16`, `src/app/+skills-page/skills-page.component.ts:41-45`, `src/app/+skills-page/skills-page.component.html:103-133` | group order and membership |
+| SKIL-BR-002 | (none, code removed) | retired 2026-12-27 |
+| SKIL-BR-003 | (none, code removed) | retired 2026-12-27 |
+| SKIL-BR-004 | (none, code removed) | retired 2026-12-27 |
+| SKIL-BR-005 | `src/app/+skills-page/skills-page.component.html:3-11`, `src/assets/data/projectdissimilar/skills_content.json` | heading and intro text |
+| SKIL-BR-006 | `src/app/+skills-page/skills-page.component.html:13-37`, `src/assets/data/projectdissimilar/ai_capabilities.json` | evidence links |
+| SKIL-BR-007 | `src/app/+skills-page/skills-page.component.html:66-101`, `src/assets/data/projectdissimilar/certifications.json` | certifications by issuer |
+| SKIL-BR-008 | `src/app/+skills-page/skills-page.component.html:39-64`, `src/assets/data/projectdissimilar/claude_skills.json` | description and usage only |
+| SKIL-BR-009 | `src/app/+skills-page/skills-page.component.html:39-133`, `src/app/+skills-page/skills-page.component.spec.ts` | closed by default, with counts |
+| SKIL-EC-001 | (none, code removed) | retired 2026-12-27 |
+| SKIL-EC-002 | (none, code removed) | retired 2026-12-27 |
 | SITE-BR-001 | `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `src/app/app.component.html:1-3`, `src/app/shared/browser-unsupported/browser-unsupported.component.html:1-9` | allowlist |
 | SITE-BR-002 | `src/app/app.routes.ts:9-14` | root to About |
 | SITE-BR-003 | `src/app/shared/navigation/navigation-items.ts:3-30`, `src/app/shared/navigation/navigation.component.html:3-13` | menu items |
@@ -180,9 +184,9 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | SITE-BR-005 | `src/app/animations.ts:9-41`, `src/app/app.component.html:11-12`, `src/app/app.component.ts:31-33` | page transitions |
 | SITE-BR-006 | `src/app/app.routes.ts:49-52`, `src/app/404-page/page-not-found.component.html:1-3`, `src/app/404-page/page-not-found.component.ts:14-16` | 404 page |
 | SITE-BR-007 | `src/app/shared/meta-tags/meta-tags.service.ts:14-16`, `src/app/shared/profile/profile.ts:1-7` | title format |
-| SITE-BR-008 | `src/app/shared/meta-tags/meta-tags.service.ts:18-22`, `src/app/+contact-page/contact-page.component.ts:120-124`, `src/app/+skills-page/skills-page.component.ts:77-81` | descriptions |
+| SITE-BR-008 | `src/app/shared/meta-tags/meta-tags.service.ts:18-22`, `src/app/+contact-page/contact-page.component.ts:120-124`, `src/app/+skills-page/skills-page.component.ts:68-72` | descriptions |
 | SITE-BR-009 | `src/app/shared/profile/profile.ts:1-7`, `src/app/shared/meta-tags/meta-tags.service.ts:10-12` | one shared source |
-| SITE-BR-010 | `src/app/+about-page/about-page.service.ts:15-21`, `src/app/+skills-page/skills-page.service.ts:17-23` | static files only |
+| SITE-BR-010 | `src/app/+about-page/about-page.service.ts:15-21`, `src/app/+skills-page/skills-page.service.ts:17-35` | static files only |
 | SITE-EC-001 | `src/app/shared/browser-detect/browser-detect.service.ts:8-13`, `tools/visual-regression/README.md:5-5` | Edge blocked |
 | SITE-EC-002 | `src/app/shared/meta-tags/meta-tags.service.ts:28-30` | wrong tag field |
 | SITE-EC-003 | `src/app/shared/http/handle-http-error.ts:8-13` | logged only |
@@ -202,4 +206,4 @@ The ten content files that feed the pages (about 11 MB, mostly pictures and long
 | REL-BR-013 | `.github/workflows/ci.yml:108-128`, `tools/visual-regression/gallery_swipe.py:57-66` | gallery swipe gate |
 | REL-LH-001 | `.github/workflows/ci.yml:52-57` | 404 copy, no-Jekyll marker |
 
-<!-- baseline: 5a1b8e7 -->
+<!-- baseline: d7130a6 -->

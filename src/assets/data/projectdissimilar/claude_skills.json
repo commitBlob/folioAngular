@@ -1,0 +1,46 @@
+[
+  {
+    "name": "Agentic development pipeline",
+    "summary": "Takes an idea to working code in stages, each with an output that has to pass review before the next one starts.",
+    "usage": "I use it to start new builds. The agent works on its own and stops to question me only when the answer isn't in the code or earlier decisions."
+  },
+  {
+    "name": "Skill Evals",
+    "summary": "Scores a skill on triggering, outcome, style and token use, then runs the same tests without it to see whether the model still needs it.",
+    "usage": "I run it on my own skills, read the evidence and make the final call. It showed me that two of them were dead weight.",
+    "article": {
+      "title": "Not Slop: A Field Guide to Skills That Still Pull Their Weight",
+      "url": "https://medium.com/@maro.radovic/not-slop-a-field-guide-to-skills-that-still-pull-their-weight-dcee32e57e39"
+    }
+  },
+  {
+    "name": "MARC",
+    "summary": "An architecture reviewer that challenges designs, offers alternatives and looks for the simplest option that would work.",
+    "usage": "I use it to stress-test my own designs and proposals before anyone else sees them."
+  },
+  {
+    "name": "CLARO",
+    "summary": "Reads a legacy codebase and writes its business rules in plain English, with each rule traced back to the code.",
+    "usage": "I use it ahead of modernisation work, so non-technical owners can check what a system really does. The rules behind this site were documented with it."
+  },
+  {
+    "name": "MaroBot",
+    "summary": "Reviews code and documents to my own standards for quality, clarity and accuracy.",
+    "usage": "I built it to review documents. Today its biggest value is as the code reviewer in my agentic workflows, where it checks what the agents produce."
+  },
+  {
+    "name": "Bug triage",
+    "summary": "Decides whether a reported issue is a real bug, designed behaviour, a gap in the spec or an environment problem, and backs each verdict with evidence from the code and specs.",
+    "usage": "I use it on tester reports, one at a time or a whole results spreadsheet. It gives a first verdict and a person confirms it."
+  },
+  {
+    "name": "Adoption Assessment and Adoption Plan",
+    "summary": "Turn call transcripts and questionnaire answers into a readiness assessment and a tailored plan.",
+    "usage": "I use them when a new department joins the programme, so every engineer delivers to the same structure and standard."
+  },
+  {
+    "name": "MaroReader",
+    "summary": "Recommends books by scoring new titles against what I have liked and disliked.",
+    "usage": "I use it to choose what to read next, and to talk me out of books that repeat what I already know."
+  }
+]

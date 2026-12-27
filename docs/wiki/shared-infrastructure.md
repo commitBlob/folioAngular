@@ -13,10 +13,10 @@ anchors:
   - src/app/shared/navigation/navigation.service.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/navigation/navigation.module.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/browser-detect/browser-detect.service.ts@cfe66eb
-  - src/app/shared/meta-tags/meta-tags.service.ts@d2f872b
+  - src/app/shared/meta-tags/meta-tags.service.ts@bee1f55
   - src/app/app.component.ts@d2f872b
   - src/app/app.component.html@f1b8cc8
-  - src/app/shared/profile/profile.ts@73eaf99e33f220552a4eb003b02186ded2c33715
+  - src/app/shared/profile/profile.ts@bee1f55
 ---
 
 # Shared Infrastructure
@@ -39,7 +39,7 @@ Per-component imports (`@angular/material/button`, `…/tabs` and so on), as req
 
 - **MDC components (Angular Material 22).** Theme and override details are in [index.md](./index.md) under the Angular 22 toolchain row. `all-component-themes` and the imports above ship CSS and code for components no template uses.
 - **No date picker.** `MatDatepickerModule`, the `DateAdapter` providers and `@angular/material-moment-adapter` were removed as unused. Adding `mat-datepicker` later needs the module **and** a date adapter; without one it fails at runtime.
-- **`moment` is not in the initial bundle any more, and must not drift back.** Only `+about-page` and `+skills-page` import it, so esbuild puts it in a shared lazy chunk (about 63 kB raw, English only: the application builder does not bundle the locale files the webpack build did, and nothing calls `moment.locale`). Importing `moment` from anything eagerly loaded moves it back into `main`.
+- **`moment` is not in the initial bundle any more, and must not drift back.** Only `+about-page` imports it, so esbuild keeps it in that page's lazy chunk (about 63 kB raw, English only: the application builder does not bundle the locale files the webpack build did, and nothing calls `moment.locale`). Importing `moment` from anything eagerly loaded moves it back into `main`.
 - **Apparently unused:** as of 2026-12-20 nothing under `src/` uses `MatCheckboxModule`, `MatSelectModule`, `MatDialogModule` or `MatTooltipModule` outside this file.
 
 ## `SwipeDirective` (`src/app/shared/swipe/`)

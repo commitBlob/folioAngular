@@ -6,12 +6,12 @@ resource: https://github.com/commitBlob/folioAngular/blob/c4391ece5b07a47b84f559
 tags: [index, map, angular, portfolio-spa]
 timestamp: 2026-12-25T00:00:00Z
 anchors:
-  - package.json@d2f872b
+  - package.json@f8e1fbf
   - .browserslistrc@07cefe3f8a027ecd133c33c03c56c630cca685d0
   - .github/workflows/ci.yml@d2f872b
   - angular.json@d2f872b
   - .releaserc.json@7ca86122bba7768d02af4eded82f38dd4cd65c14
-  - src/index.html@c4391ece5b07a47b84f5591808f3588a37f9ea7c
+  - src/index.html@bee1f55
   - src/app/app.routes.ts@b670ffd4cf1c46af1f319910c6ae57d6b0384402
   - src/app/app.component.ts@d2f872b
   - src/app/app.component.html@f1b8cc8
@@ -20,9 +20,9 @@ anchors:
   - src/app/shared/navigation/navigation-items.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/navigation/navigation.inteface.ts@c4391ece5b07a47b84f5591808f3588a37f9ea7c
   - src/app/shared/browser-detect/browser-detect.service.ts@cfe66eb
-  - src/app/shared/meta-tags/meta-tags.service.ts@d2f872b
+  - src/app/shared/meta-tags/meta-tags.service.ts@bee1f55
   - src/app/+about-page/about-page.service.ts@ef91dbc32e9816af0a2074aedf7b73ce0397bbe0
-  - src/app/shared/profile/profile.ts@73eaf99e33f220552a4eb003b02186ded2c33715
+  - src/app/shared/profile/profile.ts@bee1f55
 ---
 
 # folioAngular — Dense Map
@@ -110,14 +110,14 @@ Facts an agent cannot get from a single grep — read this before editing.
 | Experience | `+experience-page/experience-page.component.ts`, `.service.ts`, nested `experience-projects/experience-projects.component.ts`, `career-timeline/career-timeline.component.ts` (both declared directly in `experience-page.module.ts:17-20`, no per-folder module) | `experience-page.component.spec.ts`, `.service.spec.ts`, `experience-projects.component.spec.ts`, `career-timeline.component.spec.ts` | `projects.json` (wrapped `{payload: res}`, `experience-page.service.ts:13-17`), `positions.json`, `education.json`, `career_progression.json` |
 | FAQs | `+faqs-page/faqs-block.component.ts` (page component — **not** named `faqs-page.component.ts`), `.service.ts` | `faqs-block.component.spec.ts`, `faqs-page.service.spec.ts` | `faqs_list.json` |
 | Portfolio | `+portfolio-page/portfolio-page.component.ts`, `.service.ts` + nested `project-details/project-details.component.ts`, `.service.ts` (no `.routes.ts`; routed eagerly from root, see rule registry) | `portfolio-page.component.spec.ts`, `.service.spec.ts`, `project-details.component.spec.ts`, `.service.spec.ts` | `projects.json`, `project_details.json` (filtered client-side by `String(item.id) === String(projectId)`, `project-details.service.ts:15`) |
-| Skills | `+skills-page/skills-page.component.ts`, `.service.ts`, `skills.interface.ts` (only service with a typed return: `Observable<SkillsInterface[]>`) | `skills-page.component.spec.ts`, `.service.spec.ts` | `skills_list.json`, `skills_content.json` |
+| Skills | `+skills-page/skills-page.component.ts`, `.service.ts`, `skills.interface.ts` (only service with typed returns) | `skills-page.component.spec.ts`, `.service.spec.ts` | `skills_list.json`, `skills_content.json`, `ai_capabilities.json`, `claude_skills.json`, `certifications.json` |
 | Navigation | `shared/navigation/navigation.component.ts`, `.service.ts`, `navigation-items.ts`, `navigation.inteface.ts` (typo'd filename) | `navigation.component.spec.ts`, `.service.spec.ts` | none (static in-memory array) |
 | Browser gate | `shared/browser-detect/browser-detect.service.ts` (Bowser-based), `shared/browser-unsupported/browser-unsupported.component.ts` | `browser-detect.service.spec.ts`, `browser-unsupported.component.spec.ts` | none |
 | Meta tags | `shared/meta-tags/meta-tags.service.ts` | `meta-tags.service.spec.ts`; consumers use `src/testing/meta-stubs.ts` (`metaSpy`, `titleSpy`, `metaTagsServiceStub`) | none |
 | App shell | `app.component.ts/html`, `app.module.ts`, `app.routes.ts`, `animations.ts` | `app.component.spec.ts` | none |
 | 404 | `404-page/page-not-found.component.ts` (eager, `PageNotFoundModule` imported directly in `AppModule`, `app.module.ts:15,29`) | `page-not-found.component.spec.ts` | none |
 
-Full JSON fixture inventory (`src/assets/data/projectdissimilar/`): `career_progression.json`, `education.json`, `faqs_list.json`, `positions.json`, `profile_pictures.json`, `project_details.json`, `projects.json`, `skills_content.json`, `skills_list.json`, `social_icons.json`.
+Full JSON fixture inventory (`src/assets/data/projectdissimilar/`): `ai_capabilities.json`, `career_progression.json`, `certifications.json`, `claude_skills.json`, `education.json`, `faqs_list.json`, `positions.json`, `profile_pictures.json`, `project_details.json`, `projects.json`, `skills_content.json`, `skills_list.json`, `social_icons.json`.
 
 ## Domain pages
 
