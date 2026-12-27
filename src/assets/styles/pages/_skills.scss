@@ -48,6 +48,59 @@
     color: $clouds;
   }
 
+  // Closed by default to keep the page short; the count says what is inside.
+  &__collapsible {
+    margin: .25em 0;
+
+    summary {
+      display: flex;
+      align-items: center;
+      gap: .75em;
+      padding: .75em 0;
+      cursor: pointer;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+
+      &::after {
+        content: '';
+        width: .5em;
+        height: .5em;
+        margin: 0 .4em 0 auto;
+        border: solid $neon-pink;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+
+      // Touch screens keep :hover after a tap, which would leave the heading blue.
+      @media (hover: hover) {
+        &:hover h2 {
+          color: $neon-blue;
+        }
+      }
+
+      &:focus-visible {
+        outline: 2px solid $neon-blue;
+        outline-offset: 2px;
+      }
+    }
+
+    &[open] summary::after {
+      transform: rotate(-135deg);
+    }
+
+    h2 {
+      margin: 0;
+    }
+  }
+
+  &__count {
+    color: $silver;
+    font-variant-numeric: tabular-nums;
+  }
+
   // Heading on the left, detail on the right; stacked on small screens.
   &__row {
     display: grid;

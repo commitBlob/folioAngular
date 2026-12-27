@@ -36,18 +36,23 @@
   @if (claudeSkills.length) {
     <section aria-labelledby="claude-skills-title">
       <span class="tag__claude-skills-start"></span>
-      <h2 id="claude-skills-title">Claude Skills I have built</h2>
-      <div class="claude-skills">
-        @for (claudeSkill of claudeSkills; track claudeSkill.name) {
-          <div class="skills-page__row">
-            <h3>{{claudeSkill.name}}</h3>
-            <div>
-              <p>{{claudeSkill.summary}}</p>
-              <p class="claude-skills__usage">{{claudeSkill.usage}}</p>
+      <details class="skills-page__collapsible">
+        <summary>
+          <h2 id="claude-skills-title">Claude Skills I have built</h2>
+          <span class="skills-page__count">{{claudeSkills.length}}</span>
+        </summary>
+        <div class="claude-skills">
+          @for (claudeSkill of claudeSkills; track claudeSkill.name) {
+            <div class="skills-page__row">
+              <h3>{{claudeSkill.name}}</h3>
+              <div>
+                <p>{{claudeSkill.summary}}</p>
+                <p class="claude-skills__usage">{{claudeSkill.usage}}</p>
+              </div>
             </div>
-          </div>
-        }
-      </div>
+          }
+        </div>
+      </details>
       <span class="tag__claude-skills-end"></span>
     </section>
   }
@@ -55,28 +60,33 @@
   @if (certifications.length) {
     <section aria-labelledby="certifications-title">
       <span class="tag__certifications-start"></span>
-      <h2 id="certifications-title">Certifications</h2>
-      <div class="certifications">
-        @for (group of certifications; track group.issuer) {
-          <div class="skills-page__row">
-            <h3>{{group.issuer}}</h3>
-            <ul>
-              @for (certification of group.items; track certification.name) {
-                <li>
-                  <span class="certifications__name">
-                    @if (certification.url) {
-                      <a [href]="certification.url" target="_blank" rel="noopener noreferrer">{{certification.name}}</a>
-                    } @else {
-                      {{certification.name}}
-                    }
-                  </span>
-                  <span class="certifications__detail">{{certification.year || certification.note}}</span>
-                </li>
-              }
-            </ul>
-          </div>
-        }
-      </div>
+      <details class="skills-page__collapsible">
+        <summary>
+          <h2 id="certifications-title">Certifications</h2>
+          <span class="skills-page__count">{{certificationCount}}</span>
+        </summary>
+        <div class="certifications">
+          @for (group of certifications; track group.issuer) {
+            <div class="skills-page__row">
+              <h3>{{group.issuer}}</h3>
+              <ul>
+                @for (certification of group.items; track certification.name) {
+                  <li>
+                    <span class="certifications__name">
+                      @if (certification.url) {
+                        <a [href]="certification.url" target="_blank" rel="noopener noreferrer">{{certification.name}}</a>
+                      } @else {
+                        {{certification.name}}
+                      }
+                    </span>
+                    <span class="certifications__detail">{{certification.year || certification.note}}</span>
+                  </li>
+                }
+              </ul>
+            </div>
+          }
+        </div>
+      </details>
       <span class="tag__certifications-end"></span>
     </section>
   }
@@ -84,29 +94,34 @@
   @if (skillGroups.length) {
     <section aria-labelledby="toolkit-title">
       <span class="tag__skills-list-start"></span>
-      <h2 id="toolkit-title">Toolkit</h2>
-      @for (group of skillGroups; track group.category) {
-        <div class="toolkit">
-          <h3>{{group.title}}</h3>
-          <ul>
-            @for (skill of group.skills; track skill.name) {
-              <li>
-                <span class="toolkit__icon">
-                  @if (skill['font-awesome']) {
-                    <i aria-hidden="true" [class]="skill.icon"></i>
-                  } @else {
-                    <img [src]="skill.icon" alt="">
+      <details class="skills-page__collapsible">
+        <summary>
+          <h2 id="toolkit-title">Toolkit</h2>
+          <span class="skills-page__count">{{skills.length}}</span>
+        </summary>
+        @for (group of skillGroups; track group.category) {
+          <div class="toolkit">
+            <h3>{{group.title}}</h3>
+            <ul>
+              @for (skill of group.skills; track skill.name) {
+                <li>
+                  <span class="toolkit__icon">
+                    @if (skill['font-awesome']) {
+                      <i aria-hidden="true" [class]="skill.icon"></i>
+                    } @else {
+                      <img [src]="skill.icon" alt="">
+                    }
+                  </span>
+                  <span class="toolkit__name">{{skill.name}}</span>
+                  @if (skill.experience) {
+                    <span class="toolkit__experience">{{skill.activeUsage ? calculateExperience(skill.experience) : convertMonths(skill.experience)}}</span>
                   }
-                </span>
-                <span class="toolkit__name">{{skill.name}}</span>
-                @if (skill.experience) {
-                  <span class="toolkit__experience">{{skill.activeUsage ? calculateExperience(skill.experience) : convertMonths(skill.experience)}}</span>
-                }
-              </li>
-            }
-          </ul>
-        </div>
-      }
+                </li>
+              }
+            </ul>
+          </div>
+        }
+      </details>
       <span class="tag__skills-list-end"></span>
     </section>
   }

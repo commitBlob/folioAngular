@@ -161,6 +161,12 @@ describe('SkillsPageComponent template', () => {
     expect(section.querySelector('a')).toBeNull();
   });
 
+  it('keeps Claude Skills, certifications and toolkit closed until opened, showing how many each holds', () => {
+    const sections = Array.from(page.querySelectorAll('details'));
+    expect(sections.map(section => section.open)).toEqual([false, false, false]);
+    expect(sections.map(section => section.querySelector('.skills-page__count').textContent)).toEqual(['1', '2', '3']);
+  });
+
   it('links a certification only when it has a credential url', () => {
     const items = page.querySelectorAll('.certifications li');
     expect(items[0].querySelector('a').getAttribute('href')).toBe('https://example.com/badge');

@@ -31,6 +31,7 @@ export class SkillsPageComponent implements OnInit {
   aiCapabilities: AiCapability[] = [];
   claudeSkills: ClaudeSkill[] = [];
   certifications: CertificationGroup[] = [];
+  certificationCount = 0;
   skillsContent: any;
   pageName = 'Skills';
 
@@ -90,6 +91,7 @@ export class SkillsPageComponent implements OnInit {
     });
     this.skillsService.getCertifications().subscribe((res) => {
       this.certifications = res;
+      this.certificationCount = res.reduce((total, group) => total + group.items.length, 0);
     });
   }
 

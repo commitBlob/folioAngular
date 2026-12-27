@@ -25,7 +25,7 @@
   },
   {
     "question": "What's in your toolbox these days?",
-    "answer": "<p>Mostly agents. Agentic development is how I build now: I plan the work and set the checks, and Claude Code does much of the building, usually in Python or TypeScript. Around that sit MCP, RAG, LangChain and LangGraph, on Azure and AWS.</p> <p>I also build my own Claude Skills. MARC argues with my architecture, CLARO digs the business rules out of legacy code, and MaroBot reviews my documents before anyone else has to. There's more about them on the <a href='./skills'>Skills page</a>.</p>",
+    "answer": "<p>Mostly agents. Agentic development is how I build now: I plan the work and set the checks, and Claude Code does much of the building, usually in Python or TypeScript. Around that sit MCP, RAG, LangChain and LangGraph, on Azure and AWS.</p> <p>I also build my own Claude Skills. MARC argues with my architecture, CLARO digs the business rules out of legacy code, and MaroBot reviews the code my agents write. There's more about them on the <a href='./skills'>Skills page</a>.</p>",
     "active": true,
     "position": 5
   },

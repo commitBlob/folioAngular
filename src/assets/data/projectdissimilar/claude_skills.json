@@ -16,8 +16,8 @@
   },
   {
     "name": "MaroBot",
-    "summary": "Reviews documents to my own standards for clarity, accuracy and fit with the reader.",
-    "usage": "I use it as the first reviewer on reports and adoption plans, and as the gate between stages in my pipeline."
+    "summary": "Reviews code and documents to my own standards for quality, clarity and accuracy.",
+    "usage": "I built it to review documents. Today its biggest value is as the code reviewer in my agentic workflows, where it checks what the agents produce."
   },
   {
     "name": "Adoption Assessment and Adoption Plan",

@@ -30,7 +30,7 @@ The Skills page (called "Superpowers" in the menu) has five parts: an introducti
 | **Source of the length** | Time since the stored start date | The stored month count |
 
 > **SKIL-BR-004**
-> **Rule:** The experience label is always visible next to the skill name. A skill with no recorded experience, such as line management, shows no label.
+> **Rule:** The experience label is visible next to the skill name whenever the toolkit is open. A skill with no recorded experience, such as line management, shows no label.
 > **Why (inferred):** Inferred: the earlier hover-only label could not be seen on touch screens.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
@@ -56,6 +56,12 @@ The Skills page (called "Superpowers" in the menu) has five parts: an introducti
 > **SKIL-BR-008**
 > **Rule:** Each Claude Skill Maro has built shows a short description and how he uses it. The skill itself is never shown or linked.
 > **Why (inferred):** Maro asked for descriptions only, because the skills are not published.
+> **Confidence:** High (covered by a test)
+> **Status:** Active
+
+> **SKIL-BR-009**
+> **Rule:** The Claude Skills, certifications and toolkit sections are closed when the page opens. Each heading shows how many entries it holds, and opens or closes on its own when selected. The introduction and capability cards are always open.
+> **Why (inferred):** Inferred: keeps the page short, above all on phones.
 > **Confidence:** High (covered by a test)
 > **Status:** Active
 
