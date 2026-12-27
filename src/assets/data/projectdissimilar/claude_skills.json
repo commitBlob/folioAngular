@@ -29,6 +29,11 @@
     "usage": "I built it to review documents. Today its biggest value is as the code reviewer in my agentic workflows, where it checks what the agents produce."
   },
   {
+    "name": "Bug triage",
+    "summary": "Decides whether a reported issue is a real bug, designed behaviour, a gap in the spec or an environment problem, and backs each verdict with evidence from the code and specs.",
+    "usage": "I use it on tester reports, one at a time or a whole results spreadsheet. It gives a first verdict and a person confirms it."
+  },
+  {
     "name": "Adoption Assessment and Adoption Plan",
     "summary": "Turn call transcripts and questionnaire answers into a readiness assessment and a tailored plan.",
     "usage": "I use them when a new department joins the programme, so every engineer delivers to the same structure and standard."
